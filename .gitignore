@@ -1,0 +1,9 @@
+# Never commit secrets to this public repo
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+.DS_Store

@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Send a Christmas gift card they tap to unwrap, or make your 2026 Wrapped card. Free, no sign-up — your card lives in the link." />
+<link rel="icon" href="data:," />
+<title>Christmas Unwrap + 2026 Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef4ee; --bg2:#e2eee4; --surface:#ffffff; --surface2:#f4f8f4;
+    --ink:#123126; --muted:#55705f; --line:#d3e0d4;
+    --pine:#0d3b26; --pine2:#14532d; --red:#c6283c; --gold:#c99327; --gold-bright:#f2c14e;
+    --input-bg:#fbfdfb; --shadow:0 24px 60px rgba(13,59,38,.16);
+    --switch-bg:rgba(255,255,255,.82);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#06170f; --bg2:#0a2417; --surface:#0c2418; --surface2:#102e1f;
+      --ink:#f4ecd9; --muted:#a9bfa9; --line:#1e4030;
+      --input-bg:#081c11; --shadow:0 24px 60px rgba(0,0,0,.45);
+      --switch-bg:rgba(8,28,17,.85);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(242,193,78,.20), transparent 60%),
+      radial-gradient(800px 560px at -10% 20%, rgba(198,40,60,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #snow{z-index:1;opacity:.75}
+  #confetti{z-index:60}
+  .wrap{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:18px 18px 56px}
+
+  /* ---------- mode switcher ---------- */
+  .switcher{
+    display:flex;gap:5px;
+    max-width:440px;margin:6px auto 0;padding:5px;border-radius:999px;
+    background:var(--switch-bg);border:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+  }
+  .switcher button{
+    flex:1;min-height:42px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+    background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14.5px;
+    display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;
+    transition:background .25s,color .25s;
+  }
+  .switcher button svg{width:17px;height:17px;flex:none}
+  .switcher button[aria-pressed="true"]{background:var(--pine);color:#fff6df}
+  .switcher button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.theme-opt:focus-visible,.chip:focus-visible,.gift-btn:focus-visible{
+    outline:3px solid var(--gold-bright);outline-offset:2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:34px 6px 8px}
+  .hero .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    font-size:13px;font-weight:600;
+  }
+  .hero .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .hero h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(42px,8.5vw,72px);line-height:1.02;margin:18px auto 12px;max-width:760px;
+    letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--red)}
+  @media (prefers-color-scheme: dark){ .hero h1 em{color:var(--gold-bright)} }
+  .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-size:17px;line-height:1.55}
+  .how{
+    list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    max-width:760px;margin:22px auto 0;padding:0;text-align:left;
+  }
+  .how li{
+    display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;
+    background:var(--surface);border:1px solid var(--line);
+    font-size:14px;font-weight:600;line-height:1.35;
+  }
+  .how .n{
+    flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--pine);color:#fff6df;font-size:13px;font-weight:800;
+  }
+  @media (max-width:640px){ .how{grid-template-columns:1fr;gap:8px} .how li{padding:9px 13px} }
+  .preview-bar{
+    display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    max-width:560px;margin:0 auto 22px;padding:12px 16px;border-radius:22px;
+    background:var(--surface);border:1.5px solid var(--gold);box-shadow:var(--shadow);
+    font-size:14px;font-weight:600;text-align:center;
+  }
+  @media (max-width:480px){ .preview-bar{justify-content:center} }
+  .preview-bar.show{display:flex}
+  .preview-bar button{
+    flex:none;min-height:42px;padding:9px 18px;border-radius:999px;border:0;cursor:pointer;
+    background:var(--pine);color:#fff6df;font:inherit;font-weight:700;font-size:14px;white-space:nowrap;
+  }
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:30px;align-items:start}
+  @media (min-width:920px){
+    .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+    .preview-col{position:sticky;top:92px}
+  }
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .panel h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;margin:0 0 4px}
+  .panel .sub{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
+  label{display:block;font-weight:700;font-size:13.5px;margin:16px 0 7px}
+  label:first-of-type{margin-top:0}
+  label .hint{font-weight:500;color:var(--muted)}
+  input[type="text"],textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--input-bg);
+    color:var(--ink);font:inherit;font-size:16px;padding:13px 15px;min-height:50px;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  textarea{resize:vertical;min-height:96px;line-height:1.5}
+  input[type="text"]:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.22);outline:none}
+  .counter{float:right;font-weight:500;color:var(--muted);font-size:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:480px){ .row2{grid-template-columns:1fr} .panel{padding:20px} }
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+    border-radius:999px;padding:9px 14px;min-height:40px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  .chip:hover{border-color:var(--gold)}
+  .chip[aria-pressed="true"]{background:var(--pine);color:#fff6df;border-color:var(--pine)}
+
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  .theme-opt{
+    border:2px solid var(--line);border-radius:16px;background:var(--surface2);cursor:pointer;
+    padding:10px;font:inherit;text-align:left;color:var(--ink);min-height:44px;
+    transition:border-color .2s,transform .15s;
+  }
+  .theme-opt .swatch{display:block;height:38px;border-radius:10px;margin-bottom:8px}
+  .theme-opt .tname{display:block;font-size:13px;font-weight:700;line-height:1.25}
+  .theme-opt[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;padding:14px 24px;border-radius:16px;border:0;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:700;text-decoration:none;text-align:center;
+    transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:linear-gradient(135deg,#d63a4e,var(--red) 55%,#9e1b2e);color:#fff;box-shadow:0 14px 30px rgba(198,40,60,.32);width:100%}
+  .btn-primary:hover{box-shadow:0 18px 36px rgba(198,40,60,.4)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#2c1e04;box-shadow:0 14px 30px rgba(201,147,39,.35);width:100%}
+  .btn-wa{background:#1faa55;color:#fff}
+  .btn-li{background:#0a66c2;color:#fff}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-row .btn{flex:1 1 150px}
+  .cta-block{margin-top:24px}
+
+  .share-panel{margin-top:20px;border-top:1px dashed var(--line);padding-top:20px;display:none}
+  .share-panel.show{display:block;animation:rise .45s ease both}
+  .share-panel h3{margin:0 0 4px;font-size:16px}
+  .share-panel p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+  .link-row{display:flex;gap:8px;margin-bottom:12px}
+  .link-row input{flex:1;min-width:0;font-size:13.5px;color:var(--muted)}
+  .link-row .btn{min-height:50px;padding:12px 18px;flex:none}
+  .privacy{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px;line-height:1.5;margin-top:16px}
+  .privacy svg{width:16px;height:16px;flex:none;margin-top:2px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- christmas card preview ---------- */
+  .preview-head{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+  .preview-head span{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .example-badge{
+    font-size:12px;font-weight:700;color:#7a5510;background:rgba(242,193,78,.28);
+    border:1px solid rgba(201,147,39,.45);padding:4px 10px;border-radius:999px;
+  }
+  .xcard{
+    --card-bg:linear-gradient(160deg,#11452c,#071f16 70%);
+    --card-ink:#fff8e7; --card-muted:rgba(255,248,231,.72); --card-accent:var(--gold-bright); --card-frame:rgba(242,193,78,.55);
+    position:relative;border-radius:30px;overflow:hidden;color:var(--card-ink);
+    background:var(--card-bg);box-shadow:var(--shadow);
+    min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:56px 34px 44px;
+  }
+  .xcard[data-theme="midnight"]{
+    --card-bg:linear-gradient(165deg,#232c63,#0b1026 72%);
+    --card-ink:#f7ead0; --card-muted:rgba(247,234,208,.7); --card-accent:#f5c86b; --card-frame:rgba(245,200,107,.5);
+  }
+  .xcard[data-theme="pastel"]{
+    --card-bg:linear-gradient(160deg,#fdeef2,#dff3ea 75%);
+    --card-ink:#234236; --card-muted:rgba(35,66,54,.68); --card-accent:#c24a68; --card-frame:rgba(201,147,39,.55);
+  }
+  .xcard::before{
+    content:"";position:absolute;inset:14px;border:1.5px solid var(--card-frame);border-radius:20px;pointer-events:none;
+  }
+  .xcard .garland{
+    position:absolute;top:0;left:0;right:0;height:44px;pointer-events:none;
+    background-image:
+      radial-gradient(circle 5px at 30px 18px,#e63946 98%,transparent),
+      radial-gradient(circle 5px at 90px 30px,var(--gold-bright) 98%,transparent),
+      radial-gradient(circle 5px at 150px 16px,#57b06a 98%,transparent),
+      radial-gradient(circle 5px at 210px 30px,#e63946 98%,transparent),
+      radial-gradient(circle 5px at 270px 18px,var(--gold-bright) 98%,transparent),
+      radial-gradient(circle 5px at 330px 30px,#57b06a 98%,transparent),
+      radial-gradient(circle 5px at 390px 16px,#e63946 98%,transparent),
+      radial-gradient(circle 5px at 450px 30px,var(--gold-bright) 98%,transparent);
+    background-repeat:repeat-x;background-size:480px 44px;
+    filter:drop-shadow(0 0 6px rgba(242,193,78,.65));
+  }
+  .xcard .star{width:44px;height:44px;color:var(--card-accent);margin-bottom:14px;filter:drop-shadow(0 0 12px rgba(242,193,78,.7))}
+  .xcard .merry{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(21px,5vw,26px);color:var(--card-accent);margin:0;
+  }
+  .xcard .to-name{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+    font-size:clamp(40px,9vw,58px);line-height:1.05;margin:8px 0 16px;word-break:break-word;max-width:100%;
+  }
+  .xcard .divider{display:flex;align-items:center;gap:12px;width:min(220px,60%);margin:0 auto 18px;color:var(--card-accent)}
+  .xcard .divider::before,.xcard .divider::after{content:"";flex:1;height:1px;background:var(--card-frame)}
+  .xcard .msg{
+    font-size:17.5px;line-height:1.65;margin:0;max-width:420px;color:var(--card-ink);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .xcard .from{
+    margin-top:22px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:22px;color:var(--card-muted);word-break:break-word;max-width:100%;
+  }
+  .xcard .tree{position:absolute;bottom:20px;right:24px;width:54px;opacity:.9;pointer-events:none}
+  .xcard .tree.left{right:auto;left:24px;transform:scaleX(-1)}
+
+  /* ---------- wrapped preview ---------- */
+  .wcard{
+    --w-fg:#ffffff; --w-accent:#ffd23f; --w-muted:rgba(255,255,255,.78);
+    position:relative;border-radius:30px;overflow:hidden;color:var(--w-fg);
+    aspect-ratio:4/5;box-shadow:var(--shadow);
+    background:linear-gradient(155deg,#5b21b6,#c026d3 52%,#f97316 115%);
+    padding:7.5% 8%;display:flex;flex-direction:column;
+    font-family:"Archivo",sans-serif;container-type:inline-size;
+  }
+  .wcard[data-theme="lime"]{
+    background:linear-gradient(155deg,#0f2e1d,#166534 45%,#84cc16 125%);
+    --w-accent:#d9f99d;
+  }
+  .wcard[data-theme="crimson"]{
+    background:linear-gradient(155deg,#3b0a14,#9e1b2e 52%,#f59e0b 125%);
+    --w-accent:#fde68a;
+  }
+  .wcard .orb{position:absolute;border-radius:50%;pointer-events:none}
+  .wcard .orb1{width:62%;aspect-ratio:1;right:-24%;top:-18%;background:rgba(255,255,255,.14)}
+  .wcard .orb2{width:46%;aspect-ratio:1;left:-20%;bottom:-12%;background:rgba(0,0,0,.16)}
+  .wcard .bars{position:absolute;right:8%;top:6%;display:flex;gap:5px;align-items:flex-end;opacity:.9}
+  .wcard .bars i{display:block;width:7px;border-radius:4px;background:var(--w-accent)}
+  .wcard > *{position:relative;z-index:1}
+  .wcard .kicker{font-size:2.5cqw;font-weight:800;letter-spacing:.32em;color:var(--w-accent);margin:0}
+  .wcard .year{font-size:13.7cqw;font-weight:900;line-height:.95;margin:4px 0 0;letter-spacing:-.01em}
+  .wcard .wrapped-word{font-size:8.9cqw;font-weight:900;line-height:1;margin:0;letter-spacing:.02em}
+  .wcard .wname{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:4.6cqw;margin:1.8cqw 0 0;color:var(--w-fg);word-break:break-word;
+  }
+  .wcard .wlabel{font-size:2.5cqw;font-weight:800;letter-spacing:.28em;color:var(--w-accent);margin:0 0 8px}
+  .wcard .wins{list-style:none;margin:0;padding:0;display:grid;gap:1.6cqw}
+  .wcard .wins li{display:flex;gap:2.4cqw;align-items:flex-start;font-size:3.7cqw;font-weight:600;line-height:1.3}
+  .wcard .wins .n{
+    flex:none;width:4.9cqw;height:4.9cqw;min-width:20px;min-height:20px;border-radius:50%;display:grid;place-items:center;
+    background:var(--w-accent);color:#1c1206;font-size:2.5cqw;font-weight:900;margin-top:1px;
+  }
+  .wcard .wins .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+  .wcard .lesson{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:4.25cqw;line-height:1.28;margin:0;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;
+  }
+  .wcard .word2027{
+    font-size:9.6cqw;font-weight:900;line-height:1;margin:0;text-transform:uppercase;
+    letter-spacing:.01em;word-break:break-word;color:var(--w-accent);
+  }
+  .wcard .wfoot{
+    margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);
+    display:flex;justify-content:space-between;gap:12px;
+    font-size:2.4cqw;font-weight:700;letter-spacing:.08em;color:var(--w-muted);
+  }
+  .wcard .section{margin-top:4.6cqw}
+
+  /* ---------- recipient / unwrap ---------- */
+  .recipient{display:none;text-align:center;padding:26px 6px 10px}
+  .recipient.show{display:block}
+  .recipient .for-line{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(22px,6vw,30px);color:var(--muted);margin:0;
+  }
+  .recipient .for-name{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+    font-size:clamp(46px,12vw,76px);line-height:1.05;margin:6px auto 8px;max-width:720px;word-break:break-word;
+  }
+  .recipient .from-line{color:var(--muted);font-size:16px;margin:0 0 8px}
+  .gift-stage{position:relative;display:grid;place-items:center;padding:44px 0 20px;min-height:340px}
+  .gift-glow{
+    position:absolute;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,193,78,.4),transparent 65%);
+    transform:scale(.6);opacity:.55;transition:transform .8s ease,opacity .8s ease;pointer-events:none;
+  }
+  .gift-stage.opened .gift-glow{transform:scale(1.5);opacity:1}
+  .gift-btn{
+    position:relative;background:none;border:0;cursor:pointer;padding:26px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .gift{--gift:#c6283c;--gift-dark:#9e1b2e;--ribbon:#f2c14e;display:block;position:relative;width:210px;height:196px;animation:bob 2.6s ease-in-out infinite}
+  .recipient[data-theme="midnight"] .gift{--gift:#232c63;--gift-dark:#141b42;--ribbon:#f5c86b}
+  .recipient[data-theme="pastel"] .gift{--gift:#f2a7bb;--gift-dark:#e2829c;--ribbon:#7fc8a9}
+  .gift .box{
+    position:absolute;left:14px;right:14px;bottom:0;height:138px;border-radius:10px;
+    background:linear-gradient(180deg,var(--gift),var(--gift-dark));
+    box-shadow:0 26px 44px rgba(0,0,0,.32),inset 0 -18px 28px rgba(0,0,0,.22);
+    transition:transform .6s ease;
+  }
+  .gift .box::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:38px;transform:translateX(-50%);background:var(--ribbon)}
+  .gift .lid{
+    position:absolute;left:0;right:0;top:34px;height:50px;border-radius:12px;z-index:2;
+    background:linear-gradient(180deg,var(--gift),var(--gift-dark));
+    box-shadow:0 12px 24px rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.25);
+    transition:transform .75s cubic-bezier(.2,.9,.3,1.2),opacity .6s ease;
+  }
+  .gift .lid::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:38px;transform:translateX(-50%);background:var(--ribbon)}
+  .gift .bow{position:absolute;top:0;left:50%;width:120px;height:44px;transform:translateX(-50%);z-index:3;transition:transform .75s cubic-bezier(.2,.9,.3,1.2),opacity .6s ease}
+  .gift .bow i{
+    position:absolute;top:4px;width:56px;height:36px;border:9px solid var(--ribbon);border-radius:50%;
+  }
+  .gift .bow i:first-child{left:0;transform:rotate(-24deg)}
+  .gift .bow i:last-child{right:0;transform:rotate(24deg)}
+  .gift-stage.opened .gift-btn{pointer-events:none}
+  .gift-stage.opened .gift{animation:none}
+  .gift-stage.opened .lid{transform:translate(-70px,-120px) rotate(-26deg);opacity:0}
+  .gift-stage.opened .bow{transform:translate(calc(-50% + 60px),-150px) rotate(30deg);opacity:0}
+  .gift-stage.opened .box{transform:scale(.94)}
+  .tap-hint{
+    display:inline-flex;align-items:center;gap:9px;margin-top:6px;padding:11px 20px;border-radius:999px;
+    background:var(--pine);color:#fff6df;font-weight:700;font-size:15px;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .revealed{display:none;max-width:560px;margin:6px auto 0}
+  .revealed.show{display:block;animation:reveal .7s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes reveal{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+  .revealed .xcard{min-height:430px}
+  .recipient-ctas{display:none;max-width:560px;margin:24px auto 0;gap:12px}
+  .recipient-ctas.show{display:grid;animation:rise .6s ease .15s both}
+  .recipient-ctas .btn{width:100%}
+  .replay{
+    background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px;
+  }
+
+  .mode-panel{display:none}
+  .mode-panel.active{display:block;animation:rise .45s ease both}
+  footer{
+    text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;
+    margin-top:52px;padding-top:24px;border-top:1px solid var(--line);
+  }
+  footer strong{color:var(--ink)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <!-- ============ RECIPIENT / UNWRAP VIEW ============ -->
+  <section class="recipient" id="recipientView" data-theme="classic" aria-live="polite">
+    <div class="preview-bar" id="previewBar">
+      <span id="previewBarText">Preview — this is exactly what they’ll see</span>
+      <button type="button" id="backToEditingBtn">← Back to editing</button>
+    </div>
+    <p class="for-line">A gift for</p>
+    <h1 class="for-name" id="giftForName">Friend</h1>
+    <p class="from-line" id="giftFromLine"></p>
+
+    <div class="gift-stage" id="giftStage">
+      <div class="gift-glow"></div>
+      <div>
+        <button class="gift-btn" id="giftBtn" type="button" aria-label="Tap to unwrap your gift">
+          <span class="gift" aria-hidden="true">
+            <span class="bow"><i></i><i></i></span>
+            <span class="lid"></span>
+            <span class="box"></span>
+          </span>
+        </button>
+        <div><span class="tap-hint" id="tapHint">Tap the gift to unwrap</span></div>
+      </div>
+    </div>
+
+    <div class="revealed" id="revealedCard"></div>
+
+    <div class="recipient-ctas" id="recipientCtas">
+      <button class="btn btn-primary" id="makeYoursBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
+        Make yours — send a gift to someone
+      </button>
+      <button class="btn btn-ghost" id="makeWrappedBtn" type="button">Create your 2026 Wrapped card</button>
+      <button class="replay" id="replayBtn" type="button">Replay the unwrap</button>
+    </div>
+  </section>
+
+  <!-- ============ CREATOR VIEW ============ -->
+  <div id="creatorView">
+    <nav class="switcher" aria-label="Choose card type">
+      <button type="button" id="tabXmas" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
+        Christmas Card
+      </button>
+      <button type="button" id="tabWrapped" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+        2026 Wrapped
+      </button>
+    </nav>
+
+    <header class="hero">
+      <span class="pill"><span class="dot"></span> Free · No sign-up · Ready in 30 seconds</span>
+      <h1 id="heroTitle">Send a gift they get to <em>unwrap.</em></h1>
+      <p id="heroSub">Write a Christmas card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti, snow, and your message inside.</p>
+      <ol class="how" aria-label="How it works">
+        <li><span class="n">1</span> Fill name + message</li>
+        <li><span class="n">2</span> Send the link on WhatsApp</li>
+        <li><span class="n">3</span> They tap to unwrap your card</li>
+      </ol>
+    </header>
+
+    <!-- ===== MODE 1: CHRISTMAS ===== -->
+    <section class="mode-panel active" id="panelXmas">
+      <div class="grid">
+        <div class="panel">
+          <h2>Your Christmas card</h2>
+          <p class="sub">Fill this in and we’ll turn it into a link only your person can open. Emoji and any language work fine.</p>
+
+          <div class="row2">
+            <div>
+              <label for="toName">Who’s it for?</label>
+              <input type="text" id="toName" maxlength="40" placeholder="e.g. Priya" autocomplete="off" />
+            </div>
+            <div>
+              <label for="fromName">Your name</label>
+              <input type="text" id="fromName" maxlength="40" placeholder="e.g. Aarav" autocomplete="off" />
+            </div>
+          </div>
+
+          <label for="xMessage">Your message <span class="counter" id="msgCounter">0 / 280</span></label>
+          <textarea id="xMessage" maxlength="280" placeholder="Write something they’ll smile at…"></textarea>
+          <div class="chips" id="presetChips" aria-label="Message ideas"></div>
+
+          <label>Pick a theme</label>
+          <div class="themes" id="xThemes" role="group" aria-label="Christmas card theme">
+            <button type="button" class="theme-opt" data-theme="classic" aria-pressed="true">
+              <span class="swatch" style="background:linear-gradient(135deg,#14532d,#c6283c)"></span>
+              <span class="tname">Classic Pine</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="midnight" aria-pressed="false">
+              <span class="swatch" style="background:linear-gradient(135deg,#232c63,#f5c86b)"></span>
+              <span class="tname">Midnight Gold</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="pastel" aria-pressed="false">
+              <span class="swatch" style="background:linear-gradient(135deg,#f6c6d3,#bfe6d2)"></span>
+              <span class="tname">Snowy Pastel</span>
+            </button>
+          </div>
+
+          <div class="cta-block">
+            <button class="btn btn-primary" id="createLinkBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.4 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.5-1.5"/></svg>
+              Create my card link
+            </button>
+          </div>
+
+          <div class="share-panel" id="sharePanel">
+            <h3 id="sharePanelTitle">Your gift link is ready</h3>
+            <p id="sharePanelText">Send it to <strong id="shareToName">them</strong> — they’ll see a wrapped gift with their name on it. The link updates as you type.</p>
+            <div class="site-field">
+              <label for="siteAddress">Site address <span class="hint">(your deployed domain, e.g. unwrap.vercel.app)</span></label>
+              <input type="text" id="siteAddress" placeholder="unwrap.vercel.app" autocomplete="off" inputmode="url" style="margin-bottom:12px" />
+            </div>
+            <div class="link-row">
+              <input type="text" id="cardLink" readonly aria-label="Your card link" />
+              <button class="btn btn-ghost" id="copyLinkBtn" type="button">Copy</button>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-wa" id="waShareBtn" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                Send on WhatsApp
+              </a>
+              <button class="btn btn-ghost" id="previewRecipientBtn" type="button">Preview as recipient</button>
+            </div>
+          </div>
+
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Your card lives in the link itself — nothing is stored, no account, no tracking. Only people with the link can read it.</span>
+          </p>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-head">
+            <span>Live preview</span>
+            <span class="example-badge" id="xExampleBadge">Example — start typing</span>
+          </div>
+          <div id="xPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODE 2: WRAPPED ===== -->
+    <section class="mode-panel" id="panelWrapped">
+      <div class="grid">
+        <div class="panel">
+          <h2>Your 2026 Wrapped</h2>
+          <p class="sub">Three wins, one lesson, one word for 2027. Download it as a PNG sized for Instagram and LinkedIn.</p>
+
+          <label for="wName">Your name</label>
+          <input type="text" id="wName" maxlength="32" placeholder="e.g. Aarav Sharma" autocomplete="off" />
+
+          <label>Your 3 wins of 2026</label>
+          <input type="text" id="win1" maxlength="70" placeholder="Win 1 — e.g. Shipped my first product" autocomplete="off" style="margin-bottom:10px" />
+          <input type="text" id="win2" maxlength="70" placeholder="Win 2 — e.g. Ran my first 10K" autocomplete="off" style="margin-bottom:10px" />
+          <input type="text" id="win3" maxlength="70" placeholder="Win 3 — e.g. Moved to a new city" autocomplete="off" />
+
+          <label for="wLesson">One lesson 2026 taught you</label>
+          <textarea id="wLesson" maxlength="110" placeholder="e.g. Small steps every day beat big plans once a year." style="min-height:76px"></textarea>
+
+          <label for="wWord">Your word for 2027 <span class="hint">(one word)</span></label>
+          <input type="text" id="wWord" maxlength="18" placeholder="e.g. BUILD" autocomplete="off" />
+
+          <label>Pick a style</label>
+          <div class="themes" id="wThemes" role="group" aria-label="Wrapped card style">
+            <button type="button" class="theme-opt" data-theme="violet" aria-pressed="true">
+              <span class="swatch" style="background:linear-gradient(135deg,#5b21b6,#c026d3,#f97316)"></span>
+              <span class="tname">Electric Violet</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="lime" aria-pressed="false">
+              <span class="swatch" style="background:linear-gradient(135deg,#0f2e1d,#84cc16)"></span>
+              <span class="tname">Acid Lime</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="crimson" aria-pressed="false">
+              <span class="swatch" style="background:linear-gradient(135deg,#9e1b2e,#f59e0b)"></span>
+              <span class="tname">Crimson Gold</span>
+            </button>
+          </div>
+
+          <div class="cta-block">
+            <button class="btn btn-gold" id="downloadBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              Download PNG (1080 × 1350)
+            </button>
+          </div>
+          <div class="site-field">
+            <label for="siteAddressW">Site address <span class="hint">(optional — adds the link to your caption)</span></label>
+            <input type="text" id="siteAddressW" placeholder="unwrap.vercel.app" autocomplete="off" inputmode="url" />
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-wa" id="wWaBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              WhatsApp caption
+            </a>
+            <a class="btn btn-li" id="wLiBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.16z"/></svg>
+              Post on LinkedIn
+            </a>
+          </div>
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>Download the PNG first, then attach it to your post — the caption buttons above prefill your text.</span>
+          </p>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-head">
+            <span>Live preview</span>
+            <span class="example-badge" id="wExampleBadge">Example — start typing</span>
+          </div>
+          <div id="wPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Made by FrontierX</strong> · Merry Christmas, and here’s to 2027.<br />
+      Your card lives in the link — nothing is stored, no sign-up, no tracking.
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= encoding (emoji + any language safe) ================= */
+  function encodeCard(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodeCard(str){
+    try{
+      var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var obj = JSON.parse(new TextDecoder().decode(bytes));
+      if (!obj || typeof obj !== "object") return null;
+      var themes = ["classic", "midnight", "pastel"];
+      return {
+        to: String(obj.t || "").slice(0, 40),
+        from: String(obj.f || "").slice(0, 40),
+        msg: String(obj.m || "").slice(0, 280),
+        theme: themes.indexOf(obj.th) >= 0 ? obj.th : "classic"
+      };
+    }catch(e){ return null; }
+  }
+  /* On a public host (muse.ai, *.vercel.app, frontierx.in, ...) the card
+     link is simply this page's own address + the card code, and no site
+     address is ever asked for. Internal gateway hosts (e.g. *.cf.*) are
+     not shareable, so there — and only there — a deployed site address
+     can be entered as a fallback. */
+  var DEFAULT_SITE = "";
+  var siteAddress = DEFAULT_SITE;
+  function isInternalHost(host){
+    host = String(host || "").toLowerCase();
+    if (!host || host.indexOf(".") < 0) return true;
+    if (host === "localhost" || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return true;
+    if (/\.(local|internal|lan|home|invalid|test|example)$/.test(host)) return true;
+    return host.split(".").indexOf("cf") >= 0;
+  }
+  function publicBase(){
+    if (!/^https?:$/.test(window.location.protocol)) return "";
+    if (isInternalHost(window.location.hostname)) return "";
+    return window.location.origin + window.location.pathname;
+  }
+  function siteBase(){
+    var pub = publicBase();
+    if (pub) return pub;
+    var v = String(siteAddress || "").trim().replace(/\s+/g, "");
+    if (!v) return "";
+    v = v.split("#")[0].split("?")[0];
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    var host = v.replace(/^https?:\/\//i, "").split("/")[0];
+    if (isInternalHost(host)) return "";
+    return v.replace(/\/+$/, "");
+  }
+  function cardLink(code){
+    var base = siteBase();
+    if (!base) return code;
+    var path = "";
+    try{ path = new URL(base).pathname; }catch(e){}
+    return base + ((path === "" || path === "/") ? "/" : "") + code;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ================= christmas card markup ================= */
+  var STAR = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.1.7-5.3 4.8 1.5 7-6.2-3.7-6.2 3.7 1.5-7L2 9.1l7.1-.7L12 1.8z"/></svg>';
+  var TREE = '<svg class="tree" viewBox="0 0 60 84" aria-hidden="true"><path d="M30 2 L46 26 H38 L52 46 H42 L56 66 H4 L18 46 H8 L22 26 H14 Z" fill="#1d6b43"/><rect x="25" y="66" width="10" height="12" rx="2" fill="#7a4a21"/><circle cx="24" cy="34" r="3.4" fill="#e63946"/><circle cx="37" cy="46" r="3.4" fill="#f2c14e"/><circle cx="27" cy="56" r="3.4" fill="#e63946"/><circle cx="40" cy="28" r="2.8" fill="#f2c14e"/></svg>';
+  var TREE_L = TREE.replace('class="tree"', 'class="tree left"');
+
+  function xCardHTML(to, from, msg, theme){
+    return '<div class="xcard" data-theme="' + esc(theme) + '">' +
+      '<div class="garland"></div>' + STAR +
+      '<p class="merry">Merry Christmas,</p>' +
+      '<h3 class="to-name">' + esc(to) + '</h3>' +
+      '<div class="divider" aria-hidden="true">&#10038;</div>' +
+      '<p class="msg">' + esc(msg) + '</p>' +
+      '<p class="from">— with love, ' + esc(from) + '</p>' +
+      TREE_L + TREE +
+    '</div>';
+  }
+
+  /* ================= christmas creator ================= */
+  var PRESETS = [
+    { label: "Warm & classic", text: "Wishing you a Christmas as warm as your heart and as bright as the lights on the tree. Hope the new year brings you everything you’ve been quietly wishing for." },
+    { label: "Short & sweet", text: "Merry Christmas! Sending you love, good food, and zero awkward family questions this year." },
+    { label: "For family far away", text: "Miles apart, but you’re right here in my heart this Christmas. Miss you more than words — call me when the cake is cut!" },
+    { label: "A little funny", text: "I was going to buy you something amazing, but then I remembered my presence is the real present. Merry Christmas!" }
+  ];
+  var EXAMPLE_X = { to: "Priya", from: "Aarav", msg: PRESETS[0].text };
+  var xTheme = "classic";
+  var linkCreated = false;
+
+  var chipsWrap = $("presetChips");
+  PRESETS.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = p.label;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){
+      $("xMessage").value = p.text;
+      syncChips(); updateXmas();
+      $("xMessage").focus();
+    });
+    chipsWrap.appendChild(b);
+  });
+  function syncChips(){
+    var v = $("xMessage").value;
+    Array.prototype.forEach.call(chipsWrap.children, function(chip, i){
+      chip.setAttribute("aria-pressed", PRESETS[i].text === v ? "true" : "false");
+    });
+  }
+
+  function xValues(){
+    return {
+      to: $("toName").value.trim(),
+      from: $("fromName").value.trim(),
+      msg: $("xMessage").value.trim()
+    };
+  }
+  function updateXmas(){
+    var v = xValues();
+    var isExample = !v.to && !v.from && !v.msg;
+    $("xExampleBadge").style.display = isExample ? "" : "none";
+    $("xPreview").innerHTML = xCardHTML(
+      v.to || EXAMPLE_X.to, v.from || EXAMPLE_X.from, v.msg || EXAMPLE_X.msg, xTheme
+    );
+    $("msgCounter").textContent = $("xMessage").value.length + " / 280";
+    if (linkCreated) refreshLink();
+  }
+  function refreshLink(){
+    var v = xValues();
+    var to = v.to || "Friend";
+    var from = v.from || "Someone who thinks you’re great";
+    var msg = v.msg || PRESETS[1].text;
+    var code = "#c=" + encodeCard({ t: to, f: from, m: msg, th: xTheme });
+    var link = cardLink(code);
+    var hasSite = !!siteBase();
+    $("cardLink").value = link;
+    $("sharePanelTitle").textContent = hasSite ? "Your gift link is ready" : "Your card code is ready";
+    $("sharePanelText").innerHTML = hasSite
+      ? "Send it to <strong>" + esc(to) + "</strong> — they’ll see a wrapped gift with their name on it. The link updates as you type."
+      : "Tap “Preview as recipient” to see exactly what <strong>" + esc(to) + "</strong> will get. To send it, add your deployed site address above and this becomes a full link.";
+    var waText = hasSite
+      ? "🎄 " + from + " sent you a Christmas gift to unwrap, " + to + "!\n\nTap to open it: " + link
+      : "🎄 " + from + " made you a Christmas gift card, " + to + "! Card code: " + code;
+    $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
+  }
+  function currentCard(){
+    var v = xValues();
+    return {
+      to: v.to || "Friend",
+      from: v.from || "Someone who thinks you’re great",
+      msg: v.msg || PRESETS[1].text,
+      theme: xTheme
+    };
+  }
+  $("createLinkBtn").addEventListener("click", function(){
+    linkCreated = true;
+    refreshLink();
+    var panel = $("sharePanel");
+    panel.classList.add("show");
+    panel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+    burstConfetti(70);
+  });
+  $("copyLinkBtn").addEventListener("click", function(){
+    var input = $("cardLink");
+    var btn = this;
+    function done(){
+      btn.textContent = "Copied ✓";
+      setTimeout(function(){ btn.textContent = "Copy"; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(input.value).then(done, function(){
+        input.select(); document.execCommand("copy"); done();
+      });
+    } else {
+      input.select(); document.execCommand("copy"); done();
+    }
+  });
+
+  ["toName", "fromName", "xMessage"].forEach(function(id){
+    $(id).addEventListener("input", function(){ syncChips(); updateXmas(); });
+  });
+  $("xThemes").addEventListener("click", function(e){
+    var btn = e.target.closest(".theme-opt");
+    if (!btn) return;
+    xTheme = btn.getAttribute("data-theme");
+    Array.prototype.forEach.call(this.children, function(c){
+      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+    });
+    updateXmas();
+  });
+
+  /* ================= wrapped creator ================= */
+  var EXAMPLE_W = {
+    name: "Aarav Sharma",
+    wins: ["Shipped my first product to real users", "Grew my network across two cities", "Stayed consistent, even on hard weeks"],
+    lesson: "Small steps every day beat big plans once a year.",
+    word: "BUILD"
+  };
+  var wTheme = "violet";
+  var W_THEMES = {
+    violet:  { stops: ["#5b21b6", "#c026d3", "#f97316"], accent: "#ffd23f", fg: "#ffffff", muted: "rgba(255,255,255,.78)", dark: "#1c1206" },
+    lime:    { stops: ["#0f2e1d", "#166534", "#84cc16"], accent: "#d9f99d", fg: "#ffffff", muted: "rgba(255,255,255,.8)",  dark: "#14260a" },
+    crimson: { stops: ["#3b0a14", "#9e1b2e", "#f59e0b"], accent: "#fde68a", fg: "#ffffff", muted: "rgba(255,255,255,.82)", dark: "#2c1503" }
+  };
+
+  function wValues(){
+    return {
+      name: $("wName").value.trim(),
+      wins: [$("win1").value.trim(), $("win2").value.trim(), $("win3").value.trim()],
+      lesson: $("wLesson").value.trim(),
+      word: $("wWord").value.trim()
+    };
+  }
+  function wDisplay(){
+    var v = wValues();
+    return {
+      name: v.name || EXAMPLE_W.name,
+      wins: v.wins.map(function(w, i){ return w || EXAMPLE_W.wins[i]; }),
+      lesson: v.lesson || EXAMPLE_W.lesson,
+      word: (v.word || EXAMPLE_W.word).toUpperCase(),
+      isExample: !v.name && !v.wins.join("") && !v.lesson && !v.word
+    };
+  }
+  function updateWrapped(){
+    var d = wDisplay();
+    $("wExampleBadge").style.display = d.isExample ? "" : "none";
+    $("wPreview").innerHTML =
+      '<div class="wcard" data-theme="' + esc(wTheme) + '">' +
+        '<div class="orb orb1"></div><div class="orb orb2"></div>' +
+        '<div class="bars" aria-hidden="true"><i style="height:16px"></i><i style="height:28px"></i><i style="height:40px"></i><i style="height:24px"></i></div>' +
+        '<p class="kicker">MY YEAR IN REVIEW</p>' +
+        '<p class="year">2026</p>' +
+        '<p class="wrapped-word">WRAPPED</p>' +
+        '<p class="wname">for ' + esc(d.name) + '</p>' +
+        '<div class="section"><p class="wlabel">MY THREE WINS</p><ol class="wins">' +
+          d.wins.map(function(w, i){
+            return '<li><span class="n">' + (i + 1) + '</span><span class="t">' + esc(w) + '</span></li>';
+          }).join("") +
+        '</ol></div>' +
+        '<div class="section"><p class="wlabel">THE LESSON</p><p class="lesson">“' + esc(d.lesson) + '”</p></div>' +
+        '<div class="section"><p class="wlabel">MY WORD FOR 2027</p><p class="word2027">' + esc(d.word) + '</p></div>' +
+        '<div class="wfoot"><span>MADE BY FRONTIERX</span><span>2026 → 2027</span></div>' +
+      '</div>';
+    var base = siteBase();
+    var caption = "My 2026 Wrapped ✨\n\nThree wins, one hard-earned lesson, and my word for 2027: " + d.word + "." +
+      (base ? "\n\nMake yours in 30 seconds: " + base : "\n\nMade by FrontierX");
+    $("wWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
+    $("wLiBtn").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(caption);
+  }
+  ["wName", "win1", "win2", "win3", "wLesson", "wWord"].forEach(function(id){
+    $(id).addEventListener("input", updateWrapped);
+  });
+  $("wThemes").addEventListener("click", function(e){
+    var btn = e.target.closest(".theme-opt");
+    if (!btn) return;
+    wTheme = btn.getAttribute("data-theme");
+    Array.prototype.forEach.call(this.children, function(c){
+      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+    });
+    updateWrapped();
+  });
+
+  /* ================= wrapped PNG (1080 x 1350) ================= */
+  function wrapLines(ctx, text, maxWidth, maxLines){
+    var words = String(text).split(/\s+/).filter(Boolean);
+    var lines = [], line = "";
+    for (var i = 0; i < words.length; i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width <= maxWidth || !line){
+        line = test;
+      } else {
+        lines.push(line); line = words[i];
+        if (lines.length === maxLines - 1) break;
+      }
+    }
+    if (lines.length < maxLines){
+      /* collect any remaining words into the last line, ellipsised if needed */
+      var used = lines.join(" ").split(/\s+/).filter(Boolean).length;
+      var rest = words.slice(used).join(" ");
+      var last = rest || line;
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth && ctx.measureText(last).width > maxWidth){
+        last = last.slice(0, -1).trim();
+        if (ctx.measureText(last + "…").width <= maxWidth){ last = last + "…"; break; }
+      }
+      if (last) lines.push(last);
+    } else if (line){
+      var lastLine = lines[lines.length - 1];
+      if (ctx.measureText(lastLine + "…").width <= maxWidth) lines[lines.length - 1] = lastLine + "…";
+    }
+    return lines.slice(0, maxLines);
+  }
+  function fitFont(ctx, text, weight, family, startSize, maxWidth, minSize){
+    var size = startSize;
+    while (size > minSize){
+      ctx.font = weight + " " + size + "px " + family;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 4;
+    }
+    ctx.font = weight + " " + size + "px " + family;
+    return size;
+  }
+
+  function drawWrappedPNG(){
+    var d = wDisplay();
+    var t = W_THEMES[wTheme];
+    var W = 1080, H = 1350, PAD = 88, CW = W - PAD * 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+
+    var grad = ctx.createLinearGradient(0, 0, W * 0.85, H);
+    grad.addColorStop(0, t.stops[0]);
+    grad.addColorStop(0.55, t.stops[1]);
+    grad.addColorStop(1, t.stops[2]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* decorative orbs + equaliser bars */
+    ctx.fillStyle = "rgba(255,255,255,.13)";
+    ctx.beginPath(); ctx.arc(W - 60, 60, 330, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,.15)";
+    ctx.beginPath(); ctx.arc(30, H - 40, 250, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = t.accent;
+    [42, 74, 106, 62].forEach(function(h, i){
+      var x = W - PAD - 150 + i * 40;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, 92 + (106 - h), 18, h, 9); else ctx.rect(x, 92 + (106 - h), 18, h);
+      ctx.fill();
+    });
+
+    ctx.textBaseline = "alphabetic";
+    var y = 104;
+
+    function label(text, yy){
+      ctx.fillStyle = t.accent;
+      ctx.font = "800 27px Archivo, sans-serif";
+      try{ ctx.letterSpacing = "8px"; }catch(e){}
+      ctx.fillText(text, PAD, yy);
+      try{ ctx.letterSpacing = "0px"; }catch(e){}
+    }
+
+    label("MY YEAR IN REVIEW", y);
+    ctx.fillStyle = t.fg;
+    ctx.font = "900 148px Archivo, sans-serif";
+    y += 136; ctx.fillText("2026", PAD - 6, y);
+    ctx.font = "900 96px Archivo, sans-serif";
+    y += 92; ctx.fillText("WRAPPED", PAD - 4, y);
+
+    y += 58;
+    ctx.fillStyle = t.fg;
+    fitFont(ctx, "for " + d.name, "italic 600", "'Cormorant Garamond', Georgia, serif", 52, CW, 30);
+    ctx.fillText("for " + d.name, PAD, y);
+
+    /* wins */
+    y += 56;
+    label("MY THREE WINS", y); y += 24;
+    d.wins.forEach(function(win, i){
+      ctx.font = "600 40px Archivo, sans-serif";
+      var lines = wrapLines(ctx, win, CW - 84, 2);
+      var rowH = Math.max(50, lines.length * 47);
+      ctx.fillStyle = t.accent;
+      ctx.beginPath(); ctx.arc(PAD + 26, y + 28, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = t.dark;
+      ctx.font = "900 27px Archivo, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(i + 1), PAD + 26, y + 38);
+      ctx.textAlign = "left";
+      ctx.fillStyle = t.fg;
+      ctx.font = "600 40px Archivo, sans-serif";
+      lines.forEach(function(ln, li){
+        ctx.fillText(ln, PAD + 84, y + 42 + li * 47);
+      });
+      y += rowH + 16;
+    });
+
+    /* lesson */
+    y += 22;
+    label("THE LESSON", y); y += 50;
+    ctx.fillStyle = t.fg;
+    ctx.font = "italic 600 46px 'Cormorant Garamond', Georgia, serif";
+    var lessonLines = wrapLines(ctx, "\u201c" + d.lesson + "\u201d", CW, 3);
+    lessonLines.forEach(function(ln){
+      ctx.fillText(ln, PAD, y);
+      y += 52;
+    });
+
+    /* word for 2027 — anchored above the footer so it never collides */
+    var wordY = H - 182;
+    label("MY WORD FOR 2027", wordY - 104);
+    ctx.fillStyle = t.accent;
+    fitFont(ctx, d.word, "900", "Archivo, sans-serif", 104, CW, 44);
+    ctx.fillText(d.word, PAD - 3, wordY);
+
+    /* footer */
+    ctx.strokeStyle = "rgba(255,255,255,.4)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, H - 118); ctx.lineTo(W - PAD, H - 118); ctx.stroke();
+    ctx.fillStyle = t.muted;
+    ctx.font = "700 26px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "3px"; }catch(e){}
+    ctx.fillText("MADE BY FRONTIERX", PAD, H - 68);
+    var right = "2026 → 2027";
+    ctx.fillText(right, W - PAD - ctx.measureText(right).width, H - 68);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+
+    return canvas;
+  }
+
+  $("downloadBtn").addEventListener("click", function(){
+    var btn = this;
+    var original = btn.innerHTML;
+    btn.disabled = true;
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function(){
+      var canvas = drawWrappedPNG();
+      var slug = (wDisplay().name || "my").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my";
+      canvas.toBlob(function(blob){
+        btn.disabled = false;
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "2026-wrapped-" + slug + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        btn.innerHTML = "Downloaded ✓ — now attach it to your post";
+        setTimeout(function(){ btn.innerHTML = original; }, 3200);
+        burstConfetti(60);
+      }, "image/png");
+    });
+  });
+
+  /* ================= mode switching ================= */
+  var HERO = {
+    xmas: {
+      title: 'Send a gift they get to <em>unwrap.</em>',
+      sub: "Write a Christmas card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti, snow, and your message inside."
+    },
+    wrapped: {
+      title: 'Your 2026, <em>wrapped.</em>',
+      sub: "Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds."
+    }
+  };
+  function setMode(mode){
+    var isXmas = mode === "xmas";
+    $("tabXmas").setAttribute("aria-pressed", isXmas ? "true" : "false");
+    $("tabWrapped").setAttribute("aria-pressed", isXmas ? "false" : "true");
+    $("panelXmas").classList.toggle("active", isXmas);
+    $("panelWrapped").classList.toggle("active", !isXmas);
+    $("heroTitle").innerHTML = HERO[mode].title;
+    $("heroSub").textContent = HERO[mode].sub;
+  }
+  $("tabXmas").addEventListener("click", function(){ setMode("xmas"); });
+  $("tabWrapped").addEventListener("click", function(){ setMode("wrapped"); });
+
+  /* ================= recipient view ================= */
+  var recipientCard = null;
+  var previewMode = false;
+  function showRecipient(card, isPreview){
+    recipientCard = card;
+    previewMode = !!isPreview;
+    $("previewBar").classList.toggle("show", previewMode);
+    if (previewMode){
+      $("previewBarText").textContent = "Preview — exactly what " + (card.to || "they") + " will see";
+    }
+    var view = $("recipientView");
+    view.setAttribute("data-theme", card.theme);
+    $("giftForName").textContent = card.to || "Friend";
+    $("giftFromLine").textContent = card.from ? "From " + card.from + " — with love" : "";
+    $("revealedCard").innerHTML = xCardHTML(card.to || "Friend", card.from || "Someone who thinks you’re great", card.msg || PRESETS[1].text, card.theme);
+    $("creatorView").style.display = "none";
+    view.classList.add("show");
+    resetGift();
+    window.scrollTo(0, 0);
+  }
+  function resetGift(){
+    $("giftStage").classList.remove("opened");
+    $("giftStage").style.display = "";
+    $("revealedCard").classList.remove("show");
+    $("recipientCtas").classList.remove("show");
+    $("tapHint").style.display = "";
+  }
+  var unwrapping = false;
+  $("giftBtn").addEventListener("click", function(){
+    if (unwrapping) return;
+    unwrapping = true;
+    $("giftStage").classList.add("opened");
+    $("tapHint").style.display = "none";
+    burstConfetti(160);
+    setTimeout(function(){ burstConfetti(90); }, reducedMotion ? 0 : 350);
+    setTimeout(function(){
+      $("giftStage").style.display = "none";
+      $("revealedCard").classList.add("show");
+      $("recipientCtas").classList.add("show");
+      unwrapping = false;
+    }, reducedMotion ? 60 : 850);
+  });
+  $("replayBtn").addEventListener("click", resetGift);
+  function leaveRecipient(mode){
+    if (!previewMode){
+      try{ history.replaceState(null, "", window.location.pathname); }catch(e){}
+    }
+    previewMode = false;
+    $("previewBar").classList.remove("show");
+    $("recipientView").classList.remove("show");
+    $("creatorView").style.display = "";
+    setMode(mode);
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  }
+  function backToEditing(){
+    previewMode = false;
+    $("previewBar").classList.remove("show");
+    $("recipientView").classList.remove("show");
+    $("creatorView").style.display = "";
+    setMode("xmas");
+    /* form inputs were never cleared, so everything is exactly as left */
+    $("sharePanel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+  }
+  $("backToEditingBtn").addEventListener("click", backToEditing);
+  $("previewRecipientBtn").addEventListener("click", function(){
+    showRecipient(currentCard(), true);
+  });
+  $("makeYoursBtn").addEventListener("click", function(){
+    if (previewMode) backToEditing(); else leaveRecipient("xmas");
+  });
+  $("makeWrappedBtn").addEventListener("click", function(){ leaveRecipient("wrapped"); });
+
+  function cardFromUrl(){
+    var hash = window.location.hash || "";
+    var m = hash.match(/[#&]c=([^&]+)/);
+    if (!m){
+      var q = window.location.search.match(/[?&]c=([^&]+)/);
+      if (q) m = q;
+    }
+    if (!m) return null;
+    var card = decodeCard(decodeURIComponent(m[1]));
+    if (!card || (!card.to && !card.msg)) return null;
+    return card;
+  }
+
+  /* ================= snow ================= */
+  var snowCanvas = $("snow"), snowCtx = snowCanvas.getContext("2d");
+  var flakes = [];
+  function sizeSnow(){
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+  }
+  function initSnow(){
+    sizeSnow();
+    var count = Math.min(90, Math.floor(window.innerWidth / 14));
+    flakes = [];
+    for (var i = 0; i < count; i++){
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1 + Math.random() * 2.6,
+        s: 0.35 + Math.random() * 0.9,
+        drift: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  function drawSnow(){
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    snowCtx.fillStyle = "rgba(255,255,255,.85)";
+    flakes.forEach(function(f){
+      f.y += f.s;
+      f.drift += 0.008;
+      f.x += Math.sin(f.drift) * 0.4;
+      if (f.y > snowCanvas.height + 6){ f.y = -6; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width + 6) f.x = -6;
+      if (f.x < -6) f.x = snowCanvas.width + 6;
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fill();
+    });
+    requestAnimationFrame(drawSnow);
+  }
+  if (!reducedMotion){
+    initSnow();
+    drawSnow();
+    window.addEventListener("resize", initSnow);
+  }
+
+  /* ================= confetti ================= */
+  var confCanvas = $("confetti"), confCtx = confCanvas.getContext("2d");
+  var particles = [], confRunning = false;
+  var CONFETTI_COLORS = ["#e63946", "#f2c14e", "#57b06a", "#ffffff", "#f6c6d3", "#7fc8a9"];
+  function burstConfetti(n){
+    if (reducedMotion) return;
+    confCanvas.width = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+    var cx = window.innerWidth / 2;
+    var cy = Math.min(window.innerHeight * 0.42, 460);
+    for (var i = 0; i < n; i++){
+      var angle = Math.random() * Math.PI * 2;
+      var speed = 3 + Math.random() * 9;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 160,
+        y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 5,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        life: 1,
+        decay: 0.006 + Math.random() * 0.008
+      });
+    }
+    if (!confRunning){
+      confRunning = true;
+      requestAnimationFrame(drawConfetti);
+    }
+  }
+  function drawConfetti(){
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    particles = particles.filter(function(p){ return p.life > 0 && p.y < confCanvas.height + 30; });
+    particles.forEach(function(p){
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.22; p.vx *= 0.99;
+      p.rot += p.vr; p.life -= p.decay;
+      confCtx.save();
+      confCtx.translate(p.x, p.y);
+      confCtx.rotate(p.rot);
+      confCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      confCtx.restore();
+    });
+    if (particles.length){
+      requestAnimationFrame(drawConfetti);
+    } else {
+      confRunning = false;
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    }
+  }
+
+  /* ================= site address ================= */
+  function onSiteAddress(value, source){
+    siteAddress = value;
+    if (source !== "x") $("siteAddress").value = value;
+    if (source !== "w") $("siteAddressW").value = value;
+    if (linkCreated) refreshLink();
+    updateWrapped();
+  }
+  $("siteAddress").addEventListener("input", function(){ onSiteAddress(this.value, "x"); });
+  $("siteAddressW").addEventListener("input", function(){ onSiteAddress(this.value, "w"); });
+  if (DEFAULT_SITE){ $("siteAddress").value = DEFAULT_SITE; $("siteAddressW").value = DEFAULT_SITE; }
+  if (publicBase()){
+    Array.prototype.forEach.call(document.querySelectorAll(".site-field"), function(el){
+      el.style.display = "none";
+    });
+  }
+
+  /* ================= init ================= */
+  updateXmas();
+  updateWrapped();
+  var incoming = cardFromUrl();
+  if (incoming) showRecipient(incoming);
+})();
+</script>
+</body>
+</html>
