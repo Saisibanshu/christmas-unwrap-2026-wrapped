@@ -771,6 +771,213 @@
   .switcher button:focus-visible,.btn:focus-visible,.chip:focus-visible,.theme-opt:focus-visible,.emoji-btn:focus-visible{
     outline:3px solid var(--accent2);outline-offset:2px;
   }
+
+  /* ================= story v2: GitHub-Wrapped-style slides =================
+     Every slide is its own scene: distinct backdrop + pattern, ghost type,
+     staggered entrances, oversized display type. Overlay carries
+     data-slide="0..5"; JS drives the progress fill + auto-advance. */
+  .story-overlay{overflow:hidden;transition:background .9s ease}
+  .story-overlay[data-slide="0"]{background:radial-gradient(120% 90% at 50% 0%,#7c3aed 0%,#3b1470 46%,#160a33 100%)}
+  .story-overlay[data-slide="1"]{background:linear-gradient(170deg,#0b1226 0%,#101a3d 58%,#1d1145 100%)}
+  .story-overlay[data-slide="2"]{background:radial-gradient(110% 85% at 50% 18%,#e11d63 0%,#8a0f3d 48%,#2b0616 100%)}
+  .story-overlay[data-slide="3"]{background:radial-gradient(110% 90% at 50% 30%,#0e5f56 0%,#083f4a 52%,#041e2b 100%)}
+  .story-overlay[data-slide="4"]{background:linear-gradient(180deg,#050914 0%,#0d1b4c 62%,#2a1660 100%)}
+  .story-overlay[data-slide="5"]{background:linear-gradient(165deg,#3b1470,#833ab4 36%,#fd1d1d 76%,#fcb045 130%)}
+  /* per-slide pattern layer */
+  .story-overlay::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;transition:opacity .6s ease}
+  .story-overlay[data-slide="0"]::before{
+    background:
+      radial-gradient(circle at 50% 42%,transparent 0 118px,rgba(255,255,255,.16) 119px 120px,transparent 121px),
+      radial-gradient(circle at 50% 42%,transparent 0 168px,rgba(255,255,255,.10) 169px 170px,transparent 171px),
+      radial-gradient(circle at 50% 42%,transparent 0 224px,rgba(255,255,255,.06) 225px 226px,transparent 227px);
+  }
+  .story-overlay[data-slide="1"]::before{
+    background:
+      linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%);
+  }
+  .story-overlay[data-slide="2"]::before{
+    background:repeating-conic-gradient(from -90deg at 50% 34%,rgba(255,255,255,.07) 0deg 7deg,transparent 7deg 16deg);
+    -webkit-mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%);mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%);
+  }
+  .story-overlay[data-slide="3"]::before{
+    background:
+      radial-gradient(circle at 50% 46%,transparent 0 196px,rgba(125,249,214,.14) 197px 198px,transparent 199px),
+      radial-gradient(circle at 50% 46%,transparent 0 252px,rgba(125,249,214,.08) 253px 254px,transparent 255px);
+  }
+  .story-overlay[data-slide="4"]::before{
+    background-image:
+      radial-gradient(circle 2px at 12% 18%,#fff 98%,transparent),
+      radial-gradient(circle 1.6px at 82% 12%,#ffe9a8 98%,transparent),
+      radial-gradient(circle 2.4px at 68% 30%,#fff 98%,transparent),
+      radial-gradient(circle 1.5px at 26% 38%,#bcd2ff 98%,transparent),
+      radial-gradient(circle 2px at 90% 46%,#fff 98%,transparent),
+      radial-gradient(circle 1.6px at 8% 58%,#ffe9a8 98%,transparent),
+      radial-gradient(circle 2.2px at 44% 10%,#fff 98%,transparent),
+      radial-gradient(circle 1.5px at 58% 66%,#bcd2ff 98%,transparent),
+      radial-gradient(circle 2px at 18% 80%,#fff 98%,transparent),
+      radial-gradient(circle 1.6px at 86% 84%,#ffe9a8 98%,transparent);
+    background-size:100% 100%;
+    animation:twinkle 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.55}to{opacity:1}}
+  .story-overlay[data-slide="5"]::before{
+    background:
+      radial-gradient(46% 34% at 88% 6%,rgba(255,255,255,.22),transparent 70%),
+      radial-gradient(52% 40% at 4% 96%,rgba(0,0,0,.28),transparent 70%);
+  }
+  /* giant outlined ghost word behind each scene */
+  .story-ghost{
+    position:absolute;z-index:1;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-4deg);
+    font-size:clamp(110px,34vw,300px);font-weight:900;letter-spacing:-.02em;line-height:1;
+    color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.13);
+    pointer-events:none;user-select:none;white-space:nowrap;
+  }
+  .story-meta{
+    position:absolute;z-index:6;left:14px;top:calc(26px + env(safe-area-inset-top,0px));
+    display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 84px);
+    padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    pointer-events:none;
+  }
+  .story-progress{pointer-events:none}
+  .story-paused-hint{
+    position:absolute;z-index:6;left:50%;top:calc(72px + env(safe-area-inset-top,0px));
+    transform:translate(-50%,-8px);opacity:0;pointer-events:none;
+    padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.55);
+    border:1px solid rgba(255,255,255,.4);font-size:13px;font-weight:800;letter-spacing:.12em;
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .story-overlay.show-paused .story-paused-hint{opacity:1;transform:translate(-50%,0)}
+  .story-progress i{height:5px;background:rgba(255,255,255,.28)}
+  .story-progress i b{transition:none;box-shadow:0 0 10px rgba(255,255,255,.65)}
+
+  .story-slide{max-width:640px;padding:96px 28px 104px}
+  .story-slide.align-left{align-items:flex-start;text-align:left}
+  .story-slide.align-left .ssub{margin-left:0;margin-right:0}
+  .story-slide .anim{opacity:0;animation:storyPop .75s var(--spring) both;animation-delay:var(--d,0s)}
+  @keyframes storyPop{
+    from{opacity:0;transform:translateY(30px) scale(.965);filter:blur(7px)}
+    to{opacity:1;transform:none;filter:blur(0)}
+  }
+  .story-slide .skicker{
+    display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.34em;
+  }
+  .story-slide .skicker::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px;opacity:.85}
+  .story-slide h2{font-size:clamp(44px,11.5vw,72px);letter-spacing:-.015em;text-wrap:balance}
+  .story-slide .ssub{font-size:18.5px}
+  .tap-hint-pill{
+    margin-top:30px;display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;
+    background:#fff;color:#3b1470;font-size:15px;font-weight:900;letter-spacing:.02em;
+    box-shadow:0 16px 38px rgba(0,0,0,.4);animation:tapNudge 1.9s ease-in-out infinite;
+  }
+  @keyframes tapNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .story-slide .avatar-ring{width:164px;height:164px;margin-top:30px;box-shadow:0 0 0 10px rgba(255,255,255,.10),0 30px 60px rgba(0,0,0,.45)}
+  .story-slide .avatar-ring .avatar-initial{font-size:64px}
+  .story-intro-year{
+    font-size:clamp(72px,21vw,128px);font-weight:900;line-height:.92;letter-spacing:-.03em;margin:6px 0 0;
+    background:linear-gradient(100deg,#fff 20%,#ffd7f2 55%,#ffe9a8 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .story-intro-user{font-size:clamp(30px,8.5vw,44px);font-weight:900;margin:22px 0 0;word-break:break-word;max-width:100%}
+
+  /* numbers: log-scaled comparison bars */
+  .num-bars{display:grid;gap:24px;width:100%;max-width:480px;margin-top:38px}
+  .num-row .num-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:9px}
+  .num-row .num-label{font-size:12.5px;font-weight:800;letter-spacing:.26em;color:rgba(255,255,255,.78)}
+  .num-row .num-value{font-size:clamp(36px,10vw,52px);font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .bar-track{height:20px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:99px;transition:width 1.15s cubic-bezier(.2,.9,.25,1);transition-delay:var(--d,0s)}
+  .bar-fill.b1{background:linear-gradient(90deg,#7c3aed,#c026d3)}
+  .bar-fill.b2{background:linear-gradient(90deg,#fd1d1d,#f97316)}
+  .bar-fill.b3{background:linear-gradient(90deg,#f5c86b,#fcb045)}
+  .num-note{margin-top:30px;font-size:17.5px;line-height:1.55;color:rgba(255,255,255,.92);max-width:460px}
+
+  /* persona: dramatic reveal */
+  .persona-unlock{
+    display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;
+    background:rgba(0,0,0,.34);border:1.5px solid rgba(255,233,168,.75);color:#ffe9a8;
+    font-size:12.5px;font-weight:900;letter-spacing:.3em;
+    box-shadow:0 0 34px rgba(255,210,90,.35);
+  }
+  .persona-title{
+    font-size:clamp(56px,15.5vw,104px);font-weight:900;line-height:.94;letter-spacing:-.02em;
+    text-transform:uppercase;margin:26px 0 0;max-width:100%;word-break:break-word;
+    text-shadow:0 18px 60px rgba(0,0,0,.5);
+    animation:personaReveal 1.05s cubic-bezier(.16,1.2,.3,1) .18s both;
+  }
+  @keyframes personaReveal{
+    0%{opacity:0;transform:scale(1.45);filter:blur(20px);letter-spacing:.08em}
+    60%{opacity:1;filter:blur(2px)}
+    100%{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:-.02em}
+  }
+  .persona-line{font-size:19.5px;line-height:1.6;color:rgba(255,255,255,.94);max-width:470px;margin:24px 0 0}
+  .persona-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .persona-chips span{
+    padding:11px 17px;border-radius:999px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:14.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .persona-chips b{color:#ffe9a8}
+
+  /* aura: circular gauge */
+  .aura-ring-wrap{position:relative;width:min(318px,74vw);aspect-ratio:1;margin-top:26px}
+  .aura-ring-wrap svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+  .aura-ring-track{fill:none;stroke:rgba(255,255,255,.14);stroke-width:15}
+  .aura-ring-fill{
+    fill:none;stroke:url(#auraGrad);stroke-width:15;stroke-linecap:round;
+    stroke-dasharray:528;stroke-dashoffset:528;
+    transition:stroke-dashoffset 1.5s cubic-bezier(.2,.9,.25,1) .25s;
+    filter:drop-shadow(0 0 14px rgba(125,249,214,.55));
+  }
+  .aura-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  }
+  .aura-score{font-size:clamp(84px,24vw,118px);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .aura-of{font-size:14px;font-weight:800;letter-spacing:.3em;color:rgba(255,255,255,.75)}
+  .aura-emoji-badge{
+    position:absolute;right:2%;bottom:4%;width:74px;height:74px;border-radius:50%;
+    display:grid;place-items:center;font-size:38px;line-height:1;
+    background:rgba(0,0,0,.36);border:1.5px solid rgba(255,255,255,.5);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    animation:emojiBob 2.6s ease-in-out infinite;
+  }
+  @keyframes emojiBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .aura-label{font-size:clamp(24px,6.5vw,32px);font-weight:900;margin:26px 0 0;text-wrap:balance}
+
+  /* prediction */
+  .pred-quote-mark{font-family:"Cormorant Garamond",Georgia,serif;font-size:110px;line-height:.55;color:#ffe9a8;margin:26px 0 0}
+  .pred-text{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(31px,8.6vw,46px);line-height:1.24;margin:18px 0 0;max-width:520px;text-wrap:balance;
+  }
+  .pred-user{margin-top:28px;font-size:14px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.82)}
+
+  /* share */
+  .story-card-mini{width:min(238px,60vw);margin-top:20px;transform:rotate(-2deg)}
+  .story-card-mini .icard{box-shadow:0 38px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35)}
+  .story-actions{margin-top:20px}
+  @media (max-height:720px){
+    .story-slide{padding-top:82px;padding-bottom:92px}
+    .story-slide .avatar-ring{width:128px;height:128px;margin-top:20px}
+    .story-intro-year{font-size:clamp(58px,17vw,92px)}
+    .num-bars{gap:17px;margin-top:26px}
+    .num-row .num-value{font-size:34px}
+    .bar-track{height:16px}
+    .persona-title{font-size:clamp(46px,13vw,72px)}
+    .aura-ring-wrap{width:min(248px,64vw);margin-top:16px}
+    .aura-score{font-size:82px}
+    .story-card-mini{width:min(196px,52vw)}
+    .tap-hint-pill{margin-top:20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .story-overlay::before,.tap-hint-pill,.aura-emoji-badge{animation:none}
+    .story-slide .anim,.persona-title{opacity:1}
+  }
 </style>
 </head>
 <body data-mode="wrapped">
@@ -1097,8 +1304,11 @@
 
 
 <!-- ============ INSTA STORY OVERLAY ============ -->
-<div class="story-overlay" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Your Insta Wrapped story">
+<div class="story-overlay" id="storyOverlay" data-slide="0" role="dialog" aria-modal="true" aria-label="Your Insta Wrapped story">
+  <div class="story-ghost" id="storyGhost" aria-hidden="true">2026</div>
   <div class="story-progress" id="storyProgress" aria-hidden="true"></div>
+  <div class="story-meta" id="storyMeta" aria-hidden="true"></div>
+  <div class="story-paused-hint" aria-hidden="true">❚❚ PAUSED</div>
   <button class="story-close" id="storyCloseBtn" type="button" aria-label="Close story">✕</button>
   <button class="story-tap left" id="storyTapLeft" type="button" aria-label="Previous slide" tabindex="-1"></button>
   <button class="story-tap right" id="storyTapRight" type="button" aria-label="Next slide" tabindex="-1"></button>
@@ -2048,43 +2258,92 @@
     return Math.min(max, Math.round(n));
   }
 
-  /* ---- story sequence ---- */
+  /* ---- story sequence (GitHub-Wrapped-style scenes) ----
+     Six distinct scenes, staggered entrances, paced auto-advance with a
+     real-time progress fill. Hold to pause; tap / swipe / arrows navigate;
+     the final slide never auto-closes. Reduced motion: no auto-advance. */
   var storySlides = [], storyIndex = 0, storyTouchX = null;
+  var STORY_DURATIONS = [4800, 6400, 6000, 6000, 7000, 0]; /* ms; 0 = stay */
+  var STORY_GHOSTS = ["2026", "01", "★", "AURA", "2027", "SHARE"];
+  var STORY_ALIGN_LEFT = [false, true, true, false, true, false];
+  var storyRaf = null, storyStartedAt = 0, storyElapsed = 0, storyPaused = false;
+  var storyTimerGen = 0, storyLastTick = 0, storyPausedByVisibility = false;
+  var storyHoldStart = 0, storyHoldTimer = null, storySuppressClickUntil = 0;
+
+  function logBarWidth(value, max){
+    if (max <= 0) return 8;
+    var pct = Math.log10(value + 1) / Math.log10(max + 1) * 100;
+    return Math.max(8, Math.min(100, pct)).toFixed(1);
+  }
+  function numRow(label, value, width, cls, delay){
+    return '<div class="num-row anim" style="--d:' + delay + 's">' +
+      '<div class="num-top"><span class="num-label">' + label + '</span>' +
+      '<span class="num-value count-up" data-target="' + value + '">0</span></div>' +
+      '<div class="bar-track"><div class="bar-fill ' + cls + '" data-w="' + width + '" style="--d:' + (delay + 0.15) + 's"></div></div>' +
+    '</div>';
+  }
   function buildSlides(v){
     var persona = computePersona(v);
     var aura = auraScore(v);
+    var maxNum = Math.max(v.followers, v.following, v.posts);
+    var ratio = (v.followers / Math.max(v.following, 1)).toFixed(1);
     return [
-      '<p class="skicker">INSTAGRAM · 2026 WRAPPED</p>' + avatarHTML(v) +
-        '<h2>@' + esc(v.user) + '</h2>' +
-        '<p class="ssub">Your 2026 on Instagram, ' + esc(v.name) + '. Ready?</p>' +
-        '<span class="era-badge">' + esc(v.era.toUpperCase()) + ' ' + esc(v.emoji) + '</span>',
-      '<p class="skicker">THE NUMBERS</p>' +
-        '<div class="story-stats">' +
-          '<div class="sstat"><span>FOLLOWERS</span><b class="count-up" data-target="' + v.followers + '">0</b></div>' +
-          '<div class="sstat"><span>FOLLOWING</span><b class="count-up" data-target="' + v.following + '">0</b></div>' +
-          '<div class="sstat"><span>POSTS</span><b class="count-up" data-target="' + v.posts + '">0</b></div>' +
+      /* 0 — intro */
+      '<p class="skicker anim" style="--d:0s">INSTAGRAM · WRAPPED</p>' +
+        '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+        '<span class="anim" style="--d:.2s;display:block">' + avatarHTML(v) + '</span>' +
+        '<p class="story-intro-user anim" style="--d:.32s">@' + esc(v.user) + '</p>' +
+        '<p class="ssub anim" style="--d:.42s">' + esc(v.name) + ', your year on the feed, scene by scene.</p>' +
+        '<span class="era-badge anim" style="--d:.52s">' + esc(v.era.toUpperCase()) + ' ' + esc(v.emoji) + '</span>' +
+        '<span class="tap-hint-pill anim" style="--d:.68s">Tap to begin →</span>',
+      /* 1 — numbers, log-scaled bars */
+      '<p class="skicker anim" style="--d:0s">THE NUMBERS</p>' +
+        '<h2 class="anim" style="--d:.08s">Your year,<br/>in numbers.</h2>' +
+        '<div class="num-bars">' +
+          numRow("FOLLOWERS", v.followers, logBarWidth(v.followers, maxNum), "b1", 0.22) +
+          numRow("FOLLOWING", v.following, logBarWidth(v.following, maxNum), "b2", 0.38) +
+          numRow("POSTS", v.posts, logBarWidth(v.posts, maxNum), "b3", 0.54) +
         '</div>' +
-        '<p class="ssub">' + esc(ratioLine(v)) + '</p>',
-      '<p class="skicker">YOUR 2026 PERSONA</p>' +
-        '<h2>' + esc(persona.title) + '</h2>' +
-        '<p class="ssub">' + esc(persona.line) + '</p>' +
-        '<span class="era-badge">' + esc(v.style.toUpperCase()) + ' · ' + esc(v.era.toUpperCase()) + '</span>',
-      '<p class="skicker">AURA SCORE</p>' +
-        '<p class="sbig"><span class="count-up" data-target="' + aura + '">0</span><span style="font-size:.38em;color:rgba(255,255,255,.75)">/100</span></p>' +
-        '<div class="aura-track"><div class="aura-fill" id="auraFill"></div></div>' +
-        '<p class="ssub">' + esc(auraLabel(aura)) + '</p>' +
-        '<div class="story-emoji" aria-hidden="true">' + esc(v.emoji) + '</div>' +
-        '<p class="ssub" style="margin-top:6px">Your most-used emoji, carrying the whole year.</p>',
-      '<p class="skicker">2027 PREDICTION</p>' +
-        '<h2 style="font-size:clamp(30px,8vw,44px)">What’s next for @' + esc(v.user) + '?</h2>' +
-        '<p class="ssub" style="font-size:20px">' + esc(predictionFor(v, persona)) + '</p>',
-      '<p class="skicker">YOUR SHARE CARD</p>' +
-        '<div class="story-card-mini">' + instaCardHTML(v) + '</div>' +
-        '<div class="story-actions">' +
+        '<p class="num-note anim" style="--d:.85s">' + esc(ratioLine(v)) + '</p>',
+      /* 2 — persona reveal */
+      '<span class="persona-unlock anim" style="--d:0s">✦ PERSONA UNLOCKED</span>' +
+        '<h2 class="persona-title">' + esc(persona.title) + '</h2>' +
+        '<p class="persona-line anim" style="--d:.75s">' + esc(persona.line) + '</p>' +
+        '<div class="persona-chips anim" style="--d:.95s">' +
+          '<span><b>' + esc(ratio) + '×</b> follower ratio</span>' +
+          '<span><b>' + esc(shortNum(v.posts)) + '</b> posts</span>' +
+          '<span>' + esc(v.style) + '</span>' +
+          '<span>' + esc(v.era) + ' ' + esc(v.emoji) + '</span>' +
+        '</div>',
+      /* 3 — aura gauge */
+      '<p class="skicker anim" style="--d:0s">AURA SCORE</p>' +
+        '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+          '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+            '<defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#7df9d6"/><stop offset="55%" stop-color="#ffe9a8"/><stop offset="100%" stop-color="#fcb045"/>' +
+            '</linearGradient></defs>' +
+            '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
+            '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle>' +
+          '</svg>' +
+          '<div class="aura-center"><span class="aura-score count-up" data-target="' + aura + '">0</span>' +
+          '<span class="aura-of">/ 100 AURA</span></div>' +
+          '<span class="aura-emoji-badge" aria-hidden="true">' + esc(v.emoji) + '</span>' +
+        '</div>' +
+        '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(aura)) + '</p>' +
+        '<p class="ssub anim" style="--d:.7s">Your most-used emoji carried the whole year.</p>',
+      /* 4 — prediction */
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+        '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+        '<p class="pred-text anim" style="--d:.22s">' + esc(predictionFor(v, persona)) + '</p>' +
+        '<p class="pred-user anim" style="--d:.5s">— WRITTEN IN THE STARS FOR @' + esc(v.user.toUpperCase()) + '</p>',
+      /* 5 — share card (never auto-closes) */
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+        '<div class="story-card-mini anim" style="--d:.12s">' + instaCardHTML(v) + '</div>' +
+        '<div class="story-actions anim" style="--d:.3s">' +
           '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
           '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
         '</div>' +
-        '<p class="ssub" style="font-size:14px">Post it to your story and tag a friend to make theirs.</p>'
+        '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it to your story and tag a friend to make theirs.</p>'
     ];
   }
   function animateCounts(){
@@ -2094,31 +2353,92 @@
       var start = null;
       function step(ts){
         if (!start) start = ts;
-        var t = Math.min(1, (ts - start) / 950);
+        var t = Math.min(1, (ts - start) / 1150);
         var eased = 1 - Math.pow(1 - t, 3);
         el.textContent = fmtNum(Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(step);
+        if (t < 1 && el.isConnected) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     });
-    var fill = $("auraFill");
-    if (fill){
+    /* bars grow to their log-scaled widths */
+    Array.prototype.forEach.call(document.querySelectorAll("#storySlide .bar-fill"), function(el){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        el.style.width = el.getAttribute("data-w") + "%";
+      }); });
+    });
+    /* aura ring sweeps to the score (circumference for r=84 is ~528) */
+    var ring = $("auraRingFill");
+    if (ring){
       var aura = auraScore(instaValues());
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = aura + "%"; }); });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        ring.style.strokeDashoffset = String(528 * (1 - aura / 100));
+      }); });
     }
+  }
+  /* ---- paced auto-advance ---- */
+  function storySetFill(frac){
+    var seg = document.querySelectorAll("#storyProgress i")[storyIndex];
+    if (seg) seg.firstChild.style.transform = "scaleX(" + Math.max(0, Math.min(1, frac)) + ")";
+  }
+  function storyStopTimer(){
+    storyTimerGen++; /* invalidate any orphaned tick loop */
+    if (storyRaf) cancelAnimationFrame(storyRaf);
+    storyRaf = null;
+  }
+  function storyStartTimer(){
+    storyStopTimer();
+    if (reducedMotion || storyPaused) return;
+    if (!$("storyOverlay").classList.contains("show")) return;
+    var duration = STORY_DURATIONS[storyIndex] || 0;
+    if (!duration){ storySetFill(1); return; } /* final slide stays put */
+    storyStartedAt = performance.now() - storyElapsed;
+    storyLastTick = 0;
+    var gen = storyTimerGen;
+    function tick(now){
+      if (gen !== storyTimerGen) return;
+      /* a long frame gap (tab hidden, rAF throttled) counts as paused
+         time, never as story time — the slide must not skip */
+      if (storyLastTick && now - storyLastTick > 1200){
+        storyStartedAt += now - storyLastTick;
+      }
+      storyLastTick = now;
+      storyElapsed = now - storyStartedAt;
+      storySetFill(storyElapsed / duration);
+      if (storyElapsed >= duration){ storyGo(1); return; }
+      storyRaf = requestAnimationFrame(tick);
+    }
+    storyRaf = requestAnimationFrame(tick);
+  }
+  function storyPause(){
+    if (storyPaused) return;
+    storyPaused = true;
+    storyStopTimer();
+  }
+  function storyResume(){
+    if (!storyPaused) return;
+    storyPaused = false;
+    storyPausedByVisibility = false;
+    $("storyOverlay").classList.remove("show-paused");
+    storyStartTimer();
   }
   function renderSlide(dir){
     var slide = $("storySlide");
+    var overlay = $("storyOverlay");
+    overlay.setAttribute("data-slide", String(storyIndex));
+    $("storyGhost").textContent = STORY_GHOSTS[storyIndex] || "";
+    $("storyMeta").textContent = "@" + instaValues().user + " · " + (storyIndex + 1) + "/" + storySlides.length;
+    slide.classList.toggle("align-left", !!STORY_ALIGN_LEFT[storyIndex]);
     slide.innerHTML = storySlides[storyIndex];
     slide.classList.remove("from-right", "from-left", "from-center");
     void slide.offsetWidth;
     slide.classList.add(dir > 0 ? "from-right" : dir < 0 ? "from-left" : "from-center");
-    var prog = $("storyProgress");
-    prog.innerHTML = storySlides.map(function(_, i){
-      return '<i class="' + (i <= storyIndex ? "done" : "") + '"><b></b></i>';
+    $("storyProgress").innerHTML = storySlides.map(function(_, i){
+      return '<i class="' + (i < storyIndex ? "done" : "") + '"><b></b></i>';
     }).join("");
     $("storyPrevBtn").disabled = storyIndex === 0;
     $("storyNextBtn").textContent = storyIndex === storySlides.length - 1 ? "Done ✓" : "Next →";
+    storyElapsed = 0;
+    storySetFill(reducedMotion || storyIndex === storySlides.length - 1 ? 1 : 0);
     animateCounts();
     var dl = $("storyDownloadBtn");
     if (dl) dl.addEventListener("click", function(e){ e.stopPropagation(); downloadInstaPNG(this); });
@@ -2127,17 +2447,21 @@
       sh.style.display = "";
       sh.addEventListener("click", function(e){ e.stopPropagation(); shareInstaPNG(this); });
     }
+    storyStartTimer();
   }
   function openStory(){
     storySlides = buildSlides(instaValues());
     storyIndex = 0;
+    storyPaused = false;
     $("storyOverlay").classList.add("show");
     document.body.classList.add("story-open");
     renderSlide(0);
     burstConfetti(70);
   }
   function closeStory(){
-    $("storyOverlay").classList.remove("show");
+    storyStopTimer();
+    storyPaused = false;
+    $("storyOverlay").classList.remove("show", "show-paused");
     document.body.classList.remove("story-open");
   }
   function storyGo(delta){
@@ -2146,19 +2470,57 @@
     if (next >= storySlides.length){ closeStory(); return; }
     storyIndex = next;
     renderSlide(delta);
+    if (storyIndex === 2) burstConfetti(55); /* persona reveal */
     if (storyIndex === storySlides.length - 1) burstConfetti(90);
   }
   $("playInstaBtn").addEventListener("click", openStory);
   $("storyCloseBtn").addEventListener("click", closeStory);
   $("storyPrevBtn").addEventListener("click", function(){ storyGo(-1); });
   $("storyNextBtn").addEventListener("click", function(){ storyGo(1); });
-  $("storyTapLeft").addEventListener("click", function(){ storyGo(-1); });
-  $("storyTapRight").addEventListener("click", function(){ storyGo(1); });
+  function storyTap(delta){
+    if (Date.now() < storySuppressClickUntil) return; /* was a hold or swipe */
+    storyGo(delta);
+  }
+  $("storyTapLeft").addEventListener("click", function(){ storyTap(-1); });
+  $("storyTapRight").addEventListener("click", function(){ storyTap(1); });
+  /* hold anywhere (except real buttons) to pause; release to resume */
+  $("storyOverlay").addEventListener("pointerdown", function(e){
+    if (e.target.closest(".story-actions, .story-nav, .story-close")) return;
+    storyHoldStart = Date.now();
+    storyPause();
+    clearTimeout(storyHoldTimer);
+    storyHoldTimer = setTimeout(function(){
+      $("storyOverlay").classList.add("show-paused");
+    }, 380);
+  });
+  function storyReleaseHold(){
+    if (!storyHoldStart) return;
+    var held = Date.now() - storyHoldStart;
+    storyHoldStart = 0;
+    clearTimeout(storyHoldTimer);
+    if (held > 400) storySuppressClickUntil = Date.now() + 450;
+    storyResume();
+  }
+  $("storyOverlay").addEventListener("pointerup", storyReleaseHold);
+  $("storyOverlay").addEventListener("pointercancel", storyReleaseHold);
+  document.addEventListener("visibilitychange", function(){
+    if (!$("storyOverlay").classList.contains("show")) return;
+    if (document.hidden){
+      if (!storyPaused){ storyPause(); storyPausedByVisibility = true; }
+    } else if (storyPausedByVisibility && !storyHoldStart){
+      storyResume(); /* only undo a pause visibility itself caused */
+    }
+  });
   document.addEventListener("keydown", function(e){
     if (!$("storyOverlay").classList.contains("show")) return;
     if (e.key === "Escape") closeStory();
     else if (e.key === "ArrowRight") storyGo(1);
     else if (e.key === "ArrowLeft") storyGo(-1);
+    else if (e.key === " " || e.key.toLowerCase() === "p"){
+      e.preventDefault();
+      if (storyPaused) storyResume();
+      else { storyPause(); $("storyOverlay").classList.add("show-paused"); }
+    }
   });
   $("storyOverlay").addEventListener("touchstart", function(e){
     storyTouchX = e.changedTouches[0].clientX;
@@ -2167,7 +2529,10 @@
     if (storyTouchX === null) return;
     var dx = e.changedTouches[0].clientX - storyTouchX;
     storyTouchX = null;
-    if (Math.abs(dx) > 56) storyGo(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 56){
+      storySuppressClickUntil = Date.now() + 450; /* don't also fire the tap */
+      storyGo(dx < 0 ? 1 : -1);
+    }
   }, { passive: true });
 
   /* ---- insta PNG (1080 x 1920 story) ---- */
