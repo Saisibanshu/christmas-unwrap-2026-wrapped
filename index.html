@@ -4,9 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Send a Christmas gift card they tap to unwrap, or make your 2026 Wrapped card. Free, no sign-up — your card lives in the link." />
-<link rel="icon" href="data:," />
-<title>Christmas Unwrap + 2026 Wrapped</title>
+<meta name="description" content="Your 2026, wrapped in one card — three wins, one lesson, one word for 2027. Plus a New Year greeting card they tap to unwrap. Free, no sign-up." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="2026 Wrapped" />
+<meta property="og:description" content="Your 2026, wrapped in one card. Three wins, one lesson, one word for 2027 — ready to post in 30 seconds. Free, no sign-up." />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="2026 Wrapped" />
+<meta name="twitter:description" content="Your 2026, wrapped in one card. Three wins, one lesson, one word for 2027 — ready to post in 30 seconds. Free, no sign-up." />
+<meta name="twitter:image" content="og-image.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
+<title>2026 Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
@@ -59,6 +67,7 @@
     transition:background .25s,color .25s;
   }
   .switcher button svg{width:17px;height:17px;flex:none}
+  @media (max-width:480px){ .switcher button{font-size:13.5px} }
   .switcher button[aria-pressed="true"]{background:var(--pine);color:#fff6df}
   .switcher button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.theme-opt:focus-visible,.chip:focus-visible,.gift-btn:focus-visible{
     outline:3px solid var(--gold-bright);outline-offset:2px;
@@ -182,7 +191,7 @@
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-  /* ---------- christmas card preview ---------- */
+  /* ---------- gift card preview ---------- */
   .preview-head{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
   .preview-head span{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .example-badge{
@@ -190,8 +199,8 @@
     border:1px solid rgba(201,147,39,.45);padding:4px 10px;border-radius:999px;
   }
   .xcard{
-    --card-bg:linear-gradient(160deg,#11452c,#071f16 70%);
-    --card-ink:#fff8e7; --card-muted:rgba(255,248,231,.72); --card-accent:var(--gold-bright); --card-frame:rgba(242,193,78,.55);
+    --card-bg:linear-gradient(165deg,#1b1040,#070a24 72%);
+    --card-ink:#fff6df; --card-muted:rgba(255,246,223,.72); --card-accent:#f5c86b; --card-frame:rgba(245,200,107,.55);
     position:relative;border-radius:30px;overflow:hidden;color:var(--card-ink);
     background:var(--card-bg);box-shadow:var(--shadow);
     min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -241,8 +250,6 @@
     margin-top:22px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
     font-size:22px;color:var(--card-muted);word-break:break-word;max-width:100%;
   }
-  .xcard .tree{position:absolute;bottom:20px;right:24px;width:54px;opacity:.9;pointer-events:none}
-  .xcard .tree.left{right:auto;left:24px;transform:scaleX(-1)}
 
   /* ---------- wrapped preview ---------- */
   .wcard{
@@ -298,6 +305,36 @@
   }
   .wcard .section{margin-top:4.6cqw}
 
+  /* prompt chips + gift themes */
+  .prompt-label{font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 0}
+  .chips.prompts{margin-top:7px}
+  .chips.prompts .chip{padding:7px 12px;min-height:36px;font-size:13px}
+  .xcard[data-theme="fireworks"]{
+    --card-bg:linear-gradient(165deg,#1b1040,#070a24 72%);
+    --card-ink:#fff6df; --card-muted:rgba(255,246,223,.72); --card-accent:#f5c86b; --card-frame:rgba(245,200,107,.55);
+  }
+  .xcard .garland{
+    height:70px;
+    background-image:
+      radial-gradient(circle 4px at 40px 22px,#f5c86b 98%,transparent),
+      radial-gradient(circle 3px at 62px 40px,#e879f9 98%,transparent),
+      radial-gradient(circle 3px at 18px 44px,#ffffff 98%,transparent),
+      radial-gradient(circle 4px at 150px 18px,#ffffff 98%,transparent),
+      radial-gradient(circle 3px at 176px 38px,#f5c86b 98%,transparent),
+      radial-gradient(circle 3px at 128px 42px,#7dd3fc 98%,transparent),
+      radial-gradient(circle 4px at 265px 24px,#e879f9 98%,transparent),
+      radial-gradient(circle 3px at 290px 44px,#ffffff 98%,transparent),
+      radial-gradient(circle 3px at 240px 46px,#f5c86b 98%,transparent),
+      radial-gradient(circle 4px at 380px 18px,#f5c86b 98%,transparent),
+      radial-gradient(circle 3px at 405px 40px,#7dd3fc 98%,transparent),
+      radial-gradient(circle 3px at 355px 44px,#ffffff 98%,transparent);
+    background-size:440px 70px;
+    filter:drop-shadow(0 0 7px rgba(245,200,107,.8));
+  }
+  .recipient[data-theme="fireworks"] .gift{--gift:#1b1040;--gift-dark:#0d0826;--ribbon:#f5c86b}
+  footer a{color:var(--ink);font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline;text-underline-offset:3px}
+
   /* ---------- recipient / unwrap ---------- */
   .recipient{display:none;text-align:center;padding:26px 6px 10px}
   .recipient.show{display:block}
@@ -322,7 +359,7 @@
     -webkit-tap-highlight-color:transparent;
   }
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .gift{--gift:#c6283c;--gift-dark:#9e1b2e;--ribbon:#f2c14e;display:block;position:relative;width:210px;height:196px;animation:bob 2.6s ease-in-out infinite}
+  .gift{--gift:#1b1040;--gift-dark:#0d0826;--ribbon:#f5c86b;display:block;position:relative;width:210px;height:196px;animation:bob 2.6s ease-in-out infinite}
   .recipient[data-theme="midnight"] .gift{--gift:#232c63;--gift-dark:#141b42;--ribbon:#f5c86b}
   .recipient[data-theme="pastel"] .gift{--gift:#f2a7bb;--gift-dark:#e2829c;--ribbon:#7fc8a9}
   .gift .box{
@@ -389,7 +426,7 @@
 <div class="wrap">
 
   <!-- ============ RECIPIENT / UNWRAP VIEW ============ -->
-  <section class="recipient" id="recipientView" data-theme="classic" aria-live="polite">
+  <section class="recipient" id="recipientView" data-theme="fireworks" aria-live="polite">
     <div class="preview-bar" id="previewBar">
       <span id="previewBarText">Preview — this is exactly what they’ll see</span>
       <button type="button" id="backToEditingBtn">← Back to editing</button>
@@ -427,33 +464,34 @@
   <!-- ============ CREATOR VIEW ============ -->
   <div id="creatorView">
     <nav class="switcher" aria-label="Choose card type">
-      <button type="button" id="tabXmas" aria-pressed="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
-        Christmas Card
-      </button>
-      <button type="button" id="tabWrapped" aria-pressed="false">
+      <button type="button" id="tabWrapped" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
         2026 Wrapped
+      </button>
+      <button type="button" id="tabGift" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
+        New Year Gift Card
       </button>
     </nav>
 
     <header class="hero">
       <span class="pill"><span class="dot"></span> Free · No sign-up · Ready in 30 seconds</span>
-      <h1 id="heroTitle">Send a gift they get to <em>unwrap.</em></h1>
-      <p id="heroSub">Write a Christmas card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti, snow, and your message inside.</p>
+      <h1 id="heroTitle">Your 2026, wrapped in <em>one card.</em></h1>
+      <p id="heroSub">Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds.</p>
       <ol class="how" aria-label="How it works">
-        <li><span class="n">1</span> Fill name + message</li>
-        <li><span class="n">2</span> Send the link on WhatsApp</li>
-        <li><span class="n">3</span> They tap to unwrap your card</li>
+        <li><span class="n">1</span> <span id="how1">Add your wins, lesson + word</span></li>
+        <li><span class="n">2</span> <span id="how2">Pick a style you love</span></li>
+        <li><span class="n">3</span> <span id="how3">Download the PNG and post it</span></li>
       </ol>
     </header>
 
-    <!-- ===== MODE 1: CHRISTMAS ===== -->
-    <section class="mode-panel active" id="panelXmas">
+    <!-- ===== MODE: GREETING CARD ===== -->
+    <section class="mode-panel" id="panelGift">
       <div class="grid">
         <div class="panel">
-          <h2>Your Christmas card</h2>
+          <h2>Your New Year gift card</h2>
           <p class="sub">Fill this in and we’ll turn it into a link only your person can open. Emoji and any language work fine.</p>
+
 
           <div class="row2">
             <div>
@@ -471,10 +509,10 @@
           <div class="chips" id="presetChips" aria-label="Message ideas"></div>
 
           <label>Pick a theme</label>
-          <div class="themes" id="xThemes" role="group" aria-label="Christmas card theme">
-            <button type="button" class="theme-opt" data-theme="classic" aria-pressed="true">
-              <span class="swatch" style="background:linear-gradient(135deg,#14532d,#c6283c)"></span>
-              <span class="tname">Classic Pine</span>
+          <div class="themes" id="xThemes" role="group" aria-label="Gift card theme">
+            <button type="button" class="theme-opt" data-theme="fireworks" aria-pressed="true">
+              <span class="swatch" style="background:radial-gradient(circle at 30% 35%,#f5c86b 0 12%,transparent 13%),radial-gradient(circle at 72% 60%,#e879f9 0 10%,transparent 11%),linear-gradient(135deg,#1b1040,#070a24)"></span>
+              <span class="tname">Midnight Fireworks</span>
             </button>
             <button type="button" class="theme-opt" data-theme="midnight" aria-pressed="false">
               <span class="swatch" style="background:linear-gradient(135deg,#232c63,#f5c86b)"></span>
@@ -482,7 +520,7 @@
             </button>
             <button type="button" class="theme-opt" data-theme="pastel" aria-pressed="false">
               <span class="swatch" style="background:linear-gradient(135deg,#f6c6d3,#bfe6d2)"></span>
-              <span class="tname">Snowy Pastel</span>
+              <span class="tname">Pastel Dawn</span>
             </button>
           </div>
 
@@ -529,8 +567,8 @@
       </div>
     </section>
 
-    <!-- ===== MODE 2: WRAPPED ===== -->
-    <section class="mode-panel" id="panelWrapped">
+    <!-- ===== MODE: WRAPPED (default for the Dec 26–31 launch window) ===== -->
+    <section class="mode-panel active" id="panelWrapped">
       <div class="grid">
         <div class="panel">
           <h2>Your 2026 Wrapped</h2>
@@ -543,12 +581,16 @@
           <input type="text" id="win1" maxlength="70" placeholder="Win 1 — e.g. Shipped my first product" autocomplete="off" style="margin-bottom:10px" />
           <input type="text" id="win2" maxlength="70" placeholder="Win 2 — e.g. Ran my first 10K" autocomplete="off" style="margin-bottom:10px" />
           <input type="text" id="win3" maxlength="70" placeholder="Win 3 — e.g. Moved to a new city" autocomplete="off" />
+          <p class="prompt-label">Stuck? Tap an idea — it fills your next empty win:</p>
+          <div class="chips prompts" id="winChips" aria-label="Win ideas"></div>
 
           <label for="wLesson">One lesson 2026 taught you</label>
           <textarea id="wLesson" maxlength="110" placeholder="e.g. Small steps every day beat big plans once a year." style="min-height:76px"></textarea>
+          <div class="chips prompts" id="lessonChips" aria-label="Lesson ideas"></div>
 
           <label for="wWord">Your word for 2027 <span class="hint">(one word)</span></label>
           <input type="text" id="wWord" maxlength="18" placeholder="e.g. BUILD" autocomplete="off" />
+          <div class="chips prompts" id="wordChips" aria-label="Word ideas"></div>
 
           <label>Pick a style</label>
           <div class="themes" id="wThemes" role="group" aria-label="Wrapped card style">
@@ -570,6 +612,10 @@
             <button class="btn btn-gold" id="downloadBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
               Download PNG (1080 × 1350)
+            </button>
+            <button class="btn btn-ghost" id="sharePngBtn" type="button" style="display:none;width:100%;margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              Share PNG…
             </button>
           </div>
           <div class="site-field">
@@ -603,7 +649,7 @@
     </section>
 
     <footer>
-      <strong>Made by FrontierX</strong> · Merry Christmas, and here’s to 2027.<br />
+      <strong>2026 Wrapped</strong> · Here’s to 2027.<br />
       Your card lives in the link — nothing is stored, no sign-up, no tracking.
     </footer>
   </div>
@@ -631,16 +677,18 @@
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       var obj = JSON.parse(new TextDecoder().decode(bytes));
       if (!obj || typeof obj !== "object") return null;
-      var themes = ["classic", "midnight", "pastel"];
+      var themes = ["midnight", "pastel", "fireworks"];
       return {
         to: String(obj.t || "").slice(0, 40),
         from: String(obj.f || "").slice(0, 40),
         msg: String(obj.m || "").slice(0, 280),
-        theme: themes.indexOf(obj.th) >= 0 ? obj.th : "classic"
+        /* backward compatible: card links made by older versions of
+           this page still open and unwrap, rendered as New Year cards */
+        theme: themes.indexOf(obj.th) >= 0 ? obj.th : "fireworks"
       };
     }catch(e){ return null; }
   }
-  /* On a public host (muse.ai, *.vercel.app, frontierx.in, ...) the card
+  /* On a public host (muse.ai, *.vercel.app, ...) the card
      link is simply this page's own address + the card code, and no site
      address is ever asked for. Internal gateway hosts (e.g. *.cf.*) are
      not shareable, so there — and only there — a deployed site address
@@ -683,52 +731,60 @@
     });
   }
 
-  /* ================= christmas card markup ================= */
+  /* ================= gift card markup ================= */
   var STAR = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.1.7-5.3 4.8 1.5 7-6.2-3.7-6.2 3.7 1.5-7L2 9.1l7.1-.7L12 1.8z"/></svg>';
-  var TREE = '<svg class="tree" viewBox="0 0 60 84" aria-hidden="true"><path d="M30 2 L46 26 H38 L52 46 H42 L56 66 H4 L18 46 H8 L22 26 H14 Z" fill="#1d6b43"/><rect x="25" y="66" width="10" height="12" rx="2" fill="#7a4a21"/><circle cx="24" cy="34" r="3.4" fill="#e63946"/><circle cx="37" cy="46" r="3.4" fill="#f2c14e"/><circle cx="27" cy="56" r="3.4" fill="#e63946"/><circle cx="40" cy="28" r="2.8" fill="#f2c14e"/></svg>';
-  var TREE_L = TREE.replace('class="tree"', 'class="tree left"');
 
   function xCardHTML(to, from, msg, theme){
     return '<div class="xcard" data-theme="' + esc(theme) + '">' +
       '<div class="garland"></div>' + STAR +
-      '<p class="merry">Merry Christmas,</p>' +
+      '<p class="merry">Happy New Year,</p>' +
       '<h3 class="to-name">' + esc(to) + '</h3>' +
-      '<div class="divider" aria-hidden="true">&#10038;</div>' +
+      '<div class="divider" aria-hidden="true">2027</div>' +
       '<p class="msg">' + esc(msg) + '</p>' +
       '<p class="from">— with love, ' + esc(from) + '</p>' +
-      TREE_L + TREE +
     '</div>';
   }
 
-  /* ================= christmas creator ================= */
+  /* ================= gift card creator ================= */
   var PRESETS = [
-    { label: "Warm & classic", text: "Wishing you a Christmas as warm as your heart and as bright as the lights on the tree. Hope the new year brings you everything you’ve been quietly wishing for." },
-    { label: "Short & sweet", text: "Merry Christmas! Sending you love, good food, and zero awkward family questions this year." },
-    { label: "For family far away", text: "Miles apart, but you’re right here in my heart this Christmas. Miss you more than words — call me when the cake is cut!" },
-    { label: "A little funny", text: "I was going to buy you something amazing, but then I remembered my presence is the real present. Merry Christmas!" }
+    { label: "Warm & hopeful", text: "Here’s to a 2027 that’s kinder, brighter, and full of the things you’ve been quietly working towards. Happy New Year — I’m rooting for you, always." },
+    { label: "Short & sweet", text: "Happy New Year! New year, same wonderful you — may 2027 bring you health, laughter, and at least one big win." },
+    { label: "For family far away", text: "Miles apart as the year turns, but you’re the first person I wanted to wish. Happy New Year — let’s meet more in 2027, promise." },
+    { label: "A little funny", text: "My resolution this year is to be a better friend, so consider this card step one. Happy New Year — now hold me to it!" }
   ];
-  var EXAMPLE_X = { to: "Priya", from: "Aarav", msg: PRESETS[0].text };
-  var xTheme = "classic";
+  var EXAMPLE_X = { to: "Priya", from: "Aarav" };
+  var xTheme = "fireworks";
   var linkCreated = false;
 
   var chipsWrap = $("presetChips");
-  PRESETS.forEach(function(p, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = p.label;
-    b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function(){
-      $("xMessage").value = p.text;
-      syncChips(); updateXmas();
-      $("xMessage").focus();
+  function renderPresetChips(){
+    chipsWrap.innerHTML = "";
+    PRESETS.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = p.label;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function(){
+        $("xMessage").value = p.text;
+        syncChips(); updateGift();
+        $("xMessage").focus();
+      });
+      chipsWrap.appendChild(b);
     });
-    chipsWrap.appendChild(b);
-  });
+    syncChips();
+  }
   function syncChips(){
     var v = $("xMessage").value;
     Array.prototype.forEach.call(chipsWrap.children, function(chip, i){
-      chip.setAttribute("aria-pressed", PRESETS[i].text === v ? "true" : "false");
+      chip.setAttribute("aria-pressed", PRESETS[i] && PRESETS[i].text === v ? "true" : "false");
     });
   }
+  function setXTheme(theme){
+    xTheme = theme;
+    Array.prototype.forEach.call($("xThemes").children, function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-theme") === theme ? "true" : "false");
+    });
+  }
+  renderPresetChips();
 
   function xValues(){
     return {
@@ -737,12 +793,12 @@
       msg: $("xMessage").value.trim()
     };
   }
-  function updateXmas(){
+  function updateGift(){
     var v = xValues();
     var isExample = !v.to && !v.from && !v.msg;
     $("xExampleBadge").style.display = isExample ? "" : "none";
     $("xPreview").innerHTML = xCardHTML(
-      v.to || EXAMPLE_X.to, v.from || EXAMPLE_X.from, v.msg || EXAMPLE_X.msg, xTheme
+      v.to || EXAMPLE_X.to, v.from || EXAMPLE_X.from, v.msg || PRESETS[0].text, xTheme
     );
     $("msgCounter").textContent = $("xMessage").value.length + " / 280";
     if (linkCreated) refreshLink();
@@ -761,8 +817,8 @@
       ? "Send it to <strong>" + esc(to) + "</strong> — they’ll see a wrapped gift with their name on it. The link updates as you type."
       : "Tap “Preview as recipient” to see exactly what <strong>" + esc(to) + "</strong> will get. To send it, add your deployed site address above and this becomes a full link.";
     var waText = hasSite
-      ? "🎄 " + from + " sent you a Christmas gift to unwrap, " + to + "!\n\nTap to open it: " + link
-      : "🎄 " + from + " made you a Christmas gift card, " + to + "! Card code: " + code;
+      ? "✨ " + from + " sent you a New Year gift to unwrap, " + to + "!\n\nTap to open it: " + link
+      : "✨ " + from + " made you a New Year gift card, " + to + "! Card code: " + code;
     $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
   }
   function currentCard(){
@@ -799,16 +855,13 @@
   });
 
   ["toName", "fromName", "xMessage"].forEach(function(id){
-    $(id).addEventListener("input", function(){ syncChips(); updateXmas(); });
+    $(id).addEventListener("input", function(){ syncChips(); updateGift(); });
   });
   $("xThemes").addEventListener("click", function(e){
     var btn = e.target.closest(".theme-opt");
     if (!btn) return;
-    xTheme = btn.getAttribute("data-theme");
-    Array.prototype.forEach.call(this.children, function(c){
-      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
-    });
-    updateXmas();
+    setXTheme(btn.getAttribute("data-theme"));
+    updateGift();
   });
 
   /* ================= wrapped creator ================= */
@@ -861,11 +914,11 @@
         '</ol></div>' +
         '<div class="section"><p class="wlabel">THE LESSON</p><p class="lesson">“' + esc(d.lesson) + '”</p></div>' +
         '<div class="section"><p class="wlabel">MY WORD FOR 2027</p><p class="word2027">' + esc(d.word) + '</p></div>' +
-        '<div class="wfoot"><span>MADE BY FRONTIERX</span><span>2026 → 2027</span></div>' +
+        '<div class="wfoot"><span>2026 WRAPPED</span><span>2026 → 2027</span></div>' +
       '</div>';
     var base = siteBase();
     var caption = "My 2026 Wrapped ✨\n\nThree wins, one hard-earned lesson, and my word for 2027: " + d.word + "." +
-      (base ? "\n\nMake yours in 30 seconds: " + base : "\n\nMade by FrontierX");
+      (base ? "\n\nMake yours in 30 seconds: " + base : "");
     $("wWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
     $("wLiBtn").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(caption);
   }
@@ -880,6 +933,47 @@
       c.setAttribute("aria-pressed", c === btn ? "true" : "false");
     });
     updateWrapped();
+  });
+
+  /* prompt chips: fill the next empty field, never overwrite typed text */
+  function promptChip(label, onTap){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.addEventListener("click", onTap);
+    return b;
+  }
+  ["Shipped something", "Got healthier", "Earned more", "Learned a new skill", "Made new friends", "Stayed consistent"].forEach(function(text){
+    $("winChips").appendChild(promptChip(text, function(){
+      var ids = ["win1", "win2", "win3"];
+      for (var i = 0; i < ids.length; i++){
+        if (!$("win" + (i + 1)).value.trim()){
+          $(ids[i]).value = text;
+          updateWrapped();
+          $(ids[i]).focus();
+          $(ids[i]).setSelectionRange(text.length, text.length);
+          return;
+        }
+      }
+      $("win1").focus(); /* all three filled — leave their words alone */
+    }));
+  });
+  ["Consistency beats intensity", "Rest is productive too", "Ask for help earlier", "Done beats perfect"].forEach(function(text){
+    $("lessonChips").appendChild(promptChip(text, function(){
+      var field = $("wLesson");
+      if (!field.value.trim()){
+        field.value = text + ".";
+      } else if (field.value.length + text.length + 2 <= 110){
+        field.value = field.value.replace(/\s+$/, "") + " " + text + ".";
+      }
+      updateWrapped();
+      field.focus();
+    }));
+  });
+  ["SHIP", "FOCUS", "BUILD", "CALM", "GROW", "BOLD"].forEach(function(word){
+    $("wordChips").appendChild(promptChip(word, function(){
+      $("wWord").value = word;
+      updateWrapped();
+    }));
   });
 
   /* ================= wrapped PNG (1080 x 1350) ================= */
@@ -1020,7 +1114,7 @@
     ctx.fillStyle = t.muted;
     ctx.font = "700 26px Archivo, sans-serif";
     try{ ctx.letterSpacing = "3px"; }catch(e){}
-    ctx.fillText("MADE BY FRONTIERX", PAD, H - 68);
+    ctx.fillText("2026 WRAPPED", PAD, H - 68);
     var right = "2026 → 2027";
     ctx.fillText(right, W - PAD - ctx.measureText(right).width, H - 68);
     try{ ctx.letterSpacing = "0px"; }catch(e){}
@@ -1028,53 +1122,97 @@
     return canvas;
   }
 
+  function wrappedFileName(){
+    var slug = (wDisplay().name || "my").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my";
+    return "2026-wrapped-" + slug + ".png";
+  }
+  function getWrappedBlob(cb){
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function(){
+      drawWrappedPNG().toBlob(function(blob){ cb(blob); }, "image/png");
+    });
+  }
+  function downloadBlob(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = wrappedFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
   $("downloadBtn").addEventListener("click", function(){
     var btn = this;
     var original = btn.innerHTML;
     btn.disabled = true;
-    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(function(){
-      var canvas = drawWrappedPNG();
-      var slug = (wDisplay().name || "my").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my";
-      canvas.toBlob(function(blob){
-        btn.disabled = false;
-        if (!blob) return;
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "2026-wrapped-" + slug + ".png";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-        btn.innerHTML = "Downloaded ✓ — now attach it to your post";
-        setTimeout(function(){ btn.innerHTML = original; }, 3200);
-        burstConfetti(60);
-      }, "image/png");
+    getWrappedBlob(function(blob){
+      btn.disabled = false;
+      if (!blob) return;
+      downloadBlob(blob);
+      btn.innerHTML = "Downloaded ✓ — now attach it to your post";
+      setTimeout(function(){ btn.innerHTML = original; }, 3200);
+      burstConfetti(60);
     });
   });
+  /* native share with the PNG file, where the device supports it */
+  var canShareFiles = false;
+  try{
+    canShareFiles = !!(navigator.share && navigator.canShare &&
+      navigator.canShare({ files: [new File(["x"], "2026-wrapped.png", { type: "image/png" })] }));
+  }catch(e){ canShareFiles = false; }
+  if (canShareFiles){
+    $("sharePngBtn").style.display = "";
+    $("sharePngBtn").addEventListener("click", function(){
+      var btn = this;
+      btn.disabled = true;
+      getWrappedBlob(function(blob){
+        btn.disabled = false;
+        if (!blob) return;
+        var file = new File([blob], wrappedFileName(), { type: "image/png" });
+        var base = siteBase();
+        navigator.share({
+          files: [file],
+          title: "My 2026 Wrapped",
+          text: "My 2026 Wrapped ✨ Three wins, one lesson, and my word for 2027: " + wDisplay().word + "." +
+            (base ? " Make yours: " + base : "")
+        }).then(function(){
+          burstConfetti(60);
+        }).catch(function(err){
+          /* user cancelled the share sheet: do nothing.
+             anything else: fall back to a plain download */
+          if (!err || err.name !== "AbortError") downloadBlob(blob);
+        });
+      });
+    });
+  }
 
   /* ================= mode switching ================= */
   var HERO = {
-    xmas: {
+    gift: {
       title: 'Send a gift they get to <em>unwrap.</em>',
-      sub: "Write a Christmas card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti, snow, and your message inside."
+      sub: "Write a New Year gift card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti and your message inside.",
+      how: ["Fill name + message", "Send the link on WhatsApp", "They tap to unwrap your card"]
     },
     wrapped: {
-      title: 'Your 2026, <em>wrapped.</em>',
-      sub: "Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds."
+      title: 'Your 2026, wrapped in <em>one card.</em>',
+      sub: "Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds.",
+      how: ["Add your wins, lesson + word", "Pick a style you love", "Download the PNG and post it"]
     }
   };
   function setMode(mode){
-    var isXmas = mode === "xmas";
-    $("tabXmas").setAttribute("aria-pressed", isXmas ? "true" : "false");
-    $("tabWrapped").setAttribute("aria-pressed", isXmas ? "false" : "true");
-    $("panelXmas").classList.toggle("active", isXmas);
-    $("panelWrapped").classList.toggle("active", !isXmas);
+    var isGift = mode === "gift";
+    $("tabGift").setAttribute("aria-pressed", isGift ? "true" : "false");
+    $("tabWrapped").setAttribute("aria-pressed", isGift ? "false" : "true");
+    $("panelGift").classList.toggle("active", isGift);
+    $("panelWrapped").classList.toggle("active", !isGift);
     $("heroTitle").innerHTML = HERO[mode].title;
     $("heroSub").textContent = HERO[mode].sub;
+    $("how1").textContent = HERO[mode].how[0];
+    $("how2").textContent = HERO[mode].how[1];
+    $("how3").textContent = HERO[mode].how[2];
   }
-  $("tabXmas").addEventListener("click", function(){ setMode("xmas"); });
+  $("tabGift").addEventListener("click", function(){ setMode("gift"); });
   $("tabWrapped").addEventListener("click", function(){ setMode("wrapped"); });
 
   /* ================= recipient view ================= */
@@ -1136,7 +1274,7 @@
     $("previewBar").classList.remove("show");
     $("recipientView").classList.remove("show");
     $("creatorView").style.display = "";
-    setMode("xmas");
+    setMode("gift");
     /* form inputs were never cleared, so everything is exactly as left */
     $("sharePanel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
   }
@@ -1145,7 +1283,8 @@
     showRecipient(currentCard(), true);
   });
   $("makeYoursBtn").addEventListener("click", function(){
-    if (previewMode) backToEditing(); else leaveRecipient("xmas");
+    if (previewMode){ backToEditing(); return; }
+    leaveRecipient("gift");
   });
   $("makeWrappedBtn").addEventListener("click", function(){ leaveRecipient("wrapped"); });
 
@@ -1278,7 +1417,7 @@
   }
 
   /* ================= init ================= */
-  updateXmas();
+  updateGift();
   updateWrapped();
   var incoming = cardFromUrl();
   if (incoming) showRecipient(incoming);
