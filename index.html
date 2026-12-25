@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Your 2026, wrapped in one card. Plus Insta Wrapped — type your public Instagram username and get your story — and a New Year greeting card they tap to unwrap. Free, no sign-up." />
+<meta name="description" content="Your 2026, wrapped in one card. Insta Wrapped, AI Wrapped from your ChatGPT export (parsed on your device, never uploaded), your Digital Twin, and a New Year gift card. Free, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2026 Wrapped" />
 <meta property="og:description" content="Your 2026, wrapped in one card. Three wins, one lesson, one word for 2027 — ready to post in 30 seconds. Free, no sign-up." />
@@ -337,7 +337,7 @@
 
 
   /* ---------- insta wrapped ---------- */
-  .switcher{max-width:660px}
+  .switcher{max-width:760px}
   @media (max-width:560px){
     .switcher button{font-size:12.5px;gap:0;padding:8px 2px}
     .switcher button svg{display:none}
@@ -577,6 +577,7 @@
   }
   body[data-mode="insta"]{ --accent1:#833ab4; --accent2:#fd1d1d; --glow1:#833ab4; --glow2:#fd1d1d; }
   body[data-mode="gift"]{ --accent1:#c99327; --accent2:#e63946; --glow1:#8a5a10; --glow2:#9e1b2e; }
+  body[data-mode="ai"]{ --accent1:#0ea47a; --accent2:#7c3aed; --glow1:#065f46; --glow2:#5b21b6; }
   ::selection{background:var(--accent2);color:#fff}
   body{
     background:linear-gradient(180deg,#0d1230 0%,var(--bg) 420px);
@@ -601,7 +602,7 @@
     box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
   }
   .switcher .thumb{
-    position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);
+    position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);
     border-radius:999px;background:linear-gradient(120deg,var(--accent1),var(--accent2));
     box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
     transition:transform .5s var(--spring),background .6s ease;
@@ -1045,6 +1046,140 @@
     .collage-grid{gap:8px;margin-top:20px}
     .story-bio{font-size:19px;margin-top:12px}
   }
+
+  /* ================= AI Wrapped + Digital Twin ================= */
+  .btn-ai{background:linear-gradient(120deg,#0ea47a,#2563eb 55%,#7c3aed);color:#fff;box-shadow:0 14px 30px rgba(14,164,122,.32);width:100%}
+  .btn-twin{background:linear-gradient(120deg,#fd1d1d,#833ab4 45%,#0ea47a);color:#fff;box-shadow:0 14px 30px rgba(131,58,180,.35);width:100%}
+  .dropzone{
+    border:2px dashed rgba(255,255,255,.32);border-radius:20px;padding:22px 18px;text-align:center;
+    background:rgba(14,164,122,.07);transition:border-color .25s,background .25s,transform .35s var(--spring);
+  }
+  .dropzone.drag{border-color:#2ee6a8;background:rgba(14,164,122,.16);transform:scale(1.015)}
+  .dropzone strong{display:block;font-size:17px;margin-bottom:6px}
+  .dropzone p{margin:0 auto 14px;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:420px}
+  .dropzone input[type="file"]{max-width:420px;margin:0 auto}
+  .export-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+  .export-steps li{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink)}
+  .export-steps .n{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0ea47a,#7c3aed);color:#fff;font-size:12.5px;font-weight:800;margin-top:1px}
+  .export-steps code{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:7px;padding:1px 7px;font-size:12.5px;word-break:break-all}
+  .ai-status{display:none;margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14px;line-height:1.55;font-weight:600}
+  .ai-status.show{display:block;animation:rise .35s ease both}
+  .ai-status.loading{background:rgba(255,255,255,.05);border:1.5px dashed #2ee6a8;color:var(--ink)}
+  .ai-status.ok{background:rgba(14,164,122,.16);border:1.5px solid rgba(46,230,168,.55);color:#d9fff1}
+  .ai-status.error{background:rgba(242,193,78,.14);border:1.5px solid rgba(201,147,39,.55);color:#ffe9b8}
+  .ai-stats-grid{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .ai-stats-grid.show{display:grid}
+  .ai-stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:13px 15px;min-width:0}
+  .ai-stat b{display:block;font-size:23px;font-weight:900;line-height:1.1;font-family:"Archivo",sans-serif;word-break:break-word}
+  .ai-stat span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;line-height:1.4}
+  .sample-note{display:none;margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.5);color:#ffe9b8;font-size:13px;font-weight:700;line-height:1.5}
+  .sample-note.show{display:block}
+  /* AI preview card */
+  .acard{
+    position:relative;border-radius:30px;overflow:hidden;color:#fff;box-shadow:var(--shadow);
+    aspect-ratio:9/16;max-height:680px;width:100%;margin:0 auto;
+    background:linear-gradient(160deg,#04231c,#065f46 34%,#1d4ed8 72%,#7c3aed 125%);
+    padding:6% 8.5%;display:flex;flex-direction:column;align-items:center;text-align:center;
+    font-family:"Archivo",sans-serif;container-type:inline-size;
+  }
+  .acard .iorb{position:absolute;border-radius:50%;pointer-events:none}
+  .acard .iorb1{width:70%;aspect-ratio:1;right:-30%;top:-14%;background:rgba(255,255,255,.13)}
+  .acard .iorb2{width:52%;aspect-ratio:1;left:-24%;bottom:-10%;background:rgba(0,0,0,.2)}
+  .acard > *{position:relative;z-index:1;flex:none}
+  .acard .ikicker{font-size:3cqw;font-weight:800;letter-spacing:.3em;color:#a7f3d0;margin:0}
+  .acard .iyear{font-size:11cqw;font-weight:900;line-height:.95;margin:2cqw 0 0}
+  .acard .iwrapped{font-size:7.4cqw;font-weight:900;line-height:1;margin:0;letter-spacing:.03em}
+  .acard .ai-orb{
+    width:27cqw;height:27cqw;max-width:138px;max-height:138px;border-radius:50%;margin-top:5cqw;
+    display:grid;place-items:center;font-size:13cqw;line-height:1;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),linear-gradient(140deg,#0ea47a,#7c3aed);
+    border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 55px rgba(0,0,0,.45),0 0 44px rgba(46,230,168,.35);
+  }
+  .acard .ipersona{font-size:6.4cqw;font-weight:900;margin:4.5cqw 0 0;color:#d1fae5;line-height:1.12;word-break:break-word;max-width:100%}
+  .acard .iera{font-size:3.4cqw;font-weight:700;letter-spacing:.05em;margin:2.2cqw 0 0;color:rgba(255,255,255,.92);line-height:1.45;max-width:96%}
+  .acard .istats{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:4cqw 2cqw}
+  .acard .istats b{display:block;font-size:5.2cqw;font-weight:900;line-height:1.1}
+  .acard .istats span{display:block;font-size:2.6cqw;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.78);margin-top:1cqw}
+  .acard .iaura{margin-top:2.5cqw;font-size:4cqw;font-weight:800}
+  .acard .ifoot{margin-top:2cqw;font-size:2.8cqw;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+  .acard .sample-tag{position:absolute;top:4.5%;right:6%;z-index:3;background:#f2c14e;color:#2c1e04;font-size:2.8cqw;font-weight:900;letter-spacing:.14em;padding:1.4cqw 3cqw;border-radius:99px;transform:rotate(4deg)}
+  /* Digital Twin */
+  .twin-box{margin-top:22px;border:1.5px solid rgba(255,255,255,.22);border-radius:22px;padding:20px;background:linear-gradient(150deg,rgba(253,29,29,.1),rgba(131,58,180,.12) 48%,rgba(14,164,122,.12))}
+  .twin-box h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:700}
+  .twin-box .twin-sub{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 14px}
+  .twin-progress{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;margin-bottom:14px}
+  .twin-dots{display:flex;gap:6px}
+  .twin-dots i{width:34px;height:9px;border-radius:99px;background:rgba(255,255,255,.16);display:block}
+  .twin-dots i.on-insta{background:linear-gradient(90deg,#833ab4,#fd1d1d)}
+  .twin-dots i.on-ai{background:linear-gradient(90deg,#0ea47a,#7c3aed)}
+  .twin-sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media (max-width:480px){ .twin-sides{grid-template-columns:1fr} }
+  .twin-side{border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.2);min-width:0}
+  .twin-side.public{background:linear-gradient(150deg,rgba(131,58,180,.4),rgba(253,29,29,.3))}
+  .twin-side.private{background:linear-gradient(150deg,rgba(6,95,70,.5),rgba(124,58,237,.35))}
+  .twin-side .ts-label{font-size:11px;font-weight:900;letter-spacing:.22em;color:rgba(255,255,255,.8)}
+  .twin-side .ts-persona{font-family:"Archivo",sans-serif;font-size:19px;font-weight:900;line-height:1.2;margin:6px 0 4px;word-break:break-word}
+  .twin-side .ts-meta{font-size:13px;color:rgba(255,255,255,.88);line-height:1.5}
+  .twin-side.locked{opacity:.75;border-style:dashed}
+  .twin-contrast{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;line-height:1.4;margin:4px 0 14px}
+  .twin-actions{display:grid;gap:10px}
+  .twin-actions .btn{width:100%}
+  /* twin split card */
+  .tcard{
+    position:relative;border-radius:30px;overflow:hidden;color:#fff;box-shadow:var(--shadow);
+    aspect-ratio:9/16;max-height:680px;width:100%;margin:0 auto;
+    display:flex;flex-direction:column;text-align:center;
+    font-family:"Archivo",sans-serif;container-type:inline-size;
+  }
+  .tcard .thalf{flex:1;padding:7% 8.5% 4%;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+  .tcard .thalf.public{background:linear-gradient(155deg,#3b1470,#833ab4 42%,#fd1d1d 105%)}
+  .tcard .thalf.private{background:linear-gradient(155deg,#065f46,#1d4ed8 58%,#7c3aed 125%);padding-top:17%}
+  .tcard .tkicker{font-size:3cqw;font-weight:800;letter-spacing:.3em;color:#ffe9a8;margin:0}
+  .tcard .tlabel{font-size:3cqw;font-weight:900;letter-spacing:.26em;color:rgba(255,255,255,.82);margin:3cqw 0 0}
+  .tcard .tpersona{font-size:7.6cqw;font-weight:900;line-height:1.05;margin:2.4cqw 0 0;word-break:break-word;max-width:100%}
+  .tcard .tmeta{font-size:3.6cqw;font-weight:700;color:rgba(255,255,255,.92);margin:2.4cqw 0 0;line-height:1.5;max-width:96%}
+  .tcard .tscore{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+    width:31cqw;height:31cqw;max-width:158px;max-height:158px;border-radius:50%;
+    background:#0b1026;border:3px solid rgba(255,255,255,.85);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 26px 60px rgba(0,0,0,.6);
+  }
+  .tcard .tscore b{font-size:10.5cqw;font-weight:900;line-height:1}
+  .tcard .tscore span{font-size:2.6cqw;font-weight:900;letter-spacing:.2em;color:#ffe9a8;margin-top:1cqw}
+  .tcard .tfoot{position:absolute;left:0;right:0;bottom:3.4%;z-index:4;font-size:2.8cqw;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.82)}
+  .tcard .sample-tag{position:absolute;bottom:7.5%;right:6%;z-index:5;background:#f2c14e;color:#2c1e04;font-size:2.8cqw;font-weight:900;letter-spacing:.14em;padding:1.4cqw 3cqw;border-radius:99px;transform:rotate(4deg)}
+  .story-card-mini .acard,.story-card-mini .tcard{max-height:none}
+  /* story scenes: ai + twin */
+  .story-overlay[data-scene="rhythm"]{background:linear-gradient(175deg,#02120e 0%,#06382b 55%,#0b2a5e 100%)}
+  .story-overlay[data-scene="topics"]{background:linear-gradient(170deg,#0b1226 0%,#132a5e 58%,#2a1660 100%)}
+  .story-overlay[data-scene="roast"]{background:radial-gradient(110% 85% at 50% 16%,#b45309 0%,#7c2d12 50%,#1c0a02 100%)}
+  .story-overlay[data-scene="twin"]{background:linear-gradient(180deg,#833ab4 0%,#fd1d1d 42%,#0b1026 50%,#065f46 60%,#7c3aed 130%)}
+  .story-overlay[data-scene="rhythm"]::before,.story-overlay[data-scene="topics"]::before{
+    background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%);
+  }
+  .story-overlay[data-scene="roast"]::before{background:repeating-conic-gradient(from -90deg at 50% 34%,rgba(255,255,255,.07) 0deg 7deg,transparent 7deg 16deg);-webkit-mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%);mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%)}
+  .hour-chart{display:flex;align-items:flex-end;gap:3px;width:100%;max-width:500px;height:190px;margin-top:36px;padding:0 2px}
+  .hour-chart i{flex:1;min-width:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#2ee6a8,#0ea47a);opacity:.55;transition:height 1s cubic-bezier(.2,.9,.25,1)}
+  .hour-chart i.peak{background:linear-gradient(180deg,#ffe9a8,#fcb045);opacity:1;box-shadow:0 0 22px rgba(252,176,69,.55)}
+  .hour-chart i.night{background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+  .hour-labels{display:flex;justify-content:space-between;width:100%;max-width:500px;margin-top:10px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.72)}
+  .topic-bars{display:grid;gap:15px;width:100%;max-width:480px;margin-top:34px}
+  .topic-row .num-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:7px}
+  .topic-row .num-label{font-size:13px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.85)}
+  .topic-row .num-value{font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .bar-fill.b4{background:linear-gradient(90deg,#0ea47a,#2ee6a8)}
+  .bar-fill.b5{background:linear-gradient(90deg,#2563eb,#7c3aed)}
+  .roast-line{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,7.6vw,42px);line-height:1.3;margin:22px auto 0;max-width:520px;text-wrap:balance}
+  .twin-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;width:100%;max-width:540px;margin-top:32px}
+  .twin-vs .vs-side{border-radius:22px;padding:20px 14px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);min-width:0}
+  .twin-vs .vs-label{font-size:11px;font-weight:900;letter-spacing:.24em;color:rgba(255,255,255,.8)}
+  .twin-vs .vs-persona{font-size:clamp(20px,5.6vw,30px);font-weight:900;line-height:1.12;margin:10px 0 6px;word-break:break-word}
+  .twin-vs .vs-meta{font-size:13.5px;color:rgba(255,255,255,.9);line-height:1.5}
+  .twin-vs .vs-mid{align-self:center;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3b1470;font-weight:900;font-size:15px;box-shadow:0 16px 38px rgba(0,0,0,.45)}
+  @media (max-height:720px){ .hour-chart{height:140px;margin-top:24px} .topic-bars{gap:11px;margin-top:24px} }
+
 </style>
 </head>
 <body data-mode="wrapped">
@@ -1094,17 +1229,21 @@
   <div id="creatorView">
     <nav class="switcher" aria-label="Choose card type">
       <span class="thumb" id="switchThumb" aria-hidden="true"></span>
-      <button type="button" id="tabWrapped" aria-pressed="true">
+      <button type="button" id="tabWrapped" aria-pressed="true" aria-label="2026 Wrapped">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
-        2026 Wrapped
+        Wrapped
       </button>
-      <button type="button" id="tabInsta" aria-pressed="false">
+      <button type="button" id="tabInsta" aria-pressed="false" aria-label="Insta Wrapped">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
-        Insta Wrapped
+        Insta
       </button>
-      <button type="button" id="tabGift" aria-pressed="false">
+      <button type="button" id="tabAi" aria-pressed="false" aria-label="AI Wrapped">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+        AI
+      </button>
+      <button type="button" id="tabGift" aria-pressed="false" aria-label="New Year Gift Card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
-        New Year Gift Card
+        Gift
       </button>
     </nav>
 
@@ -1346,6 +1485,10 @@
               WhatsApp caption
             </a>
           </div>
+          <div class="cta-block" id="instaTwinCta" style="display:none">
+            <button class="btn btn-twin" id="instaTwinBtn" type="button">✦ Add your AI side — unlock your Digital Twin</button>
+          </div>
+          <div class="twin-box" id="twinBoxInsta"></div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <span>Public profiles only. No login, no password, nothing stored — Fetch only reads what anyone can see on your public profile, and a photo you upload never leaves this device.</span>
@@ -1362,9 +1505,73 @@
       </div>
     </section>
 
+    <!-- ===== MODE: AI WRAPPED ===== -->
+    <section class="mode-panel" id="panelAi">
+      <div class="grid">
+        <div class="panel">
+          <h2>Your AI Wrapped</h2>
+          <p class="sub">OpenAI never made a 2026 one — so here’s yours. Drop your ChatGPT export and get your real numbers: chats, busiest hour, top topics, your AI persona and aura. <strong>Parsed 100% on your device — your chats are never uploaded, no account, nothing stored.</strong></p>
+
+          <div class="dropzone" id="aiDropzone">
+            <strong>Drop your export here</strong>
+            <p>The ZIP ChatGPT emails you, or just its <code>conversations.json</code>. Claude exports work too. It never leaves this tab.</p>
+            <label class="sr-only" for="aiFile">ChatGPT or Claude export file (ZIP or JSON)</label>
+            <input type="file" id="aiFile" accept=".zip,.json,application/zip,application/json" aria-label="ChatGPT or Claude export file (ZIP or JSON)" />
+          </div>
+          <div class="ai-status" id="aiStatus" role="status" aria-live="polite"></div>
+          <p class="sample-note" id="aiSampleNote">🧪 This is <strong>sample data</strong> so you can see the magic — drop your real export above for your actual Wrapped.</p>
+          <div class="ai-stats-grid" id="aiStatsGrid"></div>
+
+          <label style="margin-top:22px">No export yet? Get one in 3 steps</label>
+          <ol class="export-steps">
+            <li><span class="n">1</span><span>In ChatGPT, open <strong>Settings → Data controls → Export data</strong> and confirm.</span></li>
+            <li><span class="n">2</span><span>Open the email from OpenAI and download the ZIP (it can take a few minutes to arrive).</span></li>
+            <li><span class="n">3</span><span>Drop that ZIP above — or unzip it and drop <code>conversations.json</code>. Done.</span></li>
+          </ol>
+          <div class="cta-block">
+            <button class="btn btn-ghost" id="aiSampleBtn" type="button" style="width:100%">🧪 Try sample data first</button>
+          </div>
+
+          <div class="cta-block">
+            <button class="btn btn-ai" id="playAiBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Play my AI Wrapped
+            </button>
+            <button class="btn btn-ghost" id="downloadAiBtn" type="button" style="width:100%;margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              Download story PNG (1080 × 1920)
+            </button>
+            <button class="btn btn-ghost" id="shareAiBtn" type="button" style="display:none;width:100%;margin-top:10px">Share story PNG…</button>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-wa" id="aiWaBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              WhatsApp caption
+            </a>
+          </div>
+          <div class="cta-block" id="aiTwinCta" style="display:none">
+            <button class="btn btn-twin" id="aiTwinBtn" type="button">✦ Add your Insta side — unlock your Digital Twin</button>
+          </div>
+          <div class="twin-box" id="twinBoxAi"></div>
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Your export is read locally in your browser and the numbers are computed here — nothing is uploaded, no account, no tracking. Close the tab and it’s gone.</span>
+          </p>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-head">
+            <span>Story preview</span>
+            <span class="example-badge" id="aiExampleBadge">Sample — drop your export</span>
+          </div>
+          <div id="aiPreview"></div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <strong>2026 Wrapped</strong> · Here’s to 2027.<br />
-      Your card lives in the link — nothing is stored, no sign-up, no tracking.
+      Your card lives in the link, your AI chats never leave your device — nothing stored, no sign-up, no tracking.
     </footer>
   </div>
 </div>
@@ -2219,6 +2426,7 @@
         (st.topPlace ? " · most-posted place: " + st.topPlace.name : "") : "") +
       "\nEra: " + v.era + "\n\nGet yours: saimohantyy.github.io/2026-wrapped";
     $("instaWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
+    if (typeof syncTwinInsta === "function") syncTwinInsta();
   }
   function setInstaStatus(kind, html){
     var el = $("instaStatus");
@@ -2440,6 +2648,7 @@
      real-time progress fill. Hold to pause; tap / swipe / arrows navigate;
      the final slide never auto-closes. Reduced motion: no auto-advance. */
   var storySlides = [], storyIndex = 0, storyTouchX = null;
+  var storyKind = "insta", storyMetaText = "", storyAuraValue = 0;
   /* filled by buildSlides — fetched profiles earn extra scenes
      (top post, collage), manual mode keeps the original six */
   var STORY_DURATIONS = [], STORY_GHOSTS = [], STORY_ALIGN_LEFT = [], STORY_SCENES = [];
@@ -2617,11 +2826,7 @@
       '</div>' +
       '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it to your story and tag a friend to make theirs.</p>');
 
-    STORY_DURATIONS = slides.map(function(x){ return x.dur; });
-    STORY_GHOSTS = slides.map(function(x){ return x.ghost; });
-    STORY_ALIGN_LEFT = slides.map(function(x){ return x.left; });
-    STORY_SCENES = slides.map(function(x){ return x.scene; });
-    return slides.map(function(x){ return x.html; });
+    return finalizeSlides(slides);
   }
   function animateCounts(){
     Array.prototype.forEach.call(document.querySelectorAll("#storySlide .count-up"), function(el){
@@ -2646,7 +2851,7 @@
     /* aura ring sweeps to the score (circumference for r=84 is ~528) */
     var ring = $("auraRingFill");
     if (ring){
-      var aura = auraScore(instaValues());
+      var aura = storyAuraValue || auraScore(instaValues());
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
         ring.style.strokeDashoffset = String(528 * (1 - aura / 100));
       }); });
@@ -2704,7 +2909,7 @@
     overlay.setAttribute("data-slide", String(storyIndex));
     overlay.setAttribute("data-scene", STORY_SCENES[storyIndex] || "intro");
     $("storyGhost").textContent = STORY_GHOSTS[storyIndex] || "";
-    $("storyMeta").textContent = "@" + instaValues().user + " · " + (storyIndex + 1) + "/" + storySlides.length;
+    $("storyMeta").textContent = storyMetaText + (storyIndex + 1) + "/" + storySlides.length;
     slide.classList.toggle("align-left", !!STORY_ALIGN_LEFT[storyIndex]);
     slide.innerHTML = storySlides[storyIndex];
     slide.classList.remove("from-right", "from-left", "from-center");
@@ -2719,15 +2924,29 @@
     storySetFill(reducedMotion || storyIndex === storySlides.length - 1 ? 1 : 0);
     animateCounts();
     var dl = $("storyDownloadBtn");
-    if (dl) dl.addEventListener("click", function(e){ e.stopPropagation(); downloadInstaPNG(this); });
+    if (dl) dl.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (storyKind === "ai") downloadAiPNG(this);
+      else if (storyKind === "twin") downloadTwinPNG(this);
+      else downloadInstaPNG(this);
+    });
     var sh = $("storyShareBtn");
     if (sh && canShareFiles){
       sh.style.display = "";
-      sh.addEventListener("click", function(e){ e.stopPropagation(); shareInstaPNG(this); });
+      sh.addEventListener("click", function(e){
+        e.stopPropagation();
+        if (storyKind === "ai") shareAiPNG();
+        else if (storyKind === "twin") shareTwinPNG();
+        else shareInstaPNG(this);
+      });
     }
     storyStartTimer();
   }
   function openStory(){
+    storyKind = "insta";
+    $("storyOverlay").setAttribute("aria-label", "Your Insta Wrapped story");
+    storyMetaText = "@" + instaValues().user + " · ";
+    storyAuraValue = auraScore(instaValues());
     storySlides = buildSlides(instaValues());
     storyIndex = 0;
     storyPaused = false;
@@ -3057,6 +3276,949 @@
     $("shareInstaBtn").addEventListener("click", function(){ shareInstaPNG(this); });
   }
 
+  /* ================= AI WRAPPED + DIGITAL TWIN =================
+     The export is parsed 100% locally: File -> ArrayBuffer -> unzip
+     (central directory + DecompressionStream) -> JSON -> stats.
+     No network call, no storage of chat content. Twin state is
+     in-memory stats only for this tab session. */
+  /* ---- AI CORE START (pure, unit-testable) ---- */
+  var AI_TOPICS = [
+    { key: "code", label: "Code & debugging", words: ["code","bug","error","function","python","javascript","typescript","java","react","api","database","sql","git","deploy","server","css","html","debug","exception","compile","algorithm","script","app","website","backend","frontend","null","variable","class","import","package","docker","linux"] },
+    { key: "work", label: "Work & career", words: ["work","job","interview","resume","meeting","email","manager","client","project","deadline","office","career","promotion","salary","boss","team","presentation","report","linkedin","freelance"] },
+    { key: "study", label: "Study & learning", words: ["exam","study","homework","assignment","learn","explain","concept","math","physics","chemistry","biology","history","essay","school","college","university","lecture","notes","quiz","theorem","grammar"] },
+    { key: "life", label: "Life & advice", words: ["feel","feeling","anxious","stress","relationship","friend","family","life","advice","decision","confused","sad","happy","motivation","habit","routine","sleep","dream","love","breakup","lonely","overthinking"] },
+    { key: "writing", label: "Writing & words", words: ["write","writing","poem","story","caption","blog","letter","rewrite","grammar","translate","summary","summarize","paragraph","essay","script","headline","bio","poetry","novel"] },
+    { key: "money", label: "Money & business", words: ["money","business","startup","invest","stock","crypto","budget","price","sell","marketing","customer","revenue","profit","loan","tax","finance","trading","brand","founder","pitch"] },
+    { key: "health", label: "Health & fitness", words: ["health","doctor","workout","gym","diet","weight","exercise","protein","calories","pain","medicine","yoga","running","muscle","sleep","vitamin","therapy","mental"] },
+    { key: "fun", label: "Fun & random", words: ["joke","funny","meme","game","movie","song","music","travel","trip","food","recipe","cricket","football","anime","party","gift","birthday","riddle","quiz"] }
+  ];
+  var AI_STOP = {};
+  ("the and for with that this from have has had are was were will would could should can cant cannot dont didnt isnt arent you your yours yours i me my mine we our they them their he she his her it its in on at to of a an is be been being do does did done make made get got give tell say said know think want need like just really very much many more most some any all not no yes if but or so as by about into over after before when where what which who whom how why there here then than too also one two first use using used way thing things something anything everything please thanks thank sorry hello hey okay ok yeah yep nope let lets im ive ill id youre thats whats dont wont cant couldnt shouldnt wouldnt havent hasnt").split(" ").forEach(function(w){ AI_STOP[w] = 1; });
+  var AI_PERSONAS = {
+    debug:    { title: "Debug Goblin", emoji: "🐛", line: "You don’t write code. You summon it, it breaks, and you negotiate with the error message at midnight." },
+    prompt:   { title: "Prompt Engineer", emoji: "🎯", line: "Your prompts have structure, constraints and a fallback plan. The AI works for you, not the other way round." },
+    night:    { title: "2 AM Philosopher", emoji: "🌙", line: "Daytime you is normal. 2 AM you asks the questions that keep philosophers employed." },
+    coach:    { title: "Life Coach Client", emoji: "🫶", line: "You came for answers and stayed for the pep talks. Honestly? The growth is showing." },
+    founder:  { title: "Founder Mode", emoji: "🚀", line: "Every chat is a pitch deck in disguise. You see markets in your sleep and margins in your dreams." },
+    student:  { title: "Student Grinder", emoji: "📚", line: "Exams fear you. You turned an AI into a 24×7 tutor and actually showed up every day." },
+    polite:   { title: "Polite Overthinker", emoji: "🙏", line: "You say please and thank you to a language model. Raised right, thinking three steps ahead." },
+    chaos:    { title: "Chaos Gremlin", emoji: "🌀", line: "No topic survives contact with you for more than four messages. Range? Unmatched. Focus? Optional." }
+  };
+  var AI_PREDICTIONS = {
+    "Debug Goblin": "In 2027, the bug that haunted you for a week turns out to be one missing bracket — and you ship the thing anyway.",
+    "Prompt Engineer": "In 2027, one perfectly-written prompt saves you a whole weekend. You screenshot it like a trophy.",
+    "2 AM Philosopher": "In 2027, a 2 AM idea you almost didn’t write down becomes the best decision of your year.",
+    "Life Coach Client": "In 2027, you stop asking for permission and start sending the update. The plot moves.",
+    "Founder Mode": "In 2027, a stranger pays for the thing you built in these chats. Founder mode: validated.",
+    "Student Grinder": "In 2027, the subject you drilled at midnight becomes the one you top. Consistency compounds.",
+    "Polite Overthinker": "In 2027, you send the message without rewriting it nine times — and it lands perfectly.",
+    "Chaos Gremlin": "In 2027, your most random rabbit hole becomes a skill people pay you for. Chaos, monetised."
+  };
+  function aiTextFromParts(parts){
+    if (!parts) return "";
+    if (typeof parts === "string") return parts;
+    if (!Array.isArray(parts)) return "";
+    return parts.map(function(part){
+      if (typeof part === "string") return part;
+      if (part && typeof part.text === "string") return part.text;
+      if (part && typeof part.content === "string") return part.content;
+      return "";
+    }).join("\n").trim();
+  }
+  function aiTimeMs(t){
+    if (t === null || t === undefined || t === "") return null;
+    if (typeof t === "number") return t < 1e12 ? t * 1000 : t;
+    var d = Date.parse(String(t));
+    return isNaN(d) ? null : d;
+  }
+  /* Normalise ChatGPT (mapping nodes) and Claude (chat_messages)
+     exports into [{title, messages:[{role,text,time}]}]. */
+  function parseExportData(data){
+    var list = null;
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.conversations)) list = data.conversations;
+    else if (data && (data.mapping || data.chat_messages)) list = [data];
+    if (!list) return null;
+    var convs = [];
+    list.forEach(function(conv){
+      if (!conv || typeof conv !== "object") return;
+      var title = String(conv.title || conv.name || "Untitled chat").slice(0, 90);
+      var msgs = [];
+      if (conv.mapping && typeof conv.mapping === "object"){
+        Object.keys(conv.mapping).forEach(function(k){
+          var node = conv.mapping[k];
+          var m = node && node.message;
+          if (!m || !m.author) return;
+          var role = String(m.author.role || "");
+          if (role !== "user" && role !== "assistant") return;
+          var text = "";
+          if (m.content){
+            text = aiTextFromParts(m.content.parts);
+            if (!text && typeof m.content.text === "string") text = m.content.text;
+          }
+          if (!text.trim()) return;
+          msgs.push({ role: role, text: text, time: aiTimeMs(m.create_time) });
+        });
+      } else if (Array.isArray(conv.chat_messages)){
+        conv.chat_messages.forEach(function(m){
+          if (!m) return;
+          var sender = String(m.sender || m.role || "");
+          var role = (sender === "human" || sender === "user") ? "user" : (sender === "assistant" ? "assistant" : "");
+          if (!role) return;
+          var text = typeof m.text === "string" ? m.text : aiTextFromParts(m.content);
+          if (!text.trim()) return;
+          msgs.push({ role: role, text: text, time: aiTimeMs(m.created_at || m.create_time) });
+        });
+      } else if (Array.isArray(conv.messages)){
+        conv.messages.forEach(function(m){
+          if (!m) return;
+          var role = String(m.role || m.sender || "");
+          if (role === "human") role = "user";
+          if (role !== "user" && role !== "assistant") return;
+          var text = typeof m.content === "string" ? m.content : aiTextFromParts(m.content && m.content.parts ? m.content.parts : m.content);
+          if (!text.trim()) return;
+          msgs.push({ role: role, text: text, time: aiTimeMs(m.create_time || m.created_at) });
+        });
+      }
+      if (msgs.length) convs.push({ title: title, messages: msgs });
+    });
+    return convs.length ? convs : null;
+  }
+  function analyzeConversations(convs, opts){
+    opts = opts || {};
+    var year = opts.year || 2026;
+    var all = [];
+    (convs || []).forEach(function(conv, ci){
+      conv.messages.forEach(function(m){
+        if (m.role === "user") all.push({ text: m.text, time: m.time, conv: ci, title: conv.title });
+      });
+    });
+    if (!all.length) return null;
+    var inYear = all.filter(function(m){
+      return m.time !== null && new Date(m.time).getFullYear() === year;
+    });
+    var usedYear = inYear.length > 0;
+    var msgs = usedYear ? inYear : all;
+    var chatSet = {}, perChat = {}, dayCounts = {}, hourCounts = [];
+    for (var h = 0; h < 24; h++) hourCounts[h] = 0;
+    var totalLen = 0, please = 0, thanks = 0, sorry = 0, questions = 0, codey = 0, night = 0, timed = 0;
+    var wordCounts = {}, topicCounts = {};
+    AI_TOPICS.forEach(function(t){ topicCounts[t.key] = 0; });
+    msgs.forEach(function(m){
+      chatSet[m.conv] = 1;
+      perChat[m.conv] = (perChat[m.conv] || 0) + 1;
+      totalLen += m.text.length;
+      var lower = " " + m.text.toLowerCase() + " ";
+      please += (lower.match(/\bplease\b/g) || []).length;
+      thanks += (lower.match(/\b(thank you|thanks|thankyou)\b/g) || []).length;
+      sorry += (lower.match(/\bsorry\b/g) || []).length;
+      if (m.text.indexOf("?") >= 0) questions++;
+      if (/```/.test(m.text) || /\b(function|const|import|class|def|return|error|exception)\b/.test(lower) || /[{};]/.test(m.text)) codey++;
+      if (m.time !== null){
+        timed++;
+        var d = new Date(m.time);
+        var key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        dayCounts[key] = (dayCounts[key] || 0) + 1;
+        hourCounts[d.getHours()]++;
+        if (d.getHours() < 5) night++;
+      }
+      var words = lower.match(/[a-z][a-z'-]{2,}/g) || [];
+      var seenTopic = {};
+      words.forEach(function(w){
+        var clean = w.replace(/['-]/g, "");
+        if (clean.length >= 3 && !AI_STOP[clean]) wordCounts[clean] = (wordCounts[clean] || 0) + 1;
+      });
+      AI_TOPICS.forEach(function(t){
+        for (var i = 0; i < t.words.length; i++){
+          if (lower.indexOf(" " + t.words[i]) >= 0 || lower.indexOf(t.words[i] + " ") >= 0){ seenTopic[t.key] = 1; break; }
+        }
+        if (seenTopic[t.key]) topicCounts[t.key]++;
+      });
+    });
+    var days = Object.keys(dayCounts).sort(function(a, b){
+      var pa = a.split("-"), pb = b.split("-");
+      return new Date(pa[0], pa[1] - 1, pa[2]) - new Date(pb[0], pb[1] - 1, pb[2]);
+    });
+    var streak = days.length ? 1 : 0, run = 1;
+    for (var i = 1; i < days.length; i++){
+      var p0 = days[i - 1].split("-"), p1 = days[i].split("-");
+      var diff = (new Date(p1[0], p1[1] - 1, p1[2]) - new Date(p0[0], p0[1] - 1, p0[2])) / 86400000;
+      run = diff === 1 ? run + 1 : 1;
+      if (run > streak) streak = run;
+    }
+    var busiestDay = null;
+    days.forEach(function(k){ if (!busiestDay || dayCounts[k] > busiestDay.count) busiestDay = { key: k, count: dayCounts[k] }; });
+    if (busiestDay){
+      var bp = busiestDay.key.split("-");
+      busiestDay.label = new Date(bp[0], bp[1] - 1, bp[2]).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    }
+    var busiestHour = 0;
+    hourCounts.forEach(function(c, hh){ if (c > hourCounts[busiestHour]) busiestHour = hh; });
+    var longest = null;
+    Object.keys(perChat).forEach(function(ci){
+      if (!longest || perChat[ci] > longest.count) longest = { title: convs[ci].title, count: perChat[ci] };
+    });
+    var topWords = Object.keys(wordCounts).map(function(w){ return { word: w, count: wordCounts[w] }; })
+      .sort(function(a, b){ return b.count - a.count; }).slice(0, 6);
+    var n = msgs.length;
+    var topics = AI_TOPICS.map(function(t){
+      return { key: t.key, label: t.label, count: topicCounts[t.key], pct: Math.round(topicCounts[t.key] / n * 100) };
+    }).sort(function(a, b){ return b.count - a.count; });
+    function topicPct(key){ for (var j = 0; j < topics.length; j++) if (topics[j].key === key) return topics[j].pct; return 0; }
+    var stats = {
+      source: opts.source || "ChatGPT", isSample: !!opts.isSample,
+      periodLabel: usedYear ? String(year) : "all-time (no " + year + " chats found)",
+      usedYear: usedYear,
+      chats: Object.keys(chatSet).length, messages: n,
+      activeDays: days.length, streak: streak, busiestDay: busiestDay,
+      busiestHour: busiestHour, hourCounts: hourCounts,
+      nightPct: timed ? Math.round(night / timed * 100) : 0,
+      avgLen: Math.round(totalLen / n),
+      longest: longest, topWords: topWords, topics: topics,
+      please: please, thanks: thanks, sorry: sorry,
+      questionPct: Math.round(questions / n * 100),
+      codePct: Math.round(codey / n * 100)
+    };
+    var politeRate = (please + thanks + sorry) / n;
+    var scores = {
+      debug: stats.codePct * 1.3 + topicPct("code") * 0.9,
+      prompt: Math.min(42, stats.avgLen / 3.2) + stats.questionPct * 0.25,
+      night: stats.nightPct * 1.7 + topicPct("life") * 0.4,
+      coach: topicPct("life") * 1.35 + politeRate * 18,
+      founder: (topicPct("money") + topicPct("work")) * 0.95,
+      student: topicPct("study") * 1.55,
+      polite: Math.min(58, politeRate * 130),
+      chaos: (stats.avgLen < 45 ? 34 : stats.avgLen < 80 ? 18 : 6) + Math.min(22, stats.chats / Math.max(n, 1) * 60)
+    };
+    var best = "prompt";
+    Object.keys(scores).forEach(function(k){ if (scores[k] > scores[best]) best = k; });
+    stats.persona = AI_PERSONAS[best];
+    stats.aura = Math.max(42, Math.min(99, Math.round(
+      36 + Math.min(24, Math.log10(n + 1) * 8) + Math.min(14, stats.activeDays / 9) +
+      Math.min(10, stats.streak * 0.9) + Math.min(8, politeRate * 22) +
+      Math.min(8, topics.filter(function(t){ return t.count > 0; }).length * 1.1)
+    )));
+    stats.roast = aiRoast(stats);
+    stats.prediction = AI_PREDICTIONS[stats.persona.title];
+    return stats;
+  }
+  function aiHourLabel(h){
+    if (h === 0) return "12 AM";
+    if (h === 12) return "12 PM";
+    return h < 12 ? h + " AM" : (h - 12) + " PM";
+  }
+  function aiRoast(s){
+    if (s.nightPct >= 25) return "A full " + s.nightPct + "% of your messages were sent between midnight and 5 AM. Your sleep schedule filed a complaint. We read it. It was also sent at 2 AM.";
+    if (s.codePct >= 40) return s.codePct + "% of your messages involved code or an error message. Somewhere out there, a stack trace knows you by name.";
+    if (s.please + s.thanks >= 40) return "You said please " + s.please + " times and thank you " + s.thanks + " times — to a language model. If the robots rise, you’re getting a pass.";
+    if (s.questionPct >= 65) return s.questionPct + "% of your messages were questions. Curiosity level: interrogation room, but make it wholesome.";
+    if (s.avgLen >= 320) return "Your average message is " + s.avgLen + " characters. That’s not a prompt, that’s a brief. The AI has a manager now, and it’s you.";
+    if (s.avgLen <= 38) return "Your average message is " + s.avgLen + " characters. ‘fix this’, ‘why’, ‘again’. A poet of few words and many retries.";
+    if (s.longest && s.longest.count >= 40) return "One chat ran for " + s.longest.count + " of your messages. That’s not a conversation, that’s a situationship.";
+    return "You asked, it answered, you asked ‘are you sure?’ — a love story in " + s.messages + " messages.";
+  }
+  /* Minimal ZIP reader: central directory + DecompressionStream.
+     Handles stored + deflate entries, incl. split conversations-*.json. */
+  function unzipJsonEntries(buffer){
+    var view = new DataView(buffer);
+    var bytes = new Uint8Array(buffer);
+    var eocd = -1;
+    for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 66000); i--){
+      if (view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if (eocd < 0) return Promise.reject(new Error("not-a-zip"));
+    var count = view.getUint16(eocd + 10, true);
+    var cdOff = view.getUint32(eocd + 16, true);
+    var entries = [], pos = cdOff;
+    var decoder = new TextDecoder();
+    for (var e = 0; e < count && pos + 46 <= bytes.length; e++){
+      if (view.getUint32(pos, true) !== 0x02014b50) break;
+      var method = view.getUint16(pos + 10, true);
+      var compSize = view.getUint32(pos + 20, true);
+      var nameLen = view.getUint16(pos + 28, true);
+      var extraLen = view.getUint16(pos + 30, true);
+      var commentLen = view.getUint16(pos + 32, true);
+      var localOff = view.getUint32(pos + 42, true);
+      var name = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+      entries.push({ name: name, method: method, compSize: compSize, localOff: localOff });
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+    var wanted = entries.filter(function(en){ return /(^|\/)conversations(-\d+)?\.json$/i.test(en.name); });
+    if (!wanted.length) wanted = entries.filter(function(en){ return /\.json$/i.test(en.name); });
+    if (!wanted.length) return Promise.reject(new Error("no-conversations-json"));
+    function extract(en){
+      var lo = en.localOff;
+      if (view.getUint32(lo, true) !== 0x04034b50) return Promise.reject(new Error("bad-zip-entry"));
+      var nLen = view.getUint16(lo + 26, true), xLen = view.getUint16(lo + 28, true);
+      var start = lo + 30 + nLen + xLen;
+      var comp = bytes.subarray(start, start + en.compSize);
+      if (en.method === 0) return Promise.resolve(decoder.decode(comp));
+      if (en.method !== 8 || typeof DecompressionStream === "undefined")
+        return Promise.reject(new Error("unsupported-zip"));
+      var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Response(stream).text();
+    }
+    return Promise.all(wanted.map(extract)).then(function(texts){
+      var merged = [];
+      texts.forEach(function(t){
+        var data = JSON.parse(t);
+        if (Array.isArray(data)) merged = merged.concat(data);
+        else if (data && Array.isArray(data.conversations)) merged = merged.concat(data.conversations);
+        else if (data) merged.push(data);
+      });
+      return merged;
+    });
+  }
+  /* ---- AI CORE END ---- */
+
+  function aiSampleStats(){
+    var seed = 20261226;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var templates = [
+      "please fix this error in my react code, the function returns null again",
+      "why does this api call fail with a 500 error? here is my code ```fetch(url)```",
+      "explain this database query, it is slow and the sql join looks wrong",
+      "help me debug this python script, exception on import, thank you",
+      "write a caption for my travel post please, short and funny",
+      "I feel stressed about my job interview tomorrow, any advice?",
+      "give me a workout plan for the gym, protein and diet tips please",
+      "how do I price my startup product? business and marketing ideas",
+      "summarize this essay for my exam study notes please",
+      "what should I cook tonight? a quick recipe with eggs and rice",
+      "rewrite this email to my manager, polite but firm, thank you",
+      "is it normal to overthink at 2am? asking for a friend, sorry"
+    ];
+    var titles = ["Fixing the login bug","React state mystery","Interview prep","2am thoughts","Startup pricing","Gym plan","Exam revision","Caption ideas","SQL optimisation","Email rewrite"];
+    var convs = [];
+    for (var c = 0; c < 46; c++){
+      var msgs = [];
+      var count = 3 + Math.floor(rnd() * 14);
+      var month = Math.floor(rnd() * 12), day = 1 + Math.floor(rnd() * 27);
+      for (var m = 0; m < count; m++){
+        var hour = rnd() < 0.34 ? Math.floor(rnd() * 5) : 8 + Math.floor(rnd() * 14);
+        var when = new Date(2026, month, day, hour, Math.floor(rnd() * 59)).getTime();
+        msgs.push({ role: "user", text: templates[Math.floor(rnd() * templates.length)], time: when });
+        msgs.push({ role: "assistant", text: "Here is the answer.", time: when + 60000 });
+      }
+      convs.push({ title: titles[c % titles.length], messages: msgs });
+    }
+    return analyzeConversations(convs, { source: "Sample", isSample: true });
+  }
+
+  var aiStats = aiSampleStats();   /* preview starts as labelled sample */
+  var aiDone = false;              /* true after real parse or sample tap */
+  var twinInsta = null, twinAi = null;
+
+  function aiCardHTML(s){
+    var top = s.topics[0];
+    return '<div class="acard"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
+      (s.isSample ? '<span class="sample-tag">SAMPLE</span>' : '') +
+      '<p class="ikicker">AI · 2026 WRAPPED</p>' +
+      '<p class="iyear">2026</p><p class="iwrapped">WRAPPED</p>' +
+      '<span class="ai-orb" aria-hidden="true">' + esc(s.persona.emoji) + '</span>' +
+      '<p class="ipersona">' + esc(s.persona.title) + '</p>' +
+      '<p class="iera">MOSTLY ' + esc(top ? top.label.toUpperCase() : "EVERYTHING") + ' · BUSIEST AT ' + esc(aiHourLabel(s.busiestHour)) + '</p>' +
+      '<div class="istats">' +
+        '<div><b>' + esc(shortNum(s.chats)) + '</b><span>CHATS</span></div>' +
+        '<div><b>' + esc(shortNum(s.messages)) + '</b><span>MESSAGES</span></div>' +
+        '<div><b>' + esc(shortNum(s.activeDays)) + '</b><span>ACTIVE DAYS</span></div>' +
+      '</div>' +
+      '<p class="iaura">AI Aura ' + s.aura + '/100</p>' +
+      '<p class="ifoot">2026 WRAPPED</p></div>';
+  }
+  function setAiStatus(kind, html){
+    var el = $("aiStatus");
+    el.className = "ai-status show " + kind;
+    el.innerHTML = html;
+  }
+  function updateAiUI(){
+    var s = aiStats;
+    $("aiPreview").innerHTML = aiCardHTML(s);
+    $("aiExampleBadge").style.display = aiDone && !s.isSample ? "none" : "";
+    $("aiExampleBadge").textContent = s.isSample ? "Sample — drop your export" : "Your AI Wrapped";
+    $("aiSampleNote").classList.toggle("show", aiDone && s.isSample);
+    var grid = $("aiStatsGrid");
+    if (aiDone){
+      var top = s.topics[0];
+      var cells = [
+        [fmtNum(s.chats), "chats · " + s.periodLabel],
+        [fmtNum(s.messages), "your messages"],
+        [fmtNum(s.activeDays) + " days", "active · " + s.streak + "-day streak"],
+        [aiHourLabel(s.busiestHour), "busiest hour · " + s.nightPct + "% after midnight"],
+        [top ? top.label : "—", "top topic" + (top ? " · " + top.pct + "% of chats" : "")],
+        [s.topWords.length ? "“" + s.topWords[0].word + "”" : "—", "most-used word × " + (s.topWords.length ? s.topWords[0].count : 0)]
+      ];
+      grid.innerHTML = cells.map(function(c){
+        return '<div class="ai-stat"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>';
+      }).join("");
+      grid.classList.add("show");
+    } else {
+      grid.classList.remove("show");
+      grid.innerHTML = "";
+    }
+    var caption = "My AI Wrapped 2026 🤖\n\n" + s.persona.emoji + " " + s.persona.title +
+      " · AI Aura " + s.aura + "/100\n" + fmtNum(s.chats) + " chats · " + fmtNum(s.messages) +
+      " messages · busiest at " + aiHourLabel(s.busiestHour) +
+      "\n\nGet yours (parsed on your device, never uploaded): saimohantyy.github.io/2026-wrapped";
+    $("aiWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
+    $("aiTwinCta").style.display = aiDone && !twinInsta ? "" : "none";
+    $("aiTwinBtn").textContent = twinInsta
+      ? "✦ Your Digital Twin is unlocked — see it below"
+      : "✦ Add your Insta side — unlock your Digital Twin";
+    renderTwinBoxes();
+  }
+  function acceptAiStats(stats, statusHtml){
+    aiStats = stats;
+    aiDone = true;
+    twinAi = {
+      persona: stats.persona.title, emoji: stats.persona.emoji, aura: stats.aura,
+      chats: stats.chats, messages: stats.messages, busiestHour: stats.busiestHour,
+      nightPct: stats.nightPct, topTopic: stats.topics[0] ? stats.topics[0].label : "",
+      isSample: stats.isSample
+    };
+    setAiStatus("ok", statusHtml);
+    updateAiUI();
+    burstConfetti(70);
+  }
+  function handleAiFile(file){
+    if (!file) return;
+    if (file.size > 250 * 1024 * 1024){
+      setAiStatus("error", "That file is over 250 MB — unzip it and drop just <strong>conversations.json</strong> instead.");
+      return;
+    }
+    setAiStatus("loading", "Reading <strong>" + esc(file.name) + "</strong> on your device… nothing is being uploaded.");
+    var isZip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+    var read = isZip
+      ? file.arrayBuffer().then(unzipJsonEntries)
+      : file.text().then(function(t){ return JSON.parse(t); });
+    read.then(function(data){
+      var convs = parseExportData(data);
+      if (!convs) throw new Error("unrecognised");
+      var source = convs.some(function(c){ return c.messages.length; }) && data && !Array.isArray(data) ? "AI" : "ChatGPT";
+      var stats = analyzeConversations(convs, { source: source });
+      if (!stats) throw new Error("no-user-messages");
+      acceptAiStats(stats,
+        "Parsed on your device ✓ <strong>" + fmtNum(stats.chats) + " chats</strong> and <strong>" +
+        fmtNum(stats.messages) + " of your messages</strong> (" + esc(stats.periodLabel) + "). " +
+        "Persona unlocked: <strong>" + esc(stats.persona.title) + " " + esc(stats.persona.emoji) +
+        "</strong> · AI Aura <strong>" + stats.aura + "/100</strong>. Play it below.");
+    }).catch(function(err){
+      var msg = String(err && err.message || err);
+      if (msg === "no-conversations-json")
+        setAiStatus("error", "That ZIP has no <strong>conversations.json</strong> inside. ChatGPT’s export ZIP contains one — check you picked the right file, or drop the JSON directly.");
+      else if (msg === "unsupported-zip")
+        setAiStatus("error", "This browser can’t unzip that file here. Unzip it yourself and drop <strong>conversations.json</strong> — same result, still fully local.");
+      else if (msg === "no-user-messages")
+        setAiStatus("error", "We found the file but no messages from you in it. Make sure it’s the full export, not an empty or shared-chat file.");
+      else
+        setAiStatus("error", "That file doesn’t look like a ChatGPT or Claude export. Drop the export <strong>ZIP</strong> or its <strong>conversations.json</strong> — or tap “Try sample data” to see how it works.");
+    });
+  }
+  $("aiFile").addEventListener("change", function(){
+    handleAiFile(this.files && this.files[0]);
+    this.value = "";
+  });
+  var aiDrop = $("aiDropzone");
+  ["dragenter", "dragover"].forEach(function(ev){
+    aiDrop.addEventListener(ev, function(e){ e.preventDefault(); aiDrop.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    aiDrop.addEventListener(ev, function(e){ e.preventDefault(); aiDrop.classList.remove("drag"); });
+  });
+  aiDrop.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handleAiFile(f);
+  });
+  $("aiSampleBtn").addEventListener("click", function(){
+    acceptAiStats(aiSampleStats(),
+      "Sample loaded 🧪 This is <strong>made-up data</strong> so you can play with the story — drop your real export above whenever you’re ready.");
+  });
+
+  /* ---- Digital Twin ---- */
+  function syncTwinInsta(){
+    var hasNumbers = numInput("instaFollowers") !== null || numInput("instaPosts") !== null;
+    var v = instaValues();
+    if (!v.isExample && hasNumbers && parseUsername($("instaUser").value)){
+      twinInsta = {
+        user: v.user, name: v.name, persona: computePersona(v).title, emoji: v.emoji,
+        aura: auraScore(v), followers: v.followers, posts: v.posts, era: v.era
+      };
+    } else if (!hasNumbers) {
+      twinInsta = null;
+    }
+    var cta = $("instaTwinCta");
+    if (cta) cta.style.display = twinInsta && !twinAi ? "" : "none";
+    renderTwinBoxes();
+  }
+  function twinScore(){
+    if (!twinInsta || !twinAi) return null;
+    var contrast = Math.min(9, Math.abs(twinInsta.aura - twinAi.aura) / 6 + (twinAi.nightPct >= 20 ? 3 : 0));
+    return Math.max(45, Math.min(99, Math.round((twinInsta.aura + twinAi.aura) / 2 + contrast)));
+  }
+  function twinContrast(){
+    if (!twinInsta || !twinAi) return "";
+    var lines = [
+      twinInsta.persona + " outside, " + twinAi.persona + " at " + aiHourLabel(twinAi.busiestHour) + ". Both are real. Only one gets posted.",
+      "The feed sees " + twinInsta.persona + ". The chat history knows " + twinAi.persona + ".",
+      "Public aura " + twinInsta.aura + ", private aura " + twinAi.aura + " — the gap is where the personality lives."
+    ];
+    if (twinAi.nightPct >= 20) lines.unshift(twinInsta.persona + " by day, " + twinAi.persona + " after midnight — " + twinAi.nightPct + "% of the private you only exists at night.");
+    return lines[hashStr(twinInsta.user + twinAi.persona) % lines.length];
+  }
+  function twinCardHTML(){
+    var score = twinScore();
+    return '<div class="tcard">' +
+      (twinAi && twinAi.isSample ? '<span class="sample-tag">SAMPLE AI</span>' : '') +
+      '<div class="thalf public"><p class="tkicker">DIGITAL TWIN · 2026</p>' +
+        '<p class="tlabel">PUBLIC YOU · @' + esc(twinInsta.user.toUpperCase()) + '</p>' +
+        '<p class="tpersona">' + esc(twinInsta.persona) + ' ' + esc(twinInsta.emoji) + '</p>' +
+        '<p class="tmeta">' + esc(shortNum(twinInsta.followers)) + ' followers · ' + esc(shortNum(twinInsta.posts)) + ' posts · Aura ' + twinInsta.aura + '/100</p></div>' +
+      '<div class="thalf private">' +
+        '<p class="tlabel">PRIVATE YOU · AI</p>' +
+        '<p class="tpersona">' + esc(twinAi.persona) + ' ' + esc(twinAi.emoji) + '</p>' +
+        '<p class="tmeta">' + esc(shortNum(twinAi.chats)) + ' chats · busiest at ' + esc(aiHourLabel(twinAi.busiestHour)) + ' · AI Aura ' + twinAi.aura + '/100</p></div>' +
+      '<div class="tscore"><b>' + score + '</b><span>TWIN SCORE</span></div>' +
+      '<p class="tfoot">2026 WRAPPED</p></div>';
+  }
+  function renderTwinBoxes(){
+    var done = (twinInsta ? 1 : 0) + (twinAi ? 1 : 0);
+    var html =
+      '<h3>✦ Your Digital Twin</h3>' +
+      '<p class="twin-sub">Public you vs private you — Insta Wrapped meets AI Wrapped in one card. Nobody else has this combo.</p>' +
+      '<div class="twin-progress"><span>' + done + '/2 sides ready</span>' +
+        '<span class="twin-dots" aria-hidden="true"><i class="' + (twinInsta ? "on-insta" : "") + '"></i><i class="' + (twinAi ? "on-ai" : "") + '"></i></span></div>' +
+      '<div class="twin-sides">' +
+        '<div class="twin-side public' + (twinInsta ? "" : " locked") + '"><span class="ts-label">PUBLIC YOU · INSTA</span>' +
+          (twinInsta
+            ? '<p class="ts-persona">' + esc(twinInsta.persona) + ' ' + esc(twinInsta.emoji) + '</p><p class="ts-meta">@' + esc(twinInsta.user) + ' · Aura ' + twinInsta.aura + '/100 ✓</p>'
+            : '<p class="ts-persona">🔒 Locked</p><p class="ts-meta">Fetch your public Instagram profile to reveal this half.</p>') +
+        '</div>' +
+        '<div class="twin-side private' + (twinAi ? "" : " locked") + '"><span class="ts-label">PRIVATE YOU · AI</span>' +
+          (twinAi
+            ? '<p class="ts-persona">' + esc(twinAi.persona) + ' ' + esc(twinAi.emoji) + '</p><p class="ts-meta">' + fmtNum(twinAi.chats) + ' chats · AI Aura ' + twinAi.aura + '/100 ✓' + (twinAi.isSample ? ' (sample)' : '') + '</p>'
+            : '<p class="ts-persona">🔒 Locked</p><p class="ts-meta">Drop your ChatGPT export — parsed on your device, never uploaded.</p>') +
+        '</div></div>' +
+      (done === 2
+        ? '<p class="twin-contrast">“' + esc(twinContrast()) + '”</p>' +
+          '<div class="twin-actions">' +
+            '<button class="btn btn-twin" type="button" data-twin-action="play">▶ Play my Digital Twin · Twin Score ' + twinScore() + '</button>' +
+            '<button class="btn btn-ghost" type="button" data-twin-action="download">Download Twin PNG (1080 × 1920)</button>' +
+            '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(
+              "My Digital Twin 2026 ✦\n\nPublic me: " + twinInsta.persona + " " + twinInsta.emoji +
+              "\nPrivate me: " + twinAi.persona + " " + twinAi.emoji +
+              "\nTwin Score " + twinScore() + "/100\n\nGet yours: saimohantyy.github.io/2026-wrapped") + '">WhatsApp caption</a>' +
+          '</div>'
+        : '<div class="twin-actions">' +
+            (!twinInsta ? '<button class="btn btn-twin" type="button" data-twin-action="goto-insta">Add your Insta side</button>' : '') +
+            (!twinAi ? '<button class="btn btn-twin" type="button" data-twin-action="goto-ai">Add your AI side</button>' : '') +
+          '</div>');
+    ["twinBoxInsta", "twinBoxAi"].forEach(function(id){
+      var el = $(id);
+      if (el) el.innerHTML = html;
+    });
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-twin-action]") : null;
+    if (!btn) return;
+    var action = btn.getAttribute("data-twin-action");
+    if (action === "goto-insta"){ setMode("insta"); $("instaUser").focus({ preventScroll: false }); }
+    else if (action === "goto-ai"){ setMode("ai"); $("aiDropzone").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" }); }
+    else if (action === "play") openTwinStory();
+    else if (action === "download") downloadTwinPNG(btn);
+  });
+  $("instaTwinBtn").addEventListener("click", function(){
+    if (twinInsta && twinAi) openTwinStory();
+    else { setMode("ai"); $("aiDropzone").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" }); }
+  });
+  $("aiTwinBtn").addEventListener("click", function(){
+    if (twinInsta && twinAi) openTwinStory();
+    else { setMode("insta"); $("instaUser").focus({ preventScroll: false }); }
+  });
+
+  /* ---- AI + Twin story slides (same engine as Insta) ---- */
+  function finalizeSlides(slides){
+    STORY_DURATIONS = slides.map(function(x){ return x.dur; });
+    STORY_GHOSTS = slides.map(function(x){ return x.ghost; });
+    STORY_ALIGN_LEFT = slides.map(function(x){ return x.left; });
+    STORY_SCENES = slides.map(function(x){ return x.scene; });
+    return slides.map(function(x){ return x.html; });
+  }
+  function openStoryGeneric(slides, kind, meta, aura){
+    storySlides = slides;
+    storyKind = kind;
+    $("storyOverlay").setAttribute("aria-label", kind === "twin" ? "Your Digital Twin story" : "Your AI Wrapped story");
+    storyMetaText = meta;
+    storyAuraValue = aura;
+    storyIndex = 0;
+    storyPaused = false;
+    $("storyOverlay").classList.add("show");
+    document.body.classList.add("story-open");
+    renderSlide(0);
+    burstConfetti(70);
+  }
+  function storyChips(items, delay){
+    items = items.filter(Boolean);
+    if (!items.length) return "";
+    return '<div class="meta-chips anim" style="--d:' + delay + 's">' +
+      items.map(function(i){ return "<span>" + i + "</span>"; }).join("") + "</div>";
+  }
+  function buildAiSlides(s){
+    var slides = [];
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    var maxNum = Math.max(s.chats, s.messages, s.activeDays);
+    add("intro", "AI", 5400, false,
+      '<p class="skicker anim" style="--d:0s">AI · WRAPPED' + (s.isSample ? ' · SAMPLE' : '') + '</p>' +
+      '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+      '<span class="anim" style="--d:.2s;display:block"><span class="ai-orb" style="width:148px;height:148px;font-size:72px;display:grid;place-items:center;border-radius:50%;margin:26px auto 0;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),linear-gradient(140deg,#0ea47a,#7c3aed);border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 55px rgba(0,0,0,.45)">' + esc(s.persona.emoji) + '</span></span>' +
+      '<p class="ssub anim" style="--d:.42s">Your year with AI, from your own export — ' + esc(s.periodLabel) + ', parsed on your device.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.6s">Tap to begin →</span>');
+    add("numbers", "01", 6800, true,
+      '<p class="skicker anim" style="--d:0s">THE NUMBERS</p>' +
+      '<h2 class="anim" style="--d:.08s">You talked.<br/>A lot.</h2>' +
+      '<div class="num-bars">' +
+        numRow("CHATS", s.chats, logBarWidth(s.chats, maxNum), "b4", 0.22) +
+        numRow("YOUR MESSAGES", s.messages, logBarWidth(s.messages, maxNum), "b5", 0.38) +
+        numRow("ACTIVE DAYS", s.activeDays, logBarWidth(s.activeDays, maxNum), "b3", 0.54) +
+      '</div>' +
+      storyChips([
+        "<b>" + s.streak + "-day</b> longest streak",
+        s.busiestDay ? "busiest day <b>" + esc(s.busiestDay.label) + "</b> · " + s.busiestDay.count + " msgs" : "",
+        "avg message <b>" + s.avgLen + "</b> chars",
+        s.longest ? "longest chat <b>" + s.longest.count + "</b> of your messages" : ""
+      ], 0.78) +
+      (s.longest ? '<p class="num-note anim" style="--d:.92s">Longest chat: “' + esc(s.longest.title) + '”</p>' : ''));
+    var maxHour = Math.max.apply(null, s.hourCounts.concat([1]));
+    add("rhythm", "2AM", 6800, true,
+      '<p class="skicker anim" style="--d:0s">YOUR RHYTHM</p>' +
+      '<h2 class="anim" style="--d:.08s">Busiest at ' + esc(aiHourLabel(s.busiestHour)) + '.</h2>' +
+      '<div class="hour-chart anim" style="--d:.24s" aria-hidden="true">' +
+        s.hourCounts.map(function(c, hh){
+          var pct = Math.max(4, Math.round(c / maxHour * 100));
+          return '<i class="' + (hh === s.busiestHour ? "peak" : hh < 5 ? "night" : "") + '" style="height:' + pct + '%"></i>';
+        }).join("") +
+      '</div>' +
+      '<div class="hour-labels anim" style="--d:.4s"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>' +
+      '<p class="num-note anim" style="--d:.55s">' + s.nightPct + '% of your messages landed between midnight and 5 AM.' +
+        (s.nightPct >= 20 ? ' The night shift knows you well.' : ' A mostly daylight thinker.') + '</p>');
+    var topTopics = s.topics.filter(function(t){ return t.count > 0; }).slice(0, 5);
+    var maxTopic = topTopics.length ? topTopics[0].count : 1;
+    add("topics", "TOP", 6800, true,
+      '<p class="skicker anim" style="--d:0s">WHAT YOU ASKED ABOUT</p>' +
+      '<h2 class="anim" style="--d:.08s">Your brain,<br/>by topic.</h2>' +
+      '<div class="topic-bars">' +
+        topTopics.map(function(t, i){
+          return '<div class="topic-row anim" style="--d:' + (0.22 + i * 0.14) + 's">' +
+            '<div class="num-top"><span class="num-label">' + esc(t.label.toUpperCase()) + '</span>' +
+            '<span class="num-value">' + t.pct + '%</span></div>' +
+            '<div class="bar-track"><div class="bar-fill ' + ["b4","b5","b1","b2","b3"][i % 5] + '" data-w="' + Math.max(8, Math.round(t.count / maxTopic * 100)) + '"></div></div></div>';
+        }).join("") +
+      '</div>' +
+      storyChips(s.topWords.slice(0, 4).map(function(w){ return "“<b>" + esc(w.word) + "</b>” × " + w.count; }), 0.95) +
+      '<p class="num-note anim" style="--d:1.05s">' + s.questionPct + '% questions · ' + s.codePct + '% code-ish · please × ' + s.please + ' · thank you × ' + s.thanks + ' · sorry × ' + s.sorry + '</p>');
+    add("persona", "★", 6200, true,
+      '<span class="persona-unlock anim" style="--d:0s">✦ AI PERSONA UNLOCKED</span>' +
+      '<h2 class="persona-title">' + esc(s.persona.title) + '</h2>' +
+      '<p class="persona-line anim" style="--d:.75s">' + esc(s.persona.line) + '</p>' +
+      '<div class="persona-chips anim" style="--d:.95s">' +
+        ["<b>" + fmtNum(s.messages) + "</b> messages", "busiest <b>" + esc(aiHourLabel(s.busiestHour)) + "</b>",
+         "<b>" + s.nightPct + "%</b> after midnight", esc(s.topics[0] ? s.topics[0].label : "Everything")]
+          .map(function(c){ return "<span>" + c + "</span>"; }).join("") +
+      '</div>');
+    add("roast", "🔥", 6800, false,
+      '<p class="skicker anim" style="--d:0s">THE GENTLE ROAST</p>' +
+      '<p class="story-emoji anim" style="--d:.12s" aria-hidden="true">🔥</p>' +
+      '<p class="roast-line anim" style="--d:.28s">“' + esc(s.roast) + '”</p>');
+    add("aura", "AURA", 6200, false,
+      '<p class="skicker anim" style="--d:0s">AI AURA SCORE</p>' +
+      '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+        '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<stop offset="0%" stop-color="#2ee6a8"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>' +
+        '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
+        '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+        '<div class="aura-center"><span class="aura-score count-up" data-target="' + s.aura + '">0</span>' +
+        '<span class="aura-of">/ 100 AI AURA</span></div>' +
+        '<span class="aura-emoji-badge" aria-hidden="true">' + esc(s.persona.emoji) + '</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(s.aura)) + '</p>' +
+      '<p class="ssub anim" style="--d:.7s">Earned across ' + fmtNum(s.activeDays) + ' active days and a ' + s.streak + '-day streak.</p>');
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">' + esc(s.prediction) + '</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— FOR THE ' + esc(s.persona.title.toUpperCase()) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + aiCardHTML(s) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s">' +
+        '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+        '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
+      '</div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it and challenge a friend to drop their export.</p>');
+    return finalizeSlides(slides);
+  }
+  function buildTwinSlides(){
+    var slides = [], score = twinScore();
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    add("twin", "TWIN", 5800, false,
+      '<p class="skicker anim" style="--d:0s">DIGITAL TWIN · 2026</p>' +
+      '<h2 class="anim" style="--d:.1s">Two yous.<br/>One year.</h2>' +
+      '<p class="ssub anim" style="--d:.3s">The one the feed sees, and the one only your chat history knows.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.5s">Tap to meet both →</span>');
+    add("persona", "VS", 7000, false,
+      '<p class="skicker anim" style="--d:0s">PUBLIC vs PRIVATE</p>' +
+      '<div class="twin-vs anim" style="--d:.18s">' +
+        '<div class="vs-side"><span class="vs-label">PUBLIC YOU</span>' +
+          '<p class="vs-persona">' + esc(twinInsta.persona) + ' ' + esc(twinInsta.emoji) + '</p>' +
+          '<p class="vs-meta">@' + esc(twinInsta.user) + '<br/>' + esc(shortNum(twinInsta.followers)) + ' followers · Aura ' + twinInsta.aura + '</p></div>' +
+        '<span class="vs-mid" aria-hidden="true">VS</span>' +
+        '<div class="vs-side"><span class="vs-label">PRIVATE YOU</span>' +
+          '<p class="vs-persona">' + esc(twinAi.persona) + ' ' + esc(twinAi.emoji) + '</p>' +
+          '<p class="vs-meta">' + fmtNum(twinAi.chats) + ' AI chats<br/>busiest ' + esc(aiHourLabel(twinAi.busiestHour)) + ' · Aura ' + twinAi.aura + '</p></div>' +
+      '</div>' +
+      '<p class="roast-line anim" style="--d:.5s">“' + esc(twinContrast()) + '”</p>');
+    add("aura", "TWIN", 6200, false,
+      '<p class="skicker anim" style="--d:0s">TWIN SCORE</p>' +
+      '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+        '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<stop offset="0%" stop-color="#fd1d1d"/><stop offset="50%" stop-color="#c026d3"/><stop offset="100%" stop-color="#2ee6a8"/></linearGradient></defs>' +
+        '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
+        '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+        '<div class="aura-center"><span class="aura-score count-up" data-target="' + score + '">0</span>' +
+        '<span class="aura-of">/ 100 TWIN SCORE</span></div>' +
+        '<span class="aura-emoji-badge" aria-hidden="true">✦</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(score)) + '</p>' +
+      '<p class="ssub anim" style="--d:.7s">Public aura ' + twinInsta.aura + ' + private aura ' + twinAi.aura + ', plus contrast bonus.</p>');
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">In 2027, the private you builds something the public you gets to post about. The twins finally collaborate.</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— FOR @' + esc(twinInsta.user.toUpperCase()) + ' × ' + esc(twinAi.persona.toUpperCase()) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR TWIN CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + twinCardHTML() + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s">' +
+        '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download Twin PNG</button>' +
+        '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
+      '</div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post both yous. Tag someone whose twins would fight.</p>');
+    return finalizeSlides(slides);
+  }
+  function openAiStory(){
+    openStoryGeneric(buildAiSlides(aiStats), "ai",
+      "AI Wrapped" + (aiStats.isSample ? " · SAMPLE" : "") + " · ", aiStats.aura);
+  }
+  function openTwinStory(){
+    if (!twinInsta || !twinAi) return;
+    openStoryGeneric(buildTwinSlides(), "twin", "Digital Twin · ", twinScore());
+  }
+  $("playAiBtn").addEventListener("click", openAiStory);
+
+  /* ---- AI + Twin PNGs (1080 x 1920) ---- */
+  function downloadNamedBlob(blob, filename, btn){
+    if (!blob) return;
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    if (btn){
+      var original = btn.innerHTML;
+      btn.innerHTML = "Downloaded ✓ — post it to your story";
+      setTimeout(function(){ btn.innerHTML = original; }, 3200);
+    }
+    burstConfetti(60);
+  }
+  function canvasBlob(canvas, cb){
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function(){ canvas.toBlob(cb, "image/png"); });
+  }
+  function drawAiPNG(s){
+    var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2, cx = W / 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    grad.addColorStop(0, "#04231c"); grad.addColorStop(0.38, "#065f46");
+    grad.addColorStop(0.74, "#1d4ed8"); grad.addColorStop(1, "#7c3aed");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.12)";
+    ctx.beginPath(); ctx.arc(W - 40, 120, 340, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,.2)";
+    ctx.beginPath(); ctx.arc(20, H - 160, 280, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#a7f3d0";
+    ctx.font = "800 30px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "9px"; }catch(e){}
+    ctx.fillText("AI · 2026 WRAPPED" + (s.isSample ? " · SAMPLE" : ""), cx, 150);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 150px Archivo, sans-serif";
+    ctx.fillText("2026", cx, 310);
+    ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText("WRAPPED", cx, 408);
+    /* orb */
+    var orbY = 600, orbR = 128;
+    var og = ctx.createLinearGradient(cx - orbR, orbY - orbR, cx + orbR, orbY + orbR);
+    og.addColorStop(0, "#0ea47a"); og.addColorStop(1, "#7c3aed");
+    ctx.fillStyle = og;
+    ctx.beginPath(); ctx.arc(cx, orbY, orbR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.font = "128px sans-serif";
+    ctx.fillText(s.persona.emoji, cx, orbY + 46);
+    ctx.fillStyle = "#d1fae5";
+    fitFont(ctx, s.persona.title, "900", "Archivo, sans-serif", 80, CW, 42);
+    ctx.fillText(s.persona.title, cx, 850);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "700 33px Archivo, sans-serif";
+    var topLabel = s.topics[0] ? s.topics[0].label.toUpperCase() : "EVERYTHING";
+    var eraText = "MOSTLY " + topLabel + " · BUSIEST AT " + aiHourLabel(s.busiestHour);
+    while (ctx.measureText(eraText).width > CW && eraText.length > 8) eraText = eraText.slice(0, -2);
+    ctx.fillText(eraText, cx, 912);
+    var panelY = 972, panelH = 216;
+    ctx.fillStyle = "rgba(0,0,0,.28)";
+    ctx.strokeStyle = "rgba(255,255,255,.32)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(PAD, panelY, CW, panelH, 36); else ctx.rect(PAD, panelY, CW, panelH);
+    ctx.fill(); ctx.stroke();
+    [[shortNum(s.chats), "CHATS"], [shortNum(s.messages), "MESSAGES"], [shortNum(s.activeDays), "ACTIVE DAYS"]]
+      .forEach(function(st, i){
+        var x = PAD + CW * (i + 0.5) / 3;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 64px Archivo, sans-serif";
+        ctx.fillText(st[0], x, panelY + 104);
+        ctx.fillStyle = "rgba(255,255,255,.78)";
+        ctx.font = "700 25px Archivo, sans-serif";
+        ctx.fillText(st[1], x, panelY + 158);
+      });
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText("AI Aura " + s.aura + "/100", cx, 1330);
+    var barW = CW - 80, barX = cx - barW / 2, barY = 1376;
+    ctx.fillStyle = "rgba(0,0,0,.34)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(barX, barY, barW, 26, 13); else ctx.rect(barX, barY, barW, 26);
+    ctx.fill();
+    ctx.fillStyle = "#2ee6a8";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(barX, barY, Math.max(26, barW * s.aura / 100), 26, 13); else ctx.rect(barX, barY, barW * s.aura / 100, 26);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "600 37px Archivo, sans-serif";
+    ctx.fillText(auraLabel(s.aura), cx, 1472);
+    ctx.font = "italic 600 44px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillStyle = "#ffffff";
+    var lines = wrapLines(ctx, s.prediction, CW, 3), py = 1570;
+    lines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 54; });
+    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, H - 130); ctx.lineTo(W - PAD, H - 130); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "700 28px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "2px"; }catch(e){}
+    ctx.fillText("2026 WRAPPED", cx, H - 76);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.textAlign = "left";
+    return canvas;
+  }
+  function drawTwinPNG(){
+    var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2, cx = W / 2, score = twinScore();
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var top = ctx.createLinearGradient(0, 0, W * 0.7, H / 2);
+    top.addColorStop(0, "#3b1470"); top.addColorStop(0.5, "#833ab4"); top.addColorStop(1, "#fd1d1d");
+    ctx.fillStyle = top; ctx.fillRect(0, 0, W, H / 2);
+    var bot = ctx.createLinearGradient(0, H / 2, W * 0.7, H);
+    bot.addColorStop(0, "#065f46"); bot.addColorStop(0.55, "#1d4ed8"); bot.addColorStop(1, "#7c3aed");
+    ctx.fillStyle = bot; ctx.fillRect(0, H / 2, W, H / 2);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe9a8";
+    ctx.font = "800 30px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "8px"; }catch(e){}
+    ctx.fillText("DIGITAL TWIN · 2026" + (twinAi.isSample ? " · SAMPLE AI" : ""), cx, 140);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "900 30px Archivo, sans-serif";
+    ctx.fillText("PUBLIC YOU · @" + twinInsta.user.toUpperCase(), cx, 250);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.fillStyle = "#ffffff";
+    fitFont(ctx, twinInsta.persona + " " + twinInsta.emoji, "900", "Archivo, sans-serif", 92, CW, 44);
+    ctx.fillText(twinInsta.persona + " " + twinInsta.emoji, cx, 370);
+    ctx.font = "700 38px Archivo, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.fillText(shortNum(twinInsta.followers) + " followers · " + shortNum(twinInsta.posts) + " posts · Aura " + twinInsta.aura + "/100", cx, 442);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "900 30px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "6px"; }catch(e){}
+    ctx.fillText("PRIVATE YOU · AI", cx, 1230);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.fillStyle = "#ffffff";
+    fitFont(ctx, twinAi.persona + " " + twinAi.emoji, "900", "Archivo, sans-serif", 92, CW, 44);
+    ctx.fillText(twinAi.persona + " " + twinAi.emoji, cx, 1350);
+    ctx.font = "700 38px Archivo, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.fillText(shortNum(twinAi.chats) + " chats · busiest at " + aiHourLabel(twinAi.busiestHour) + " · AI Aura " + twinAi.aura + "/100", cx, 1422);
+    ctx.font = "italic 600 46px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillStyle = "#ffffff";
+    var lines = wrapLines(ctx, twinContrast(), CW, 3), py = 1540;
+    lines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 56; });
+    /* score medallion */
+    ctx.fillStyle = "#0b1026";
+    ctx.beginPath(); ctx.arc(cx, H / 2, 168, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 132px Archivo, sans-serif";
+    ctx.fillText(String(score), cx, H / 2 + 34);
+    ctx.fillStyle = "#ffe9a8";
+    ctx.font = "900 30px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "5px"; }catch(e){}
+    ctx.fillText("TWIN SCORE", cx, H / 2 + 96);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "700 28px Archivo, sans-serif";
+    ctx.fillText("2026 WRAPPED", cx, H - 76);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.textAlign = "left";
+    return canvas;
+  }
+  function getAiBlob(cb){ canvasBlob(drawAiPNG(aiStats), cb); }
+  function getTwinBlob(cb){ canvasBlob(drawTwinPNG(), cb); }
+  function downloadAiPNG(btn){
+    if (btn) btn.disabled = true;
+    getAiBlob(function(blob){
+      if (btn) btn.disabled = false;
+      downloadNamedBlob(blob, "ai-wrapped-2026.png", btn);
+    });
+  }
+  function downloadTwinPNG(btn){
+    if (!twinInsta || !twinAi) return;
+    if (btn) btn.disabled = true;
+    getTwinBlob(function(blob){
+      if (btn) btn.disabled = false;
+      downloadNamedBlob(blob, "digital-twin-2026.png", btn);
+    });
+  }
+  function shareNamedPNG(getBlob, filename, title, text, fallback){
+    getBlob(function(blob){
+      if (!blob) return;
+      var file = new File([blob], filename, { type: "image/png" });
+      navigator.share({ files: [file], title: title, text: text })
+        .then(function(){ burstConfetti(60); })
+        .catch(function(err){ if (!err || err.name !== "AbortError") fallback(null); });
+    });
+  }
+  function shareAiPNG(){
+    shareNamedPNG(getAiBlob, "ai-wrapped-2026.png", "My AI Wrapped 2026",
+      "My AI Wrapped 2026 🤖 " + aiStats.persona.title + " · AI Aura " + aiStats.aura + "/100. Get yours: saimohantyy.github.io/2026-wrapped",
+      downloadAiPNG);
+  }
+  function shareTwinPNG(){
+    shareNamedPNG(getTwinBlob, "digital-twin-2026.png", "My Digital Twin 2026",
+      "My Digital Twin 2026 ✦ Public: " + twinInsta.persona + " · Private: " + twinAi.persona + " · Twin Score " + twinScore() + "/100. Get yours: saimohantyy.github.io/2026-wrapped",
+      downloadTwinPNG);
+  }
+  $("downloadAiBtn").addEventListener("click", function(){ downloadAiPNG(this); });
+  if (canShareFiles){
+    $("shareAiBtn").style.display = "";
+    $("shareAiBtn").addEventListener("click", shareAiPNG);
+  }
+
   /* ================= mode switching ================= */
   var HERO = {
     gift: {
@@ -3069,13 +4231,18 @@
       sub: "Type your username and we fetch your public profile automatically — get your persona and aura as a tap-through 2026 story. Free, no password.",
       how: ["Fetch your public profile", "Pick your era + emoji", "Play it, download, post it"]
     },
+    ai: {
+      title: 'Your AI year, wrapped <em>privately.</em>',
+      sub: "Drop your ChatGPT export and get your persona, aura and busiest hour — parsed 100% on your device, never uploaded. Then meet your Digital Twin.",
+      how: ["Export from ChatGPT", "Drop the ZIP here", "Play it, download, post it"]
+    },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
       sub: "Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds.",
       how: ["Add your wins, lesson + word", "Pick a style you love", "Download the PNG and post it"]
     }
   };
-  var MODE_INDEX = { wrapped: 0, insta: 1, gift: 2 };
+  var MODE_INDEX = { wrapped: 0, insta: 1, ai: 2, gift: 3 };
   function setMode(mode){
     document.body.setAttribute("data-mode", mode);
     $("switchThumb").style.transform = "translateX(" + (MODE_INDEX[mode] * 100) + "%)";
@@ -3084,9 +4251,11 @@
     $("tabGift").setAttribute("aria-pressed", mode === "gift" ? "true" : "false");
     $("tabWrapped").setAttribute("aria-pressed", mode === "wrapped" ? "true" : "false");
     $("tabInsta").setAttribute("aria-pressed", mode === "insta" ? "true" : "false");
+    $("tabAi").setAttribute("aria-pressed", mode === "ai" ? "true" : "false");
     $("panelGift").classList.toggle("active", mode === "gift");
     $("panelWrapped").classList.toggle("active", mode === "wrapped");
     $("panelInsta").classList.toggle("active", mode === "insta");
+    $("panelAi").classList.toggle("active", mode === "ai");
     $("heroTitle").innerHTML = HERO[mode].title;
     $("heroSub").textContent = HERO[mode].sub;
     $("how1").textContent = HERO[mode].how[0];
@@ -3096,6 +4265,7 @@
   $("tabGift").addEventListener("click", function(){ setMode("gift"); });
   $("tabWrapped").addEventListener("click", function(){ setMode("wrapped"); });
   $("tabInsta").addEventListener("click", function(){ setMode("insta"); });
+  $("tabAi").addEventListener("click", function(){ setMode("ai"); });
 
   /* ================= recipient view ================= */
   var recipientCard = null;
@@ -3301,7 +4471,7 @@
 
   /* ================= preview tilt ================= */
   if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
-    ["wPreview", "instaPreview", "xPreview"].forEach(function(id){
+    ["wPreview", "instaPreview", "xPreview", "aiPreview"].forEach(function(id){
       var wrap = $(id);
       if (!wrap) return;
       wrap.addEventListener("pointermove", function(e){
@@ -3323,6 +4493,7 @@
   updateGift();
   updateWrapped();
   updateInsta();
+  updateAiUI();
   cardFromUrl().then(function(incoming){
     if (incoming) showRecipient(incoming);
   });
