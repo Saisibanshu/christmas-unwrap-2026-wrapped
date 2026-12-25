@@ -7,6 +7,19 @@
 // Contact fields (email / phone / WhatsApp), account ids and related
 // profiles are deliberately never forwarded.
 const ACTOR = 'apify~instagram-profile-scraper';
+// Cost guardrails (free tiers only): week-long edge cache, negative cache,
+// per-instance rate limit, and a hard per-run charge cap on Apify.
+// Apify Free has no card and no overage: credit exhausted = runs blocked,
+// never billed. Vercel Hobby likewise pauses instead of charging.
+const hits = new Map();
+function rateLimited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  return arr.length > 20;
+}
 
 function str(v, max) {
   if (typeof v !== 'string') return null;
@@ -124,7 +137,9 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(204).end();
 
-  const raw = String(req.query.u || '').trim().replace(/^@/, '');
+  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  if (rateLimited(ip)) return res.status(429).json({ error: 'slow_down' });
+  const raw = String(req.query.u || '').trim().replace(/^@/, '').toLowerCase();
   if (!/^[A-Za-z0-9._]{1,30}$/.test(raw)) {
     return res.status(400).json({ error: 'invalid_username' });
   }
@@ -133,7 +148,7 @@ export default async function handler(req, res) {
 
   try {
     const r = await fetch(
-      `https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dataset-items?token=${token}&timeout=50`,
+      `https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dataset-items?token=${token}&timeout=50&maxTotalChargeUsd=0.02`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -144,10 +159,12 @@ export default async function handler(req, res) {
     const items = await r.json();
     const profile = pick(Array.isArray(items) ? items[0] : null);
     if (!profile || profile.followers == null) {
+      // Negative-cache misses too, so typo spam cannot burn credit.
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
       return res.status(404).json({ error: 'not_found_or_private' });
     }
-    // Cache at the edge for a day: repeat lookups cost nothing.
-    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+    // Cache at the edge for a week: repeat lookups cost nothing.
+    res.setHeader('Cache-Control', 'public, s-maxage=604800, stale-while-revalidate=2592000');
     return res.status(200).json(profile);
   } catch (e) {
     return res.status(502).json({ error: 'upstream' });
