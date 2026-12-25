@@ -775,39 +775,39 @@
   /* ================= story v2: GitHub-Wrapped-style slides =================
      Every slide is its own scene: distinct backdrop + pattern, ghost type,
      staggered entrances, oversized display type. Overlay carries
-     data-slide="0..5"; JS drives the progress fill + auto-advance. */
+     data-scene per slide; JS drives the progress fill + auto-advance. */
   .story-overlay{overflow:hidden;transition:background .9s ease}
-  .story-overlay[data-slide="0"]{background:radial-gradient(120% 90% at 50% 0%,#7c3aed 0%,#3b1470 46%,#160a33 100%)}
-  .story-overlay[data-slide="1"]{background:linear-gradient(170deg,#0b1226 0%,#101a3d 58%,#1d1145 100%)}
-  .story-overlay[data-slide="2"]{background:radial-gradient(110% 85% at 50% 18%,#e11d63 0%,#8a0f3d 48%,#2b0616 100%)}
-  .story-overlay[data-slide="3"]{background:radial-gradient(110% 90% at 50% 30%,#0e5f56 0%,#083f4a 52%,#041e2b 100%)}
-  .story-overlay[data-slide="4"]{background:linear-gradient(180deg,#050914 0%,#0d1b4c 62%,#2a1660 100%)}
-  .story-overlay[data-slide="5"]{background:linear-gradient(165deg,#3b1470,#833ab4 36%,#fd1d1d 76%,#fcb045 130%)}
+  .story-overlay[data-scene="intro"]{background:radial-gradient(120% 90% at 50% 0%,#7c3aed 0%,#3b1470 46%,#160a33 100%)}
+  .story-overlay[data-scene="numbers"]{background:linear-gradient(170deg,#0b1226 0%,#101a3d 58%,#1d1145 100%)}
+  .story-overlay[data-scene="persona"]{background:radial-gradient(110% 85% at 50% 18%,#e11d63 0%,#8a0f3d 48%,#2b0616 100%)}
+  .story-overlay[data-scene="aura"]{background:radial-gradient(110% 90% at 50% 30%,#0e5f56 0%,#083f4a 52%,#041e2b 100%)}
+  .story-overlay[data-scene="prediction"]{background:linear-gradient(180deg,#050914 0%,#0d1b4c 62%,#2a1660 100%)}
+  .story-overlay[data-scene="share"]{background:linear-gradient(165deg,#3b1470,#833ab4 36%,#fd1d1d 76%,#fcb045 130%)}
   /* per-slide pattern layer */
   .story-overlay::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;transition:opacity .6s ease}
-  .story-overlay[data-slide="0"]::before{
+  .story-overlay[data-scene="intro"]::before{
     background:
       radial-gradient(circle at 50% 42%,transparent 0 118px,rgba(255,255,255,.16) 119px 120px,transparent 121px),
       radial-gradient(circle at 50% 42%,transparent 0 168px,rgba(255,255,255,.10) 169px 170px,transparent 171px),
       radial-gradient(circle at 50% 42%,transparent 0 224px,rgba(255,255,255,.06) 225px 226px,transparent 227px);
   }
-  .story-overlay[data-slide="1"]::before{
+  .story-overlay[data-scene="numbers"]::before{
     background:
       linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
       linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
     background-size:44px 44px;
     -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%);
   }
-  .story-overlay[data-slide="2"]::before{
+  .story-overlay[data-scene="persona"]::before{
     background:repeating-conic-gradient(from -90deg at 50% 34%,rgba(255,255,255,.07) 0deg 7deg,transparent 7deg 16deg);
     -webkit-mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%);mask-image:radial-gradient(75% 62% at 50% 34%,#000 30%,transparent 78%);
   }
-  .story-overlay[data-slide="3"]::before{
+  .story-overlay[data-scene="aura"]::before{
     background:
       radial-gradient(circle at 50% 46%,transparent 0 196px,rgba(125,249,214,.14) 197px 198px,transparent 199px),
       radial-gradient(circle at 50% 46%,transparent 0 252px,rgba(125,249,214,.08) 253px 254px,transparent 255px);
   }
-  .story-overlay[data-slide="4"]::before{
+  .story-overlay[data-scene="prediction"]::before{
     background-image:
       radial-gradient(circle 2px at 12% 18%,#fff 98%,transparent),
       radial-gradient(circle 1.6px at 82% 12%,#ffe9a8 98%,transparent),
@@ -823,7 +823,7 @@
     animation:twinkle 3.4s ease-in-out infinite alternate;
   }
   @keyframes twinkle{from{opacity:.55}to{opacity:1}}
-  .story-overlay[data-slide="5"]::before{
+  .story-overlay[data-scene="share"]::before{
     background:
       radial-gradient(46% 34% at 88% 6%,rgba(255,255,255,.22),transparent 70%),
       radial-gradient(52% 40% at 4% 96%,rgba(0,0,0,.28),transparent 70%);
@@ -977,6 +977,71 @@
   @media (prefers-reduced-motion: reduce){
     .story-overlay::before,.tap-hint-pill,.aura-emoji-badge{animation:none}
     .story-slide .anim,.persona-title{opacity:1}
+  }
+
+  /* ---- fetched-profile richness: bio, verified, posts ---- */
+  .verified-badge{display:inline-grid;place-items:center;width:.62em;height:.62em;margin-left:.18em;vertical-align:.08em;color:#2ea6ff}
+  .verified-badge svg{width:100%;height:100%;display:block}
+  .icard .ibio{
+    font-size:3.3cqw;line-height:1.45;color:rgba(255,255,255,.85);margin:2.5cqw 0 0;max-width:92%;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;
+  }
+  .icard .ithumbs{display:flex;gap:2cqw;width:100%;margin-top:4.5cqw}
+  .icard .ithumbs img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:3cqw;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3)}
+  .story-overlay[data-scene="toppost"]{background:radial-gradient(110% 85% at 50% 12%,#b45309 0%,#7c2d12 48%,#1c0a02 100%)}
+  .story-overlay[data-scene="collage"]{background:linear-gradient(175deg,#0f2e2b 0%,#123a5e 55%,#241047 100%)}
+  .story-overlay[data-scene="toppost"]::before{
+    background:radial-gradient(circle at 50% 40%,transparent 0 210px,rgba(255,233,168,.14) 211px 212px,transparent 213px);
+  }
+  .story-overlay[data-scene="collage"]::before{
+    background:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:38px 38px;
+    -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,#000 60%,transparent 97%);
+  }
+  .story-bio{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(20px,5.6vw,26px);line-height:1.4;color:rgba(255,255,255,.94);
+    margin:18px auto 0;max-width:440px;white-space:pre-line;text-wrap:balance;
+  }
+  .meta-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:20px;max-width:480px}
+  .story-slide.align-left .meta-chips{justify-content:flex-start}
+  .meta-chips span,.meta-chips a{
+    padding:9px 15px;border-radius:999px;background:rgba(0,0,0,.3);
+    border:1px solid rgba(255,255,255,.42);font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#fff;text-decoration:none;
+  }
+  .meta-chips b{color:#ffe9a8}
+  .top-post-img{
+    width:min(400px,84vw);aspect-ratio:4/5;max-height:44vh;object-fit:cover;margin-top:24px;
+    border-radius:26px;border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(-1.5deg);background:rgba(0,0,0,.35);
+  }
+  .top-post-caption{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(22px,6vw,30px);line-height:1.3;margin:22px auto 0;max-width:460px;text-wrap:balance;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .collage-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:480px;margin-top:30px;
+  }
+  .collage-grid img{
+    width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;
+    border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);box-shadow:0 16px 36px rgba(0,0,0,.4);
+  }
+  .collage-grid img:nth-child(odd){transform:rotate(-1.2deg)}
+  .collage-grid img:nth-child(even){transform:rotate(1.2deg)}
+  .highlight-row{display:flex;gap:14px;margin-top:22px;justify-content:center;flex-wrap:wrap}
+  .highlight-row figure{margin:0;width:64px;text-align:center}
+  .highlight-row img{
+    width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;
+    border:2.5px solid rgba(255,233,168,.85);background:rgba(0,0,0,.35);
+  }
+  .highlight-row figcaption{font-size:11px;font-weight:700;margin-top:6px;color:rgba(255,255,255,.85);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-height:720px){
+    .top-post-img{max-height:36vh;margin-top:16px}
+    .collage-grid{gap:8px;margin-top:20px}
+    .story-bio{font-size:19px;margin-top:12px}
   }
 </style>
 </head>
@@ -1221,7 +1286,7 @@
       <div class="grid">
         <div class="panel">
           <h2>Your Insta Wrapped</h2>
-          <p class="sub">Type your username, tap Fetch profile, and we pull your public followers, following, posts, name and photo for you — then get your 2026 as a story: your numbers, your persona, your aura. Free, public profiles only.</p>
+          <p class="sub">Type your username, tap Fetch profile, and we pull your public followers, following, posts, name, photo, bio and latest posts for you — then get your 2026 as a story: your numbers, your persona, your aura. Free, public profiles only.</p>
 
           <label for="instaUser">Instagram username</label>
           <div class="username-row">
@@ -1952,7 +2017,8 @@
   var instaEra = "Travel Era";
   var instaEmoji = "🔥";
   var instaStyle = "Weekend dumper";
-  var instaAvatar = ""; /* remote og:image URL or local data URL */
+  var instaAvatar = ""; /* remote profile-pic URL or local data URL */
+  var instaExtra = null; /* fetched bio / verified / latest posts, or null in manual mode */
 
   function parseUsername(raw){
     var v = String(raw || "").trim();
@@ -1988,7 +2054,8 @@
       following: g === null ? EXAMPLE_I.following : g,
       posts: posts === null ? EXAMPLE_I.posts : posts,
       era: instaEra, emoji: instaEmoji, style: instaStyle,
-      avatar: instaAvatar, isExample: isExample
+      avatar: instaAvatar, isExample: isExample,
+      extra: (instaExtra && instaExtra.username === user) ? instaExtra : null
     };
   }
   function hashStr(str){
@@ -2057,8 +2124,64 @@
     var base = list[hashStr(v.user + persona.title) % list.length];
     return base + " Your " + v.era + " continues — " + v.emoji + " stays undefeated.";
   }
+  /* Signed Instagram CDN URLs run 600+ chars. NEVER truncate them:
+     slicing to 600 chopped the signature and every profile picture
+     403'd. Validate instead — https only, generous length cap. */
+  function cleanImgUrl(u){
+    var s = String(u || "").trim();
+    return (/^https:\/\//.test(s) && s.length <= 4096) ? s : "";
+  }
+  function verifiedBadge(v){
+    if (!v.extra || !v.extra.verified) return "";
+    return '<span class="verified-badge" title="Verified account" aria-label="Verified account">' +
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 10 2.3 7l3-1.2 1-3 3.2.3z"/><path d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z" fill="#fff"/></svg></span>';
+  }
+  function postList(v){
+    return (v.extra && v.extra.latestPosts) ? v.extra.latestPosts : [];
+  }
+  function postStats(v){
+    var posts = postList(v).filter(function(p){ return p.likes !== null || p.comments !== null; });
+    if (!posts.length) return null;
+    var likes = 0, comments = 0, views = 0, top = null;
+    posts.forEach(function(p){
+      likes += p.likes || 0; comments += p.comments || 0; views += p.views || 0;
+      if (!top || (p.likes || 0) > (top.likes || 0)) top = p;
+    });
+    var places = {}, tags = {};
+    postList(v).forEach(function(p){
+      if (p.location) places[p.location] = (places[p.location] || 0) + 1;
+      (p.hashtags || []).forEach(function(h){ tags[h.toLowerCase()] = (tags[h.toLowerCase()] || 0) + 1; });
+    });
+    function topOf(map){
+      var best = null;
+      Object.keys(map).forEach(function(k){ if (!best || map[k] > map[best]) best = k; });
+      return best ? { name: best, count: map[best] } : null;
+    }
+    var dates = postList(v).map(function(p){ return p.timestamp; }).filter(Boolean).sort();
+    return {
+      count: posts.length, likes: likes, comments: comments, views: views, top: top,
+      avgLikes: Math.round(likes / posts.length),
+      engagement: v.followers > 0 ? ((likes + comments) / posts.length / v.followers * 100) : null,
+      topPlace: topOf(places), placeCount: Object.keys(places).length,
+      topTag: topOf(tags),
+      latest: dates.length ? dates[dates.length - 1] : null,
+      thisYear: dates.filter(function(d){ return d.slice(0, 4) === "2026"; }).length
+    };
+  }
+  function fmtDate(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function thumbsHTML(v, max){
+    var imgs = postList(v).filter(function(p){ return p.image; }).slice(0, max || 4);
+    if (imgs.length < 3) return "";
+    return '<div class="ithumbs" aria-hidden="true">' + imgs.map(function(p){
+      return '<img src="' + esc(p.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
+    }).join("") + '</div>';
+  }
   function avatarHTML(v){
-    if (v.avatar) return '<span class="avatar-ring"><img src="' + esc(v.avatar) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'grid\'" /><span class="avatar-initial" style="display:none">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
+    if (v.avatar) return '<span class="avatar-ring"><img src="' + esc(v.avatar) + '" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'grid\'" /><span class="avatar-initial" style="display:none">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
     return '<span class="avatar-ring"><span class="avatar-initial">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
   }
   function instaCardHTML(v){
@@ -2067,8 +2190,9 @@
     return '<div class="icard"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
       '<p class="ikicker">INSTAGRAM · 2026 WRAPPED</p>' +
       avatarHTML(v) +
-      '<p class="iuser">@' + esc(v.user) + '</p>' +
+      '<p class="iuser">@' + esc(v.user) + verifiedBadge(v) + '</p>' +
       '<p class="iname">' + esc(v.name) + '</p>' +
+      (v.extra && v.extra.bio ? '<p class="ibio">' + esc(v.extra.bio) + '</p>' : '') +
       '<p class="ipersona">' + esc(persona.title) + ' ' + esc(v.emoji) + '</p>' +
       '<p class="iera">' + esc(v.era.toUpperCase()) + ' · ' + esc(v.style.toUpperCase()) + '</p>' +
       '<div class="istats">' +
@@ -2076,6 +2200,7 @@
         '<div><b>' + esc(shortNum(v.following)) + '</b><span>FOLLOWING</span></div>' +
         '<div><b>' + esc(shortNum(v.posts)) + '</b><span>POSTS</span></div>' +
       '</div>' +
+      thumbsHTML(v, 4) +
       '<p class="iaura">Aura ' + aura + '/100</p>' +
       '<p class="ifoot">2026 WRAPPED · saimohantyy.github.io/2026-wrapped</p>' +
     '</div>';
@@ -2085,8 +2210,11 @@
     $("instaExampleBadge").style.display = v.isExample ? "" : "none";
     $("instaPreview").innerHTML = instaCardHTML(v);
     var persona = computePersona(v);
+    var st = postStats(v);
     var caption = "My Insta Wrapped 2026 📸\n\n@" + v.user + " — " + persona.title + " " + v.emoji +
       "\n" + fmtNum(v.followers) + " followers · " + fmtNum(v.posts) + " posts · Aura " + auraScore(v) + "/100" +
+      (st ? "\n" + fmtNum(st.likes) + " likes on my latest " + st.count + " posts" +
+        (st.topPlace ? " · most-posted place: " + st.topPlace.name : "") : "") +
       "\nEra: " + v.era + "\n\nGet yours: saimohantyy.github.io/2026-wrapped";
     $("instaWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
   }
@@ -2117,6 +2245,13 @@
   renderInstaPickers();
   ["instaUser", "instaName", "instaFollowers", "instaFollowing", "instaPosts"].forEach(function(id){
     $(id).addEventListener("input", function(){
+      if (id === "instaUser" && instaExtra){
+        var u = parseUsername($("instaUser").value);
+        if (u && u !== instaExtra.username){
+          instaExtra = null;
+          if (/^https:\/\//.test(instaAvatar)) instaAvatar = "";
+        }
+      }
       updateInsta();
     });
   });
@@ -2132,10 +2267,45 @@
   });
 
   /* ---- public profile fetch via our backend ----
-     GET /api/insta?u=<username> -> 200 {username,name,followers,following,posts,avatar,verified,private}
+     GET /api/insta?u=<username>&v=2 -> 200 {username,name,bio,followers,
+     following,posts,avatar,verified,private,isBusiness,category,links,
+     highlightCount,highlights,latestPosts,latestVideos}
      errors: 400 invalid, 404 not_found_or_private, 503 not_configured, 502 upstream.
      On any failure the editable fields below stay available to type into. */
-  var INSTA_API = "https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/insta?u=";
+  var INSTA_API = "https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/insta?v=2&u=";
+  function sanitizeExtra(data, user){
+    function txt(v, max){ var t = String(v || "").replace(/[<>]/g, "").trim(); return t ? t.slice(0, max) : ""; }
+    function posts(list){
+      if (!Array.isArray(list)) return [];
+      return list.slice(0, 12).map(function(p){
+        if (!p || typeof p !== "object") return null;
+        return {
+          type: txt(p.type, 24), caption: txt(p.caption, 280),
+          hashtags: Array.isArray(p.hashtags) ? p.hashtags.slice(0, 12).map(function(h){ return txt(h, 60).replace(/^#/, ""); }).filter(Boolean) : [],
+          url: cleanImgUrl(p.url), image: cleanImgUrl(p.image),
+          likes: cleanCount(p.likes, 999999999), comments: cleanCount(p.comments, 999999999),
+          views: cleanCount(p.views, 9999999999),
+          timestamp: txt(p.timestamp, 40), location: txt(p.location, 80), alt: txt(p.alt, 160)
+        };
+      }).filter(Boolean);
+    }
+    return {
+      username: user,
+      bio: txt(data.bio, 300),
+      verified: !!data.verified,
+      isBusiness: !!data.isBusiness,
+      category: txt(data.category, 80),
+      links: Array.isArray(data.links) ? data.links.slice(0, 4).map(function(l){
+        return (l && cleanImgUrl(l.url)) ? { title: txt(l.title, 60), url: cleanImgUrl(l.url) } : null;
+      }).filter(Boolean) : [],
+      highlightCount: cleanCount(data.highlightCount, 9999),
+      highlights: Array.isArray(data.highlights) ? data.highlights.slice(0, 8).map(function(h){
+        return (h && cleanImgUrl(h.cover)) ? { title: txt(h.title, 40), cover: cleanImgUrl(h.cover) } : null;
+      }).filter(Boolean) : [],
+      latestPosts: posts(data.latestPosts),
+      latestVideos: posts(data.latestVideos)
+    };
+  }
   var instaFetching = false;
   function fetchInstaProfile(){
     if (instaFetching) return;
@@ -2205,10 +2375,15 @@
         if (followers !== null) $("instaFollowers").value = followers;
         if (following !== null) $("instaFollowing").value = following;
         if (posts !== null) $("instaPosts").value = posts;
-        var avatar = String(data.avatar || "").trim().slice(0, 600);
-        if (/^https:\/\//.test(avatar)) instaAvatar = avatar;
+        /* profile picture: keep the full signed URL (600+ chars) —
+           truncating it was why pictures never loaded */
+        instaAvatar = cleanImgUrl(data.avatar) || cleanImgUrl(data.avatarThumb);
+        instaExtra = sanitizeExtra(data, fetchedUser || user);
+        var postCount = instaExtra.latestPosts.length;
         setInstaStatus("ok", "Pulled from your public Instagram profile ✓" +
           (data.verified ? " (verified account)" : "") +
+          (instaAvatar ? " Photo" : "") +
+          (postCount ? (instaAvatar ? " and your latest " + postCount + " posts" : " Your latest " + postCount + " posts") + " are in." : "") +
           " Edit anything, pick your era and emoji, then play your Wrapped.");
         updateInsta();
         burstConfetti(50);
@@ -2263,9 +2438,9 @@
      real-time progress fill. Hold to pause; tap / swipe / arrows navigate;
      the final slide never auto-closes. Reduced motion: no auto-advance. */
   var storySlides = [], storyIndex = 0, storyTouchX = null;
-  var STORY_DURATIONS = [4800, 6400, 6000, 6000, 7000, 0]; /* ms; 0 = stay */
-  var STORY_GHOSTS = ["2026", "01", "★", "AURA", "2027", "SHARE"];
-  var STORY_ALIGN_LEFT = [false, true, true, false, true, false];
+  /* filled by buildSlides — fetched profiles earn extra scenes
+     (top post, collage), manual mode keeps the original six */
+  var STORY_DURATIONS = [], STORY_GHOSTS = [], STORY_ALIGN_LEFT = [], STORY_SCENES = [];
   var storyRaf = null, storyStartedAt = 0, storyElapsed = 0, storyPaused = false;
   var storyTimerGen = 0, storyLastTick = 0, storyPausedByVisibility = false;
   var storyHoldStart = 0, storyHoldTimer = null, storySuppressClickUntil = 0;
@@ -2287,64 +2462,164 @@
     var aura = auraScore(v);
     var maxNum = Math.max(v.followers, v.following, v.posts);
     var ratio = (v.followers / Math.max(v.following, 1)).toFixed(1);
-    return [
-      /* 0 — intro */
+    var ex = v.extra, st = postStats(v);
+    var slides = [];
+    function add(scene, ghost, dur, left, html){
+      slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html });
+    }
+    function chips(items, delay){
+      items = items.filter(Boolean);
+      if (!items.length) return "";
+      return '<div class="meta-chips anim" style="--d:' + delay + 's">' +
+        items.map(function(i){ return "<span>" + i + "</span>"; }).join("") + "</div>";
+    }
+
+    /* intro */
+    var introMeta = [];
+    if (ex && ex.category) introMeta.push(esc(ex.category));
+    if (ex && ex.highlightCount) introMeta.push("<b>" + fmtNum(ex.highlightCount) + "</b> highlights");
+    if (ex && ex.links.length){
+      var link = ex.links[0];
+      introMeta.push('<a href="' + esc(link.url) + '" target="_blank" rel="noopener">' +
+        esc(link.title || link.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")) + " ↗</a>");
+    }
+    add("intro", "2026", 5400, false,
       '<p class="skicker anim" style="--d:0s">INSTAGRAM · WRAPPED</p>' +
-        '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
-        '<span class="anim" style="--d:.2s;display:block">' + avatarHTML(v) + '</span>' +
-        '<p class="story-intro-user anim" style="--d:.32s">@' + esc(v.user) + '</p>' +
-        '<p class="ssub anim" style="--d:.42s">' + esc(v.name) + ', your year on the feed, scene by scene.</p>' +
-        '<span class="era-badge anim" style="--d:.52s">' + esc(v.era.toUpperCase()) + ' ' + esc(v.emoji) + '</span>' +
-        '<span class="tap-hint-pill anim" style="--d:.68s">Tap to begin →</span>',
-      /* 1 — numbers, log-scaled bars */
+      '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+      '<span class="anim" style="--d:.2s;display:block">' + avatarHTML(v) + '</span>' +
+      '<p class="story-intro-user anim" style="--d:.32s">@' + esc(v.user) + verifiedBadge(v) + '</p>' +
+      (ex && ex.bio
+        ? '<p class="story-bio anim" style="--d:.42s">“' + esc(ex.bio) + '”</p>'
+        : '<p class="ssub anim" style="--d:.42s">' + esc(v.name) + ', your year on the feed, scene by scene.</p>') +
+      (introMeta.length ? chips(introMeta, 0.52) : '') +
+      '<span class="era-badge anim" style="--d:.6s">' + esc(v.era.toUpperCase()) + ' ' + esc(v.emoji) + '</span>' +
+      '<span class="tap-hint-pill anim" style="--d:.74s">Tap to begin →</span>');
+
+    /* numbers */
+    var numMeta = [];
+    if (st) numMeta.push("<b>" + fmtNum(st.avgLikes) + "</b> avg likes");
+    if (st && st.engagement !== null && st.engagement >= 0.1)
+      numMeta.push("<b>" + st.engagement.toFixed(1) + "%</b> engagement");
+    if (ex && ex.highlightCount) numMeta.push("<b>" + fmtNum(ex.highlightCount) + "</b> highlights");
+    if (st && st.latest) numMeta.push("last post <b>" + esc(fmtDate(st.latest)) + "</b>");
+    add("numbers", "01", 6800, true,
       '<p class="skicker anim" style="--d:0s">THE NUMBERS</p>' +
-        '<h2 class="anim" style="--d:.08s">Your year,<br/>in numbers.</h2>' +
-        '<div class="num-bars">' +
-          numRow("FOLLOWERS", v.followers, logBarWidth(v.followers, maxNum), "b1", 0.22) +
-          numRow("FOLLOWING", v.following, logBarWidth(v.following, maxNum), "b2", 0.38) +
-          numRow("POSTS", v.posts, logBarWidth(v.posts, maxNum), "b3", 0.54) +
-        '</div>' +
-        '<p class="num-note anim" style="--d:.85s">' + esc(ratioLine(v)) + '</p>',
-      /* 2 — persona reveal */
-      '<span class="persona-unlock anim" style="--d:0s">✦ PERSONA UNLOCKED</span>' +
-        '<h2 class="persona-title">' + esc(persona.title) + '</h2>' +
-        '<p class="persona-line anim" style="--d:.75s">' + esc(persona.line) + '</p>' +
-        '<div class="persona-chips anim" style="--d:.95s">' +
-          '<span><b>' + esc(ratio) + '×</b> follower ratio</span>' +
-          '<span><b>' + esc(shortNum(v.posts)) + '</b> posts</span>' +
-          '<span>' + esc(v.style) + '</span>' +
-          '<span>' + esc(v.era) + ' ' + esc(v.emoji) + '</span>' +
-        '</div>',
-      /* 3 — aura gauge */
-      '<p class="skicker anim" style="--d:0s">AURA SCORE</p>' +
-        '<div class="aura-ring-wrap anim" style="--d:.12s">' +
-          '<svg viewBox="0 0 200 200" aria-hidden="true">' +
-            '<defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-              '<stop offset="0%" stop-color="#7df9d6"/><stop offset="55%" stop-color="#ffe9a8"/><stop offset="100%" stop-color="#fcb045"/>' +
-            '</linearGradient></defs>' +
-            '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
-            '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle>' +
-          '</svg>' +
-          '<div class="aura-center"><span class="aura-score count-up" data-target="' + aura + '">0</span>' +
-          '<span class="aura-of">/ 100 AURA</span></div>' +
-          '<span class="aura-emoji-badge" aria-hidden="true">' + esc(v.emoji) + '</span>' +
-        '</div>' +
-        '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(aura)) + '</p>' +
-        '<p class="ssub anim" style="--d:.7s">Your most-used emoji carried the whole year.</p>',
-      /* 4 — prediction */
-      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
-        '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
-        '<p class="pred-text anim" style="--d:.22s">' + esc(predictionFor(v, persona)) + '</p>' +
-        '<p class="pred-user anim" style="--d:.5s">— WRITTEN IN THE STARS FOR @' + esc(v.user.toUpperCase()) + '</p>',
-      /* 5 — share card (never auto-closes) */
-      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
-        '<div class="story-card-mini anim" style="--d:.12s">' + instaCardHTML(v) + '</div>' +
-        '<div class="story-actions anim" style="--d:.3s">' +
-          '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
-          '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
-        '</div>' +
-        '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it to your story and tag a friend to make theirs.</p>'
+      '<h2 class="anim" style="--d:.08s">Your year,<br/>in numbers.</h2>' +
+      '<div class="num-bars">' +
+        numRow("FOLLOWERS", v.followers, logBarWidth(v.followers, maxNum), "b1", 0.22) +
+        numRow("FOLLOWING", v.following, logBarWidth(v.following, maxNum), "b2", 0.38) +
+        numRow("POSTS", v.posts, logBarWidth(v.posts, maxNum), "b3", 0.54) +
+      '</div>' +
+      chips(numMeta, 0.78) +
+      '<p class="num-note anim" style="--d:.92s">' + esc(ratioLine(v)) + '</p>');
+
+    /* top post (fetched profiles only) */
+    if (st && st.top && st.top.image){
+      var t = st.top;
+      var topMeta = [
+        "<b>♥ " + fmtNum(t.likes || 0) + "</b> likes",
+        "<b>💬 " + fmtNum(t.comments || 0) + "</b> comments"
+      ];
+      if (t.views) topMeta.push("<b>▶ " + shortNum(t.views) + "</b> views");
+      if (t.timestamp) topMeta.push(esc(fmtDate(t.timestamp)));
+      if (t.location) topMeta.push("📍 " + esc(t.location));
+      if (t.url) topMeta.push('<a href="' + esc(t.url) + '" target="_blank" rel="noopener">View post ↗</a>');
+      add("toppost", "TOP", 7200, false,
+        '<p class="skicker anim" style="--d:0s">YOUR TOP POST</p>' +
+        '<img class="top-post-img anim" style="--d:.14s" src="' + esc(t.image) + '" alt="' + esc(t.alt || "Your most-liked post") + '" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\'" />' +
+        (t.caption ? '<p class="top-post-caption anim" style="--d:.34s">“' + esc(t.caption) + '”</p>' : '') +
+        chips(topMeta, 0.5));
+    }
+
+    /* collage: year in posts (fetched profiles only) */
+    var gridImgs = postList(v).filter(function(p){ return p.image; }).slice(0, 6);
+    if (gridImgs.length >= 4 && st){
+      var gridMeta = [
+        "<b>" + fmtNum(st.likes) + "</b> likes on your latest " + st.count,
+        "<b>" + fmtNum(st.comments) + "</b> comments"
+      ];
+      if (st.thisYear) gridMeta.push("<b>" + st.thisYear + "</b> of them in 2026");
+      if (st.topPlace) gridMeta.push("📍 mostly <b>" + esc(st.topPlace.name) + "</b>");
+      if (st.placeCount > 1) gridMeta.push("<b>" + st.placeCount + "</b> places tagged");
+      if (st.topTag) gridMeta.push("top tag <b>#" + esc(st.topTag.name) + "</b>");
+      var highlightRow = "";
+      if (ex && ex.highlights.length){
+        highlightRow = '<div class="highlight-row anim" style="--d:.62s">' + ex.highlights.slice(0, 5).map(function(h){
+          return '<figure><img src="' + esc(h.cover) + '" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentNode.remove()" />' +
+            (h.title ? "<figcaption>" + esc(h.title) + "</figcaption>" : "") + "</figure>";
+        }).join("") + "</div>";
+      }
+      add("collage", "GRID", 7200, true,
+        '<p class="skicker anim" style="--d:0s">YOUR YEAR IN POSTS</p>' +
+        '<h2 class="anim" style="--d:.08s">The grid<br/>remembers.</h2>' +
+        '<div class="collage-grid anim" style="--d:.24s">' + gridImgs.map(function(p){
+          return '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || "") + '" loading="lazy" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
+        }).join("") + "</div>" +
+        chips(gridMeta, 0.48) + highlightRow);
+    }
+
+    /* persona */
+    var personaChips = [
+      "<b>" + esc(ratio) + "×</b> follower ratio",
+      "<b>" + esc(shortNum(v.posts)) + "</b> posts",
+      esc(v.style),
+      esc(v.era) + " " + esc(v.emoji)
     ];
+    if (st) personaChips.push("<b>" + fmtNum(st.avgLikes) + "</b> avg likes");
+    if (st && st.topPlace) personaChips.push("📍 " + esc(st.topPlace.name));
+    if (ex && ex.category) personaChips.push(esc(ex.category));
+    add("persona", "★", 6200, true,
+      '<span class="persona-unlock anim" style="--d:0s">✦ PERSONA UNLOCKED</span>' +
+      '<h2 class="persona-title">' + esc(persona.title) + '</h2>' +
+      '<p class="persona-line anim" style="--d:.75s">' + esc(persona.line) + '</p>' +
+      '<div class="persona-chips anim" style="--d:.95s">' +
+        personaChips.map(function(c){ return "<span>" + c + "</span>"; }).join("") +
+      '</div>');
+
+    /* aura */
+    add("aura", "AURA", 6200, false,
+      '<p class="skicker anim" style="--d:0s">AURA SCORE</p>' +
+      '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+        '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+          '<defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#7df9d6"/><stop offset="55%" stop-color="#ffe9a8"/><stop offset="100%" stop-color="#fcb045"/>' +
+          '</linearGradient></defs>' +
+          '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
+          '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle>' +
+        '</svg>' +
+        '<div class="aura-center"><span class="aura-score count-up" data-target="' + aura + '">0</span>' +
+        '<span class="aura-of">/ 100 AURA</span></div>' +
+        '<span class="aura-emoji-badge" aria-hidden="true">' + esc(v.emoji) + '</span>' +
+      '</div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(aura)) + '</p>' +
+      '<p class="ssub anim" style="--d:.7s">' +
+        (st && st.engagement !== null && st.engagement >= 0.1
+          ? "Your people actually show up — " + st.engagement.toFixed(1) + "% engagement on your latest posts."
+          : "Your most-used emoji carried the whole year.") +
+      '</p>');
+
+    /* prediction */
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">' + esc(predictionFor(v, persona)) + '</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— WRITTEN IN THE STARS FOR @' + esc(v.user.toUpperCase()) + '</p>');
+
+    /* share (never auto-closes) */
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + instaCardHTML(v) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s">' +
+        '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+        '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
+      '</div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it to your story and tag a friend to make theirs.</p>');
+
+    STORY_DURATIONS = slides.map(function(x){ return x.dur; });
+    STORY_GHOSTS = slides.map(function(x){ return x.ghost; });
+    STORY_ALIGN_LEFT = slides.map(function(x){ return x.left; });
+    STORY_SCENES = slides.map(function(x){ return x.scene; });
+    return slides.map(function(x){ return x.html; });
   }
   function animateCounts(){
     Array.prototype.forEach.call(document.querySelectorAll("#storySlide .count-up"), function(el){
@@ -2425,6 +2700,7 @@
     var slide = $("storySlide");
     var overlay = $("storyOverlay");
     overlay.setAttribute("data-slide", String(storyIndex));
+    overlay.setAttribute("data-scene", STORY_SCENES[storyIndex] || "intro");
     $("storyGhost").textContent = STORY_GHOSTS[storyIndex] || "";
     $("storyMeta").textContent = "@" + instaValues().user + " · " + (storyIndex + 1) + "/" + storySlides.length;
     slide.classList.toggle("align-left", !!STORY_ALIGN_LEFT[storyIndex]);
@@ -2470,7 +2746,7 @@
     if (next >= storySlides.length){ closeStory(); return; }
     storyIndex = next;
     renderSlide(delta);
-    if (storyIndex === 2) burstConfetti(55); /* persona reveal */
+    if (STORY_SCENES[storyIndex] === "persona") burstConfetti(55); /* persona reveal */
     if (storyIndex === storySlides.length - 1) burstConfetti(90);
   }
   $("playInstaBtn").addEventListener("click", openStory);
@@ -2546,7 +2822,7 @@
     if (/^https:\/\//.test(src)) img.crossOrigin = "anonymous";
     img.src = src;
   }
-  function drawInstaPNG(v, avatarImg){
+  function drawInstaPNG(v, avatarImg, thumbImgs){
     var persona = computePersona(v);
     var aura = auraScore(v);
     var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2;
@@ -2575,7 +2851,7 @@
     try{ ctx.letterSpacing = "0px"; }catch(e){}
 
     /* avatar with gradient ring */
-    var avY = 430, avR = 150;
+    var avY = 408, avR = 140;
     var ring = ctx.createLinearGradient(cx - avR, avY - avR, cx + avR, avY + avR);
     ring.addColorStop(0, "#fcb045"); ring.addColorStop(0.5, "#fd1d1d"); ring.addColorStop(1, "#833ab4");
     ctx.fillStyle = ring;
@@ -2600,24 +2876,41 @@
 
     ctx.fillStyle = "#ffffff";
     fitFont(ctx, "@" + v.user, "900", "Archivo, sans-serif", 76, CW, 40);
-    ctx.fillText("@" + v.user, cx, 690);
+    ctx.fillText("@" + v.user, cx, 648);
+    if (v.extra && v.extra.verified){
+      var uw = ctx.measureText("@" + v.user).width;
+      var bx = cx + uw / 2 + 34, by = 648 - 26;
+      ctx.fillStyle = "#2ea6ff";
+      ctx.beginPath(); ctx.arc(bx, by, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(bx - 11, by); ctx.lineTo(bx - 3, by + 9); ctx.lineTo(bx + 12, by - 10); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+    }
     ctx.font = "italic 600 52px 'Cormorant Garamond', Georgia, serif";
     ctx.fillStyle = "rgba(255,255,255,.9)";
     var nameText = v.name;
     while (ctx.measureText(nameText).width > CW && nameText.length > 4) nameText = nameText.slice(0, -2);
-    ctx.fillText(nameText, cx, 756);
+    ctx.fillText(nameText, cx, 712);
+    if (v.extra && v.extra.bio){
+      ctx.font = "600 33px 'DM Sans', sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      var bioText = v.extra.bio.replace(/\s+/g, " ");
+      while (ctx.measureText(bioText).width > CW && bioText.length > 4) bioText = bioText.slice(0, -2);
+      if (bioText.length < v.extra.bio.replace(/\s+/g, " ").length) bioText = bioText.replace(/\s+\S*$/, "") + "…";
+      ctx.fillText(bioText, cx, 762);
+    }
 
     ctx.fillStyle = "#ffe9a8";
     fitFont(ctx, persona.title + " " + v.emoji, "900", "Archivo, sans-serif", 68, CW, 38);
-    ctx.fillText(persona.title + " " + v.emoji, cx, 880);
+    ctx.fillText(persona.title + " " + v.emoji, cx, 848);
     ctx.fillStyle = "rgba(255,255,255,.92)";
     ctx.font = "700 32px Archivo, sans-serif";
     try{ ctx.letterSpacing = "4px"; }catch(e){}
-    ctx.fillText((v.era + " · " + v.style).toUpperCase(), cx, 940);
+    ctx.fillText((v.era + " · " + v.style).toUpperCase(), cx, 904);
     try{ ctx.letterSpacing = "0px"; }catch(e){}
 
     /* stats panel */
-    var panelY = 1030, panelH = 230;
+    var panelY = 962, panelH = 216;
     ctx.fillStyle = "rgba(0,0,0,.26)";
     ctx.strokeStyle = "rgba(255,255,255,.32)";
     ctx.lineWidth = 2;
@@ -2629,19 +2922,19 @@
       var x = PAD + CW * (i + 0.5) / 3;
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 64px Archivo, sans-serif";
-      ctx.fillText(st[0], x, panelY + 112);
+      ctx.fillText(st[0], x, panelY + 104);
       ctx.fillStyle = "rgba(255,255,255,.78)";
       ctx.font = "700 26px Archivo, sans-serif";
       try{ ctx.letterSpacing = "3px"; }catch(e){}
-      ctx.fillText(st[1], x, panelY + 168);
+      ctx.fillText(st[1], x, panelY + 158);
       try{ ctx.letterSpacing = "0px"; }catch(e){}
     });
 
     /* aura */
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 92px Archivo, sans-serif";
-    ctx.fillText("Aura " + aura + "/100", cx, 1410);
-    var barW = CW - 80, barX = cx - barW / 2, barY = 1460;
+    ctx.fillText("Aura " + aura + "/100", cx, 1312);
+    var barW = CW - 80, barX = cx - barW / 2, barY = 1358;
     ctx.fillStyle = "rgba(0,0,0,.34)";
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(barX, barY, barW, 26, 13); else ctx.rect(barX, barY, barW, 26);
@@ -2652,13 +2945,33 @@
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,.92)";
     ctx.font = "600 36px Archivo, sans-serif";
-    ctx.fillText(auraLabel(aura), cx, 1560);
+    ctx.fillText(auraLabel(aura), cx, 1452);
+
+    /* latest-post thumbnails (fetched profiles) */
+    var thumbs = (thumbImgs || []).filter(Boolean).slice(0, 4);
+    if (thumbs.length >= 3){
+      var tGap = 16, tSize = (CW - tGap * (thumbs.length - 1)) / thumbs.length, tY = 1492;
+      thumbs.forEach(function(img, i){
+        var tx = PAD + i * (tSize + tGap);
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(tx, tY, tSize, tSize, 24); else ctx.rect(tx, tY, tSize, tSize);
+        ctx.clip();
+        var sc = Math.max(tSize / img.width, tSize / img.height);
+        ctx.drawImage(img, tx + (tSize - img.width * sc) / 2, tY + (tSize - img.height * sc) / 2, img.width * sc, img.height * sc);
+        ctx.restore();
+        ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(tx, tY, tSize, tSize, 24); else ctx.rect(tx, tY, tSize, tSize);
+        ctx.stroke();
+      });
+    }
 
     /* prediction */
     ctx.font = "italic 600 44px 'Cormorant Garamond', Georgia, serif";
     ctx.fillStyle = "#ffffff";
-    var predLines = wrapLines(ctx, predictionFor(v, persona), CW, 3);
-    var py = 1660;
+    var predLines = wrapLines(ctx, predictionFor(v, persona), CW, thumbs.length >= 3 ? 1 : 3);
+    var py = thumbs.length >= 3 ? 1762 : 1580;
     predLines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 52; });
 
     ctx.strokeStyle = "rgba(255,255,255,.4)";
@@ -2679,9 +2992,13 @@
     var v = instaValues();
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     fontsReady.then(function(){
-      loadAvatarImage(v.avatar, function(img){
+      var thumbSrcs = postList(v).filter(function(p){ return p.image; }).slice(0, 4).map(function(p){ return p.image; });
+      var pending = thumbSrcs.length + 1, avatarImg = null, thumbImgs = [];
+      function loaded(){
+        if (--pending > 0) return;
+        var img = avatarImg;
         var canvas;
-        try{ canvas = drawInstaPNG(v, img); }catch(e){ canvas = drawInstaPNG(v, null); }
+        try{ canvas = drawInstaPNG(v, img, thumbImgs); }catch(e){ canvas = drawInstaPNG(v, null); }
         try{
           canvas.toBlob(function(blob){
             if (blob){ cb(blob); return; }
@@ -2691,6 +3008,10 @@
         }catch(e){
           drawInstaPNG(v, null).toBlob(function(b2){ cb(b2); }, "image/png");
         }
+      }
+      loadAvatarImage(v.avatar, function(img){ avatarImg = img; loaded(); });
+      thumbSrcs.forEach(function(src, i){
+        loadAvatarImage(src, function(img){ thumbImgs[i] = img; loaded(); });
       });
     });
   }
