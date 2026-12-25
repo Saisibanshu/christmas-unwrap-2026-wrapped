@@ -353,6 +353,10 @@
   .insta-status.loading{background:var(--surface2);border:1.5px dashed var(--gold);color:var(--ink)}
   .insta-status.ok{background:rgba(87,176,106,.16);border:1.5px solid rgba(87,176,106,.55);color:var(--ink)}
   .insta-status.fallback{background:rgba(242,193,78,.18);border:1.5px solid rgba(201,147,39,.55);color:var(--ink)}
+  .btn-fetch:disabled{opacity:.65;cursor:wait}
+  .insta-progress{display:block;height:6px;margin-top:10px;border-radius:99px;background:rgba(201,147,39,.25);overflow:hidden}
+  .insta-progress i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);animation:insta-slide 1.15s ease-in-out infinite alternate}
+  @keyframes insta-slide{from{transform:translateX(-30%)}to{transform:translateX(195%)}}
   .bookmarklet-box{
     margin-top:18px;padding:18px;border-radius:18px;
     background:var(--surface2);border:1.5px solid var(--line);
@@ -828,19 +832,19 @@
       <div class="grid">
         <div class="panel">
           <h2>Your Insta Wrapped</h2>
-          <p class="sub">Type your username and try Fetch, auto-fill with the bookmarklet, or drop your numbers in manually — then get your 2026 as a story: your numbers, your persona, your aura. Public profiles only.</p>
+          <p class="sub">Type your username, tap Fetch profile, and we pull your public followers, following, posts, name and photo for you — then get your 2026 as a story: your numbers, your persona, your aura. Free, public profiles only.</p>
 
           <label for="instaUser">Instagram username</label>
           <div class="username-row">
             <input type="text" id="instaUser" maxlength="80" placeholder="@your.username" autocomplete="off" autocapitalize="none" spellcheck="false" />
             <button class="btn btn-fetch" id="instaFetchBtn" type="button">Fetch profile</button>
           </div>
-          <p class="field-hint">Fetch tries to read your public profile, but Instagram blocks websites from doing that — even for public profiles. If it fails, the bookmarklet below is the reliable way. We never ask for your password, and nothing is stored.</p>
+          <p class="field-hint">Auto-fetch reads your public profile for you — no password, no sign-up, nothing stored. Private profile or a hiccup? The bookmarklet and 10-second manual mode below are backups.</p>
           <div class="insta-status" id="instaStatus" role="status" aria-live="polite"></div>
 
           <div class="bookmarklet-box" id="bookmarkletBox">
-            <h3>Auto-fill from Instagram <span class="bm-badge">Reliable way</span></h3>
-            <p>Instagram blocks websites from reading profiles, even public ones — that’s why Fetch can fail here while the same profile opens fine for you in incognito. This bookmarklet reads the profile <strong>in your own browser</strong> instead, then brings the numbers back here. No password, nothing stored.</p>
+            <h3>Backup: auto-fill from Instagram <span class="bm-badge">Backup way</span></h3>
+            <p>Only needed if Fetch profile above can’t read your account. This bookmarklet reads the profile <strong>in your own browser</strong> instead, then brings the numbers back here. No password, nothing stored.</p>
             <ol class="bm-steps">
               <li><strong>Drag</strong> this button to your bookmarks bar:<br />
                 <a id="instaBookmarklet" class="bookmarklet-btn" href="#" draggable="true" title="Drag me to your bookmarks bar">Insta Wrapped auto-fill</a>
@@ -863,7 +867,7 @@
           <label for="instaName">Display name</label>
           <input type="text" id="instaName" maxlength="40" placeholder="e.g. Aarav Sharma" autocomplete="off" />
 
-          <label>Your numbers <span class="hint">(edit freely — manual mode is first-class)</span></label>
+          <label>Your numbers <span class="hint">(auto-filled by Fetch — edit freely, or type your own)</span></label>
           <div class="row3">
             <div>
               <label for="instaFollowers" style="margin-top:0">Followers</label>
@@ -910,7 +914,7 @@
           </div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span>Public profiles only. No login, no password, nothing stored — the bookmarklet only reads what is visible on the profile page you open, and your photo never leaves this device.</span>
+            <span>Public profiles only. No login, no password, nothing stored — Fetch only reads what anyone can see on your public profile, and a photo you upload never leaves this device.</span>
           </p>
         </div>
 
@@ -1071,7 +1075,7 @@
      address is ever asked for. Internal gateway hosts (e.g. *.cf.*) are
      not shareable, so there — and only there — a deployed site address
      can be entered as a fallback. */
-  var DEFAULT_SITE = "";
+  var DEFAULT_SITE = "https://saimohantyy.github.io/2026-wrapped/";
   var siteAddress = DEFAULT_SITE;
   function isInternalHost(host){
     host = String(host || "").toLowerCase();
@@ -1081,9 +1085,9 @@
     return host.split(".").indexOf("cf") >= 0;
   }
   function publicBase(){
-    if (!/^https?:$/.test(window.location.protocol)) return "";
-    if (isInternalHost(window.location.hostname)) return "";
-    return window.location.origin + window.location.pathname;
+    /* Pinned public address: gift links and the bookmarklet always point
+       at the deployed site, never at whatever host serves this copy. */
+    return DEFAULT_SITE;
   }
   function siteBase(){
     var pub = publicBase();
@@ -1101,7 +1105,7 @@
     if (!base) return code;
     var path = "";
     try{ path = new URL(base).pathname; }catch(e){}
-    return base + ((path === "" || path === "/") ? "/" : "") + code;
+    return base + (path.slice(-1) === "/" ? "" : "/") + code;
   }
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -1759,56 +1763,17 @@
     reader.readAsDataURL(file);
   });
 
-  /* ---- public profile fetch: best-effort via CORS proxies, manual fallback ---- */
-  function parseCount(str){
-    if (!str) return null;
-    var m = String(str).replace(/,/g, "").match(/([\d.]+)\s*([KMB])?/i);
-    if (!m) return null;
-    var n = parseFloat(m[1]);
-    if (isNaN(n)) return null;
-    var mult = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || "").toUpperCase()] || 1;
-    return Math.round(n * mult);
-  }
-  function parseProfileHTML(html){
-    if (!html || html.length < 500) return null;
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    function meta(prop){
-      var el = doc.querySelector('meta[property="' + prop + '"]') || doc.querySelector('meta[name="' + prop + '"]');
-      return el ? (el.getAttribute("content") || "") : "";
-    }
-    var desc = meta("og:description");
-    var title = meta("og:title");
-    var image = meta("og:image");
-    var f = desc.match(/([\d,.]+\s*[KMB]?)\s+Followers/i);
-    var g = desc.match(/([\d,.]+\s*[KMB]?)\s+Following/i);
-    var posts = desc.match(/([\d,.]+\s*[KMB]?)\s+Posts/i);
-    if (!f && !posts) return null;
-    var name = "";
-    var nameMatch = desc.match(/from\s+(.+?)\s*\(@/i) || title.match(/^(.+?)\s*\(@/);
-    if (nameMatch) name = nameMatch[1].trim();
-    return {
-      name: name,
-      followers: f ? parseCount(f[1]) : null,
-      following: g ? parseCount(g[1]) : null,
-      posts: posts ? parseCount(posts[1]) : null,
-      avatar: /^https:\/\//.test(image) ? image : ""
-    };
-  }
-  function fetchWithTimeout(url, ms){
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
-    return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function(res){
-      if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.text();
-    }, function(err){ if (timer) clearTimeout(timer); throw err; });
-  }
+  /* ---- public profile fetch: our backend first, bookmarklet/manual backups ----
+     GET /api/insta?u=<username> -> 200 {username,name,followers,following,posts,avatar,verified,private}
+     errors: 400 invalid, 404 not_found_or_private, 503 not_configured, 502 upstream.
+     Any failure falls back to the bookmarklet section + manual fields below. */
+  var INSTA_API = "https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/insta?u=";
   var instaFetching = false;
   function fetchInstaProfile(){
     if (instaFetching) return;
     var user = parseUsername($("instaUser").value);
     if (!user){
-      setInstaStatus("fallback", "That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or paste your profile link. Or skip fetching and fill the numbers below.");
+      setInstaStatus("fallback", "That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or paste your profile link. Or skip fetching and fill the numbers below in manual mode.");
       $("instaUser").focus();
       return;
     }
@@ -1817,44 +1782,93 @@
     var btn = $("instaFetchBtn");
     btn.disabled = true;
     btn.textContent = "Reading…";
-    setInstaStatus("loading", "Reading your public profile… peeking at what anyone can see on <strong>@" + esc(user) + "</strong>.");
-    var target = "https://www.instagram.com/" + user + "/";
-    var proxies = [
-      "https://api.allorigins.win/raw?url=" + encodeURIComponent(target),
-      "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target),
-      "https://corsproxy.io/?url=" + encodeURIComponent(target)
-    ];
-    function attempt(i){
-      if (i >= proxies.length){ finish(null); return; }
-      fetchWithTimeout(proxies[i], 7000).then(function(html){
-        var parsed = parseProfileHTML(html);
-        if (parsed && (parsed.followers !== null || parsed.posts !== null)) finish(parsed);
-        else attempt(i + 1);
-      }).catch(function(){ attempt(i + 1); });
+    var started = Date.now();
+    function showProgress(){
+      var secs = Math.floor((Date.now() - started) / 1000);
+      var note = secs < 8 ? "Reading <strong>@" + esc(user) + "</strong>…"
+        : secs < 25 ? "Reading <strong>@" + esc(user) + "</strong>… still working — the first lookup can take a little while."
+        : "Reading <strong>@" + esc(user) + "</strong>… almost there, hang tight.";
+      setInstaStatus("loading", note + '<span class="insta-progress" aria-hidden="true"><i></i></span>');
     }
-    function finish(parsed){
+    showProgress();
+    var progressTimer = setInterval(showProgress, 1000);
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timeoutTimer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 60000) : null;
+    function reset(){
       instaFetching = false;
       btn.disabled = false;
       btn.textContent = "Fetch profile";
-      if (parsed){
+      clearInterval(progressTimer);
+      if (timeoutTimer) clearTimeout(timeoutTimer);
+    }
+    function fallback(html, focusId){
+      reset();
+      instaSource = "manual";
+      setInstaStatus("fallback", html);
+      updateInsta();
+      var target = focusId ? $(focusId)
+        : ["instaFollowers", "instaFollowing", "instaPosts"].filter(function(id){ return !$(id).value; })
+            .map(function(id){ return $(id); })[0];
+      if (target) target.focus({ preventScroll: true });
+    }
+    function backupLine(){
+      return "No dead end: use the <strong>backup bookmarklet</strong> below, or <strong>10-second manual mode</strong> and drop your numbers in.";
+    }
+    var opts = { headers: { "Accept": "application/json" } };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(INSTA_API + encodeURIComponent(user), opts).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { status: res.status, data: data };
+      });
+    }).then(function(r){
+      var data = (r.data && typeof r.data === "object") ? r.data : null;
+      if (r.status === 200 && data && !data.private){
+        var followers = cleanCount(data.followers, 999999999);
+        var following = cleanCount(data.following, 999999999);
+        var posts = cleanCount(data.posts, 999999);
+        var name = String(data.name || "").replace(/[<>]/g, "").trim().slice(0, 40);
+        if (followers === null && following === null && posts === null && !name){
+          fallback("Auto-fetch came back empty for <strong>@" + esc(user) + "</strong>. " + backupLine());
+          return;
+        }
+        reset();
         instaSource = "auto";
-        if (parsed.name) $("instaName").value = parsed.name.slice(0, 40);
-        if (parsed.followers !== null) $("instaFollowers").value = parsed.followers;
-        if (parsed.following !== null) $("instaFollowing").value = parsed.following;
-        if (parsed.posts !== null) $("instaPosts").value = parsed.posts;
-        if (parsed.avatar && isInstaAvatarUrl(parsed.avatar)) instaAvatar = parsed.avatar;
-        setInstaStatus("ok", "Pulled from your public profile ✓ Edit anything, pick your era, then play your Wrapped.");
+        var fetchedUser = parseUsername(String(data.username || ""));
+        if (fetchedUser) $("instaUser").value = "@" + fetchedUser;
+        if (name) $("instaName").value = name;
+        if (followers !== null) $("instaFollowers").value = followers;
+        if (following !== null) $("instaFollowing").value = following;
+        if (posts !== null) $("instaPosts").value = posts;
+        var avatar = String(data.avatar || "").trim().slice(0, 600);
+        if (/^https:\/\//.test(avatar)) instaAvatar = avatar;
+        setInstaStatus("ok", "Pulled from your public Instagram profile ✓" +
+          (data.verified ? " (verified account)" : "") +
+          " Edit anything, pick your era and emoji, then play your Wrapped.");
         updateInsta();
         burstConfetti(50);
-      } else {
-        instaSource = "manual";
-        setInstaStatus("fallback", "Instagram blocks websites from reading profiles, even public ones — that’s why Fetch failed while incognito works for you. <strong>Use the Auto-fill bookmarklet below:</strong> it reads the profile in your own browser instead. Or use <strong>10-second manual mode</strong> and drop your numbers in.");
-        updateInsta();
-        var firstEmpty = ["instaFollowers", "instaFollowing", "instaPosts"].filter(function(id){ return !$(id).value; })[0];
-        if (firstEmpty) $(firstEmpty).focus();
+        setTimeout(function(){
+          $("instaEraLabel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+        }, reducedMotion ? 0 : 450);
+        return;
       }
-    }
-    attempt(0);
+      if (r.status === 404 || (data && data.private)){
+        fallback("We couldn’t find a public profile for <strong>@" + esc(user) + "</strong> — it may be <strong>private</strong> or it may not exist. Check the spelling and try again, or use <strong>10-second manual mode</strong> below and drop your numbers in.", "instaUser");
+        return;
+      }
+      if (r.status === 400){
+        fallback("That username doesn’t look right — try just your handle, like <strong>@your.username</strong>. Or use <strong>10-second manual mode</strong> below.", "instaUser");
+        return;
+      }
+      /* 503 not_configured, 502 upstream, or anything unexpected */
+      fallback("Auto-fetch couldn’t read <strong>@" + esc(user) + "</strong> just now — it may still be warming up. " + backupLine());
+    }).catch(function(err){
+      if (err && err.name === "AbortError"){
+        fallback("Reading <strong>@" + esc(user) + "</strong> took too long, so we stopped waiting. Try Fetch again, or " +
+          "use the <strong>backup bookmarklet</strong> below / <strong>10-second manual mode</strong>.");
+      } else {
+        fallback("Auto-fetch couldn’t reach the profile reader for <strong>@" + esc(user) + "</strong>. " + backupLine());
+      }
+    });
   }
   $("instaFetchBtn").addEventListener("click", fetchInstaProfile);
 
@@ -1995,7 +2009,7 @@
     var avatar = String(data.a || "").trim().slice(0, 600);
     if (avatar && isInstaAvatarUrl(avatar)) instaAvatar = avatar;
     instaSource = "auto";
-    setInstaStatus("ok", "Pulled from your Instagram profile ✓ Edit anything, pick your era and emoji, then play your Wrapped.");
+    setInstaStatus("ok", "Pulled from your public Instagram profile ✓ Edit anything, pick your era and emoji, then play your Wrapped.");
     updateInsta();
     burstConfetti(70);
     setTimeout(function(){
@@ -2334,8 +2348,8 @@
     },
     insta: {
       title: 'Your Instagram, wrapped like a <em>story.</em>',
-      sub: "Fetch your public profile, auto-fill it with the bookmarklet from your own browser, or type your numbers — get your persona and aura as a tap-through 2026 story.",
-      how: ["Fetch or auto-fill your profile", "Pick your era + emoji", "Play it, download, post it"]
+      sub: "Type your username and we fetch your public profile automatically — get your persona and aura as a tap-through 2026 story. Free, no password.",
+      how: ["Fetch your public profile", "Pick your era + emoji", "Play it, download, post it"]
     },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
