@@ -390,7 +390,7 @@
   .icard .iyear{font-size:11cqw;font-weight:900;line-height:.95;margin:2cqw 0 0}
   .icard .iwrapped{font-size:7.4cqw;font-weight:900;line-height:1;margin:0;letter-spacing:.03em}
   .avatar-ring{
-    width:30cqw;height:30cqw;max-width:150px;max-height:150px;border-radius:50%;padding:4px;margin-top:6cqw;
+    width:30cqw;height:30cqw;max-width:150px;max-height:150px;border-radius:50%;padding:4px;margin-top:4cqw;
     background:conic-gradient(from 210deg,#fcb045,#fd1d1d,#833ab4,#fcb045);
     display:grid;place-items:center;flex:none;
   }
@@ -401,7 +401,7 @@
   .avatar-ring .avatar-initial{display:grid;place-items:center;font-size:13cqw;font-weight:900;color:#fff}
   .icard .iuser{font-size:6.2cqw;font-weight:900;margin:4cqw 0 0;word-break:break-word;max-width:100%}
   .icard .iname{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:5cqw;margin:1cqw 0 0;color:rgba(255,255,255,.88)}
-  .icard .ipersona{font-size:5.6cqw;font-weight:900;margin:5cqw 0 0;color:#ffe9a8;line-height:1.15}
+  .icard .ipersona{font-size:5.6cqw;font-weight:900;margin:3.5cqw 0 0;color:#ffe9a8;line-height:1.15}
   .icard .iera{font-size:3.4cqw;font-weight:700;letter-spacing:.06em;margin:2cqw 0 0;color:rgba(255,255,255,.9)}
   .icard .istats{
     margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw;
@@ -984,9 +984,11 @@
   .verified-badge svg{width:100%;height:100%;display:block}
   .icard .ibio{
     font-size:3.6cqw;font-weight:600;line-height:1.45;color:rgba(255,255,255,.92);margin:2.5cqw 0 0;
-    width:100%;max-width:94%;max-height:3em;overflow:hidden;white-space:pre-line;text-align:center;
+    width:100%;max-width:94%;max-height:3em;overflow:hidden;white-space:pre-line;text-align:center;flex:none;
   }
-  .icard .ithumbs{display:flex;gap:2cqw;width:100%;margin-top:4.5cqw}
+  .icard > *{flex:none}
+  .icard .istats{flex:none}
+  .icard .ithumbs{display:flex;gap:2cqw;width:100%;margin-top:3.5cqw}
   .icard .ithumbs img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:3cqw;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3)}
   .story-overlay[data-scene="toppost"]{background:radial-gradient(110% 85% at 50% 12%,#b45309 0%,#7c2d12 48%,#1c0a02 100%)}
   .story-overlay[data-scene="collage"]{background:linear-gradient(175deg,#0f2e2b 0%,#123a5e 55%,#241047 100%)}
