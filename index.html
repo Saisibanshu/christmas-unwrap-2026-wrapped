@@ -898,32 +898,120 @@
   var $ = function(id){ return document.getElementById(id); };
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ================= encoding (emoji + any language safe) ================= */
-  function encodeCard(obj){
-    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+  /* ================= gift link encoding (emoji + any language safe) =================
+     New links are #g=<payload>: one header byte (type / theme / preset id
+     packed into bits) + NUL-separated UTF-8 fields, base64url, no padding.
+       type 0 preset: fields are to, from — the message text never travels,
+                      only its preset id, so the whole URL stays ~60 chars
+       type 1 custom: fields are to, from, message (raw)
+       type 2 custom: same fields, deflate-raw compressed
+     For custom messages whichever of raw/compressed is shorter wins. */
+  var PRESETS = [
+    { label: "Warm & hopeful", text: "Here’s to a 2027 that’s kinder, brighter, and full of the things you’ve been quietly working towards. Happy New Year — I’m rooting for you, always." },
+    { label: "Short & sweet", text: "Happy New Year! New year, same wonderful you — may 2027 bring you health, laughter, and at least one big win." },
+    { label: "For family far away", text: "Miles apart as the year turns, but you’re the first person I wanted to wish. Happy New Year — let’s meet more in 2027, promise." },
+    { label: "A little funny", text: "My resolution this year is to be a better friend, so consider this card step one. Happy New Year — now hold me to it!" }
+  ];
+  var GIFT_THEMES = ["fireworks", "midnight", "pastel"];
+
+  function bytesToB64url(bytes){
     var bin = "";
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-  function decodeCard(str){
+  function b64urlToBytes(str){
+    var b64 = String(str).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function presetIndex(msg){
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].text === msg) return i;
+    return -1;
+  }
+  function giftBody(card, pi){
+    var fields = pi >= 0 ? [card.to, card.from] : [card.to, card.from, card.msg];
+    return new TextEncoder().encode(
+      fields.map(function(f){ return String(f || "").replace(/\0/g, ""); }).join("\0")
+    );
+  }
+  function giftPayload(type, themeIdx, pi, body){
+    var bytes = new Uint8Array(body.length + 1);
+    bytes[0] = (type << 6) | (themeIdx << 4) | (pi >= 0 ? pi : 0);
+    bytes.set(body, 1);
+    return bytesToB64url(bytes);
+  }
+  function encodeGiftSync(card){
+    var pi = presetIndex(card.msg);
+    var themeIdx = Math.max(0, GIFT_THEMES.indexOf(card.theme));
+    return giftPayload(pi >= 0 ? 0 : 1, themeIdx, pi, giftBody(card, pi));
+  }
+  function readStreamBytes(stream){
+    var reader = stream.getReader(), chunks = [], total = 0;
+    function pump(){
+      return reader.read().then(function(r){
+        if (r.done){
+          var out = new Uint8Array(total), off = 0;
+          chunks.forEach(function(c){ out.set(c, off); off += c.length; });
+          return out;
+        }
+        chunks.push(r.value); total += r.value.length;
+        return pump();
+      });
+    }
+    return pump();
+  }
+  function transformBytes(bytes, stream){
+    var writer = stream.writable.getWriter();
+    writer.write(bytes).catch(function(){});
+    writer.close().catch(function(){});
+    return readStreamBytes(stream.readable);
+  }
+  function encodeGiftBest(card){
+    var sync = encodeGiftSync(card);
+    if (presetIndex(card.msg) >= 0 || typeof CompressionStream === "undefined"){
+      return Promise.resolve(sync);
+    }
+    var themeIdx = Math.max(0, GIFT_THEMES.indexOf(card.theme));
+    return transformBytes(giftBody(card, -1), new CompressionStream("deflate-raw"))
+      .then(function(comp){
+        var payload = giftPayload(2, themeIdx, -1, comp);
+        return payload.length < sync.length ? payload : sync;
+      })
+      .catch(function(){ return sync; });
+  }
+  function cardFromFields(fields, theme, pi){
+    return {
+      to: String(fields[0] || "").slice(0, 40),
+      from: String(fields[1] || "").slice(0, 40),
+      msg: (pi >= 0
+        ? (PRESETS[pi] ? PRESETS[pi].text : PRESETS[1].text)
+        : String(fields[2] || "")).slice(0, 280),
+      theme: theme
+    };
+  }
+  function decodeGift(str){
     try{
-      var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-      while (b64.length % 4) b64 += "=";
-      var bin = atob(b64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var obj = JSON.parse(new TextDecoder().decode(bytes));
-      if (!obj || typeof obj !== "object") return null;
-      var themes = ["midnight", "pastel", "fireworks"];
-      return {
-        to: String(obj.t || "").slice(0, 40),
-        from: String(obj.f || "").slice(0, 40),
-        msg: String(obj.m || "").slice(0, 280),
-        /* backward compatible: card links made by older versions of
-           this page still open and unwrap, rendered as New Year cards */
-        theme: themes.indexOf(obj.th) >= 0 ? obj.th : "fireworks"
-      };
-    }catch(e){ return null; }
+      var bytes = b64urlToBytes(str);
+      if (!bytes.length) return Promise.resolve(null);
+      var type = bytes[0] >> 6;
+      var theme = GIFT_THEMES[(bytes[0] >> 4) & 3] || "fireworks";
+      var pi = bytes[0] & 15;
+      var body = bytes.subarray(1);
+      if (type === 2){
+        if (typeof DecompressionStream === "undefined") return Promise.resolve(null);
+        return transformBytes(body, new DecompressionStream("deflate-raw"))
+          .then(function(raw){
+            return cardFromFields(new TextDecoder().decode(raw).split("\0"), theme, -1);
+          })
+          .catch(function(){ return null; });
+      }
+      if (type > 2) return Promise.resolve(null);
+      var fields = new TextDecoder().decode(body).split("\0");
+      return Promise.resolve(cardFromFields(fields, theme, type === 0 ? pi : -1));
+    }catch(e){ return Promise.resolve(null); }
   }
   /* On a public host (muse.ai, *.vercel.app, ...) the card
      link is simply this page's own address + the card code, and no site
@@ -983,12 +1071,6 @@
   }
 
   /* ================= gift card creator ================= */
-  var PRESETS = [
-    { label: "Warm & hopeful", text: "Here’s to a 2027 that’s kinder, brighter, and full of the things you’ve been quietly working towards. Happy New Year — I’m rooting for you, always." },
-    { label: "Short & sweet", text: "Happy New Year! New year, same wonderful you — may 2027 bring you health, laughter, and at least one big win." },
-    { label: "For family far away", text: "Miles apart as the year turns, but you’re the first person I wanted to wish. Happy New Year — let’s meet more in 2027, promise." },
-    { label: "A little funny", text: "My resolution this year is to be a better friend, so consider this card step one. Happy New Year — now hold me to it!" }
-  ];
   var EXAMPLE_X = { to: "Priya", from: "Aarav" };
   var xTheme = "fireworks";
   var linkCreated = false;
@@ -1040,23 +1122,33 @@
     $("msgCounter").textContent = $("xMessage").value.length + " / 280";
     if (linkCreated) refreshLink();
   }
+  var linkSeq = 0;
   function refreshLink(){
     var v = xValues();
     var to = v.to || "Friend";
-    var from = v.from || "Someone who thinks you’re great";
     var msg = v.msg || PRESETS[1].text;
-    var code = "#c=" + encodeCard({ t: to, f: from, m: msg, th: xTheme });
-    var link = cardLink(code);
-    var hasSite = !!siteBase();
-    $("cardLink").value = link;
-    $("sharePanelTitle").textContent = hasSite ? "Your gift link is ready" : "Your card code is ready";
-    $("sharePanelText").innerHTML = hasSite
-      ? "Send it to <strong>" + esc(to) + "</strong> — they’ll see a wrapped gift with their name on it. The link updates as you type."
-      : "Tap “Preview as recipient” to see exactly what <strong>" + esc(to) + "</strong> will get. To send it, add your deployed site address above and this becomes a full link.";
-    var waText = hasSite
-      ? "✨ " + from + " sent you a New Year gift to unwrap, " + to + "!\n\nTap to open it: " + link
-      : "✨ " + from + " made you a New Year gift card, " + to + "! Card code: " + code;
-    $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
+    /* empty names stay empty in the payload (the recipient view fills in
+       "Friend" / "Someone who thinks you’re great") — every char counts */
+    var card = { to: v.to, from: v.from, msg: msg, theme: xTheme };
+    var seq = ++linkSeq;
+    function apply(code){
+      var link = cardLink(code);
+      var hasSite = !!siteBase();
+      $("cardLink").value = link;
+      $("sharePanelTitle").textContent = hasSite ? "Your gift link is ready" : "Your card code is ready";
+      $("sharePanelText").innerHTML = hasSite
+        ? "Send it to <strong>" + esc(to) + "</strong> — they’ll see a wrapped gift with their name on it. The link updates as you type."
+        : "Tap “Preview as recipient” to see exactly what <strong>" + esc(to) + "</strong> will get. To send it, add your deployed site address above and this becomes a full link.";
+      var waText = hasSite
+        ? "✨ " + to + ", " + (v.from ? v.from + " sent" : "I made") + " you a New Year gift to unwrap: " + link
+        : "✨ " + to + ", a New Year gift for you to unwrap — code: " + code;
+      $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
+    }
+    /* instant valid link first, then swap in the compressed form if shorter */
+    apply("#g=" + encodeGiftSync(card));
+    encodeGiftBest(card).then(function(payload){
+      if (seq === linkSeq) apply("#g=" + payload);
+    });
   }
   function currentCard(){
     var v = xValues();
@@ -2144,15 +2236,16 @@
 
   function cardFromUrl(){
     var hash = window.location.hash || "";
-    var m = hash.match(/[#&]c=([^&]+)/);
-    if (!m){
-      var q = window.location.search.match(/[?&]c=([^&]+)/);
-      if (q) m = q;
+    var search = window.location.search || "";
+    function valid(card){
+      return (card && (card.to || card.msg)) ? card : null;
     }
-    if (!m) return null;
-    var card = decodeCard(decodeURIComponent(m[1]));
-    if (!card || (!card.to && !card.msg)) return null;
-    return card;
+    function safeDecode(s){
+      try{ return decodeURIComponent(s); }catch(e){ return s; }
+    }
+    var g = hash.match(/[#&]g=([^&]+)/) || search.match(/[?&]g=([^&]+)/);
+    if (!g) return Promise.resolve(null);
+    return decodeGift(safeDecode(g[1])).then(valid);
   }
 
   /* ================= snow ================= */
@@ -2274,8 +2367,9 @@
   updateGift();
   updateWrapped();
   updateInsta();
-  var incoming = cardFromUrl();
-  if (incoming) showRecipient(incoming);
+  cardFromUrl().then(function(incoming){
+    if (incoming) showRecipient(incoming);
+  });
 })();
 </script>
 </body>
