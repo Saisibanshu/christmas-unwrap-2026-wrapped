@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Your 2026, wrapped in one card — three wins, one lesson, one word for 2027. Plus a New Year greeting card they tap to unwrap. Free, no sign-up." />
+<meta name="description" content="Your 2026, wrapped in one card. Plus Insta Wrapped — type your public Instagram username and get your story — and a New Year greeting card they tap to unwrap. Free, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2026 Wrapped" />
 <meta property="og:description" content="Your 2026, wrapped in one card. Three wins, one lesson, one word for 2027 — ready to post in 30 seconds. Free, no sign-up." />
@@ -335,6 +335,145 @@
   footer a{color:var(--ink);font-weight:700;text-decoration:none}
   footer a:hover{text-decoration:underline;text-underline-offset:3px}
 
+
+  /* ---------- insta wrapped ---------- */
+  .switcher{max-width:660px}
+  @media (max-width:560px){
+    .switcher button{font-size:12.5px;gap:0;padding:8px 2px}
+    .switcher button svg{display:none}
+  }
+  .username-row{display:flex;gap:8px}
+  .username-row input{flex:1;min-width:0}
+  .username-row .btn{flex:none;min-height:50px;padding:12px 18px}
+  .btn-insta{background:linear-gradient(120deg,#833ab4,#fd1d1d 55%,#fcb045);color:#fff;box-shadow:0 14px 30px rgba(253,29,29,.30);width:100%}
+  .btn-fetch{background:var(--pine);color:#fff6df}
+  .field-hint{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 0}
+  .insta-status{display:none;margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14px;line-height:1.55;font-weight:600}
+  .insta-status.show{display:block;animation:rise .35s ease both}
+  .insta-status.loading{background:var(--surface2);border:1.5px dashed var(--gold);color:var(--ink)}
+  .insta-status.ok{background:rgba(87,176,106,.16);border:1.5px solid rgba(87,176,106,.55);color:var(--ink)}
+  .insta-status.fallback{background:rgba(242,193,78,.18);border:1.5px solid rgba(201,147,39,.55);color:var(--ink)}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:480px){ .row3{gap:8px} .row3 input{padding:13px 10px} }
+  input[type="number"],input[type="file"]{
+    width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--input-bg);
+    color:var(--ink);font:inherit;font-size:16px;padding:13px 15px;min-height:50px;
+  }
+  input[type="number"]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.22);outline:none}
+  input[type="file"]{font-size:14px;padding:11px 13px}
+  .emoji-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .emoji-btn{
+    width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--surface2);font-size:24px;cursor:pointer;line-height:1;
+    display:grid;place-items:center;transition:border-color .2s,background .2s;
+  }
+  .emoji-btn[aria-pressed="true"]{border-color:#fd1d1d;background:rgba(253,29,29,.12);box-shadow:0 0 0 3px rgba(253,29,29,.18)}
+  .emoji-btn:focus-visible,.story-close:focus-visible,.story-nav button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+
+  /* insta preview card (9:16 story shape) */
+  .icard{
+    position:relative;border-radius:30px;overflow:hidden;color:#fff;box-shadow:var(--shadow);
+    aspect-ratio:9/16;max-height:680px;width:100%;margin:0 auto;
+    background:linear-gradient(160deg,#3b1470,#833ab4 34%,#fd1d1d 72%,#fcb045 125%);
+    padding:8% 8.5%;display:flex;flex-direction:column;align-items:center;text-align:center;
+    font-family:"Archivo",sans-serif;container-type:inline-size;
+  }
+  .icard .iorb{position:absolute;border-radius:50%;pointer-events:none}
+  .icard .iorb1{width:70%;aspect-ratio:1;right:-30%;top:-14%;background:rgba(255,255,255,.14)}
+  .icard .iorb2{width:52%;aspect-ratio:1;left:-24%;bottom:-10%;background:rgba(0,0,0,.18)}
+  .icard > *{position:relative;z-index:1}
+  .icard .ikicker{font-size:3cqw;font-weight:800;letter-spacing:.3em;color:#ffe9a8;margin:0}
+  .icard .iyear{font-size:11cqw;font-weight:900;line-height:.95;margin:2cqw 0 0}
+  .icard .iwrapped{font-size:7.4cqw;font-weight:900;line-height:1;margin:0;letter-spacing:.03em}
+  .avatar-ring{
+    width:30cqw;height:30cqw;max-width:150px;max-height:150px;border-radius:50%;padding:4px;margin-top:6cqw;
+    background:conic-gradient(from 210deg,#fcb045,#fd1d1d,#833ab4,#fcb045);
+    display:grid;place-items:center;flex:none;
+  }
+  .avatar-ring img,.avatar-ring .avatar-initial{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+    border:3px solid rgba(255,255,255,.9);background:#2a0a4a;
+  }
+  .avatar-ring .avatar-initial{display:grid;place-items:center;font-size:13cqw;font-weight:900;color:#fff}
+  .icard .iuser{font-size:6.2cqw;font-weight:900;margin:4cqw 0 0;word-break:break-word;max-width:100%}
+  .icard .iname{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:5cqw;margin:1cqw 0 0;color:rgba(255,255,255,.88)}
+  .icard .ipersona{font-size:5.6cqw;font-weight:900;margin:5cqw 0 0;color:#ffe9a8;line-height:1.15}
+  .icard .iera{font-size:3.4cqw;font-weight:700;letter-spacing:.06em;margin:2cqw 0 0;color:rgba(255,255,255,.9)}
+  .icard .istats{
+    margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw;
+    background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:4cqw 2cqw;
+  }
+  .icard .istats b{display:block;font-size:5.4cqw;font-weight:900;line-height:1.1}
+  .icard .istats span{display:block;font-size:2.7cqw;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.78);margin-top:1cqw}
+  .icard .iaura{margin-top:4cqw;font-size:4cqw;font-weight:800}
+  .icard .ifoot{margin-top:3.5cqw;font-size:2.8cqw;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+
+  /* ---------- story overlay ---------- */
+  .story-overlay{
+    position:fixed;inset:0;z-index:90;display:none;color:#fff;
+    background:linear-gradient(165deg,#3b1470,#833ab4 36%,#fd1d1d 76%,#fcb045 130%);
+    font-family:"Archivo",sans-serif;
+  }
+  .story-overlay.show{display:block}
+  .story-progress{
+    position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:5px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;
+  }
+  .story-progress i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+  .story-progress i b{position:absolute;inset:0;background:#fff;border-radius:99px;transform:scaleX(0);transform-origin:left}
+  .story-progress i.done b{transform:scaleX(1)}
+  .story-close{
+    position:absolute;top:calc(24px + env(safe-area-inset-top,0px));right:14px;z-index:6;
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
+    background:rgba(0,0,0,.28);color:#fff;font-size:20px;cursor:pointer;line-height:1;
+  }
+  .story-tap{position:absolute;top:0;bottom:0;z-index:2;background:none;border:0;cursor:pointer;padding:0}
+  .story-tap.left{left:0;width:32%}
+  .story-tap.right{right:0;width:68%}
+  .story-slide{
+    position:relative;z-index:3;height:100%;max-width:560px;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:76px 30px 110px;pointer-events:none;animation:rise .45s ease both;
+  }
+  .story-slide a,.story-slide button{pointer-events:auto}
+  .story-slide .skicker{font-size:13px;font-weight:800;letter-spacing:.32em;color:#ffe9a8;margin:0}
+  .story-slide h2{font-size:clamp(38px,10vw,58px);font-weight:900;line-height:1.04;margin:14px 0 0;word-break:break-word;max-width:100%}
+  .story-slide .ssub{font-size:18px;line-height:1.55;color:rgba(255,255,255,.9);margin:16px auto 0;max-width:420px}
+  .story-slide .sbig{font-size:clamp(64px,18vw,104px);font-weight:900;line-height:1;margin:10px 0 0}
+  .story-slide .avatar-ring{width:148px;height:148px;margin-top:26px}
+  .story-slide .avatar-ring .avatar-initial{font-size:58px}
+  .era-badge{
+    display:inline-block;margin-top:20px;padding:9px 18px;border-radius:999px;
+    background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.5);
+    font-size:14px;font-weight:800;letter-spacing:.08em;
+  }
+  .story-stats{display:grid;gap:14px;width:100%;max-width:400px;margin-top:30px}
+  .story-stats .sstat{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:16px 20px;
+  }
+  .story-stats .sstat b{font-size:36px;font-weight:900;line-height:1}
+  .story-stats .sstat span{font-size:13px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.82)}
+  .aura-track{width:100%;max-width:400px;height:18px;border-radius:99px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.4);overflow:hidden;margin-top:26px}
+  .aura-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffe9a8,#fff);transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+  .story-emoji{font-size:92px;line-height:1.1;margin-top:24px}
+  .story-card-mini{width:min(300px,78vw);margin-top:22px}
+  .story-card-mini .icard{max-height:none}
+  .story-actions{display:grid;gap:10px;width:100%;max-width:400px;margin-top:22px}
+  .story-actions .btn{width:100%}
+  .btn-white{background:#fff;color:#7a1030}
+  .story-nav{
+    position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-between;gap:12px;
+    max-width:560px;margin:0 auto;padding:14px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .story-nav button{
+    min-height:48px;padding:12px 22px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:15px;
+    border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.3);color:#fff;
+  }
+  .story-nav button.next{background:#fff;color:#7a1030;border-color:#fff}
+  .story-nav button:disabled{opacity:.35;cursor:default}
+  body.story-open{overflow:hidden}
+
   /* ---------- recipient / unwrap ---------- */
   .recipient{display:none;text-align:center;padding:26px 6px 10px}
   .recipient.show{display:block}
@@ -467,6 +606,10 @@
       <button type="button" id="tabWrapped" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
         2026 Wrapped
+      </button>
+      <button type="button" id="tabInsta" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        Insta Wrapped
       </button>
       <button type="button" id="tabGift" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
@@ -648,10 +791,104 @@
       </div>
     </section>
 
+
+    <!-- ===== MODE: INSTA WRAPPED ===== -->
+    <section class="mode-panel" id="panelInsta">
+      <div class="grid">
+        <div class="panel">
+          <h2>Your Insta Wrapped</h2>
+          <p class="sub">Type your Instagram username and get your 2026 as a story — your numbers, your persona, your aura. Public profiles only.</p>
+
+          <label for="instaUser">Instagram username</label>
+          <div class="username-row">
+            <input type="text" id="instaUser" maxlength="80" placeholder="@your.username" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            <button class="btn btn-fetch" id="instaFetchBtn" type="button">Fetch profile</button>
+          </div>
+          <p class="field-hint">We only read what anyone can see on your public profile page. We never ask for your password, and nothing is stored.</p>
+          <div class="insta-status" id="instaStatus" role="status" aria-live="polite"></div>
+
+          <label for="instaName">Display name</label>
+          <input type="text" id="instaName" maxlength="40" placeholder="e.g. Aarav Sharma" autocomplete="off" />
+
+          <label>Your numbers <span class="hint">(edit freely — manual mode is first-class)</span></label>
+          <div class="row3">
+            <div>
+              <label for="instaFollowers" style="margin-top:0">Followers</label>
+              <input type="number" id="instaFollowers" min="0" max="999999999" inputmode="numeric" placeholder="12480" />
+            </div>
+            <div>
+              <label for="instaFollowing" style="margin-top:0">Following</label>
+              <input type="number" id="instaFollowing" min="0" max="999999999" inputmode="numeric" placeholder="640" />
+            </div>
+            <div>
+              <label for="instaPosts" style="margin-top:0">Posts</label>
+              <input type="number" id="instaPosts" min="0" max="999999" inputmode="numeric" placeholder="86" />
+            </div>
+          </div>
+
+          <label for="instaPhoto">Profile photo <span class="hint">(optional, stays on your device)</span></label>
+          <input type="file" id="instaPhoto" accept="image/*" />
+
+          <label>Your 2026 era</label>
+          <div class="chips" id="instaEraChips" aria-label="Your era"></div>
+
+          <label>Your most-used emoji</label>
+          <div class="emoji-row" id="instaEmojiRow" aria-label="Most-used emoji"></div>
+
+          <label>Your posting style</label>
+          <div class="chips" id="instaStyleChips" aria-label="Posting style"></div>
+
+          <div class="cta-block">
+            <button class="btn btn-insta" id="playInstaBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Play my Insta Wrapped
+            </button>
+            <button class="btn btn-ghost" id="downloadInstaBtn" type="button" style="width:100%;margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              Download story PNG (1080 × 1920)
+            </button>
+            <button class="btn btn-ghost" id="shareInstaBtn" type="button" style="display:none;width:100%;margin-top:10px">Share story PNG…</button>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-wa" id="instaWaBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              WhatsApp caption
+            </a>
+          </div>
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Public profiles only. No login, no password, nothing stored — your photo never leaves this device.</span>
+          </p>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-head">
+            <span>Story preview</span>
+            <span class="example-badge" id="instaExampleBadge">Example — add your username</span>
+          </div>
+          <div id="instaPreview"></div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <strong>2026 Wrapped</strong> · Here’s to 2027.<br />
       Your card lives in the link — nothing is stored, no sign-up, no tracking.
     </footer>
+  </div>
+</div>
+
+
+<!-- ============ INSTA STORY OVERLAY ============ -->
+<div class="story-overlay" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Your Insta Wrapped story">
+  <div class="story-progress" id="storyProgress" aria-hidden="true"></div>
+  <button class="story-close" id="storyCloseBtn" type="button" aria-label="Close story">✕</button>
+  <button class="story-tap left" id="storyTapLeft" type="button" aria-label="Previous slide" tabindex="-1"></button>
+  <button class="story-tap right" id="storyTapRight" type="button" aria-label="Next slide" tabindex="-1"></button>
+  <div class="story-slide" id="storySlide"></div>
+  <div class="story-nav">
+    <button type="button" id="storyPrevBtn">← Back</button>
+    <button type="button" id="storyNextBtn" class="next">Next →</button>
   </div>
 </div>
 
@@ -1187,12 +1424,627 @@
     });
   }
 
+
+  /* ================= insta wrapped ================= */
+  var EXAMPLE_I = { user: "your.username", name: "Your Name", followers: 12480, following: 640, posts: 86 };
+  var ERAS = ["Soft Launch", "Gym Arc", "Travel Era", "Foodie", "Meme Lord", "Aesthetic", "Grind Mode", "Main Character"];
+  var EMOJIS = ["🔥", "😭", "✨", "💀", "❤️", "😂", "🥹", "🫶", "👀", "🙏"];
+  var STYLES = ["Daily poster", "Weekend dumper", "Story-only", "Ghost"];
+  var instaEra = "Travel Era";
+  var instaEmoji = "🔥";
+  var instaStyle = "Weekend dumper";
+  var instaAvatar = ""; /* remote og:image URL or local data URL */
+  var instaSource = ""; /* "auto" | "manual" | "" */
+
+  function parseUsername(raw){
+    var v = String(raw || "").trim();
+    if (!v) return "";
+    var m = v.match(/instagram\.com\/([^/?#\s]+)/i);
+    if (m) v = m[1];
+    v = v.replace(/^@+/, "").replace(/\/+$/, "").trim().toLowerCase();
+    if (!/^[a-z0-9._]{1,30}$/.test(v)) return "";
+    if (["p", "reel", "reels", "stories", "explore", "accounts"].indexOf(v) >= 0) return "";
+    return v;
+  }
+  function fmtNum(n){ return Number(n || 0).toLocaleString("en-IN"); }
+  function shortNum(n){
+    n = Number(n || 0);
+    if (n >= 10000000) return (n / 10000000).toFixed(1).replace(/\.0$/, "") + " Cr";
+    if (n >= 100000) return (n / 100000).toFixed(1).replace(/\.0$/, "") + " L";
+    if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return fmtNum(n);
+  }
+  function numInput(id){
+    var v = parseInt(String($(id).value || "").replace(/[^\d]/g, ""), 10);
+    return isNaN(v) ? null : Math.max(0, v);
+  }
+  function instaValues(){
+    var user = parseUsername($("instaUser").value);
+    var name = $("instaName").value.trim();
+    var f = numInput("instaFollowers"), g = numInput("instaFollowing"), posts = numInput("instaPosts");
+    var isExample = !user && !name && f === null && g === null && posts === null;
+    return {
+      user: user || EXAMPLE_I.user,
+      name: name || (user ? user : EXAMPLE_I.name),
+      followers: f === null ? EXAMPLE_I.followers : f,
+      following: g === null ? EXAMPLE_I.following : g,
+      posts: posts === null ? EXAMPLE_I.posts : posts,
+      era: instaEra, emoji: instaEmoji, style: instaStyle,
+      avatar: instaAvatar, isExample: isExample
+    };
+  }
+  function hashStr(str){
+    var h = 0;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  var PERSONAS = {
+    main:    { title: "Main Character", line: "You don’t chase the feed. The feed chases you — low following, high gravity, zero explanation." },
+    social:  { title: "Social Butterfly", line: "You follow back, you show up, you know everyone. Your comments section is a community hall." },
+    creator: { title: "Creator Mode", line: "Consistency is your whole personality now, and honestly? It’s working. The grid has a system." },
+    lurker:  { title: "Lurker Legend", line: "You see everything, post almost nothing, and know everyone’s business. Silent, but extremely informed." },
+    ghost:   { title: "Ghost Poster", line: "Three posts a year and each one causes a small earthquake. Absence really does make the likes grow fonder." },
+    rising:  { title: "Rising Star", line: "The ratio is tilting in your favour and the momentum is real. 2027 is where it compounds." }
+  };
+  function computePersona(v){
+    var f = v.followers, g = Math.max(v.following, 1), posts = v.posts;
+    var ratio = f / g;
+    if (posts <= 3) return PERSONAS.ghost;
+    if (ratio >= 5 && f >= 1000) return PERSONAS.main;
+    if (posts >= 150) return PERSONAS.creator;
+    if (g > f * 2 && posts < 40) return PERSONAS.lurker;
+    if (f >= 400 && g >= 400 && ratio >= 0.5 && ratio <= 2.2) return PERSONAS.social;
+    if (posts >= 80) return PERSONAS.creator;
+    if (ratio >= 2 && f >= 300) return PERSONAS.rising;
+    if (ratio < 0.5) return PERSONAS.lurker;
+    if (f >= 1000) return PERSONAS.rising;
+    return PERSONAS.social;
+  }
+  function auraScore(v){
+    var ratio = v.followers / Math.max(v.following, 1);
+    var score = 34
+      + Math.min(30, Math.log10(v.followers + 1) * 7.5)
+      + Math.min(16, v.posts / 8)
+      + Math.min(12, ratio * 2.4)
+      + (v.era === "Main Character" ? 6 : v.era === "Grind Mode" ? 4 : v.era === "Soft Launch" ? 3 : 2)
+      + (v.style === "Daily poster" ? 4 : v.style === "Ghost" ? 3 : 2);
+    return Math.max(41, Math.min(99, Math.round(score)));
+  }
+  function auraLabel(score){
+    if (score >= 92) return "Main-character energy: MAXIMUM";
+    if (score >= 82) return "Certified feed royalty";
+    if (score >= 72) return "Strong aura, zero cringe";
+    if (score >= 60) return "Quietly magnetic";
+    return "Underrated era loading…";
+  }
+  function ratioLine(v){
+    var ratio = v.followers / Math.max(v.following, 1);
+    if (v.posts <= 3) return "You posted " + v.posts + (v.posts === 1 ? " time" : " times") + " and still have " + fmtNum(v.followers) + " people waiting. That’s not posting, that’s an event.";
+    if (ratio >= 5) return "For every person you follow, " + ratio.toFixed(1) + " follow you back. That’s not a ratio, that’s a fan club.";
+    if (ratio >= 2) return "Twice as many people watch you as you watch. The balance of power has shifted.";
+    if (ratio >= 0.8) return "A beautifully balanced feed — you give attention and you get it back.";
+    if (v.following > v.followers * 2) return "You follow " + fmtNum(v.following) + " accounts. Your feed is a full-time job and you’re employee of the month.";
+    return "Every follower earned, every follow intentional. Quality over quantity, always.";
+  }
+  var PREDICTIONS = {
+    "Main Character": ["In 2027, a post you almost didn’t share becomes the one everyone saves.", "2027 prediction: brand deals start sliding in, and you’ll pretend to be surprised."],
+    "Social Butterfly": ["In 2027, your comment section becomes the group chat everyone actually reads.", "2027 prediction: you get invited to everything, and your stories become the recap."],
+    "Creator Mode": ["In 2027, one series you start casually becomes the thing you’re known for.", "2027 prediction: the algorithm finally catches up with your consistency."],
+    "Lurker Legend": ["In 2027, you post once, casually, and it outperforms everyone’s daily grind.", "2027 prediction: your saved folder becomes a goldmine you finally share."],
+    "Ghost Poster": ["In 2027, your one surprise post breaks your own like record. Again.", "2027 prediction: you return from the shadows exactly when it matters most."],
+    "Rising Star": ["In 2027, you cross a follower milestone you once screenshot other people hitting.", "2027 prediction: a bigger account reposts you, and the graph goes vertical."]
+  };
+  function predictionFor(v, persona){
+    var list = PREDICTIONS[persona.title] || PREDICTIONS["Rising Star"];
+    var base = list[hashStr(v.user + persona.title) % list.length];
+    return base + " Your " + v.era + " continues — " + v.emoji + " stays undefeated.";
+  }
+  function avatarHTML(v){
+    if (v.avatar) return '<span class="avatar-ring"><img src="' + esc(v.avatar) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'grid\'" /><span class="avatar-initial" style="display:none">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
+    return '<span class="avatar-ring"><span class="avatar-initial">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
+  }
+  function instaCardHTML(v){
+    var persona = computePersona(v);
+    var aura = auraScore(v);
+    return '<div class="icard"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
+      '<p class="ikicker">INSTAGRAM · 2026 WRAPPED</p>' +
+      avatarHTML(v) +
+      '<p class="iuser">@' + esc(v.user) + '</p>' +
+      '<p class="iname">' + esc(v.name) + '</p>' +
+      '<p class="ipersona">' + esc(persona.title) + ' ' + esc(v.emoji) + '</p>' +
+      '<p class="iera">' + esc(v.era.toUpperCase()) + ' · ' + esc(v.style.toUpperCase()) + '</p>' +
+      '<div class="istats">' +
+        '<div><b>' + esc(shortNum(v.followers)) + '</b><span>FOLLOWERS</span></div>' +
+        '<div><b>' + esc(shortNum(v.following)) + '</b><span>FOLLOWING</span></div>' +
+        '<div><b>' + esc(shortNum(v.posts)) + '</b><span>POSTS</span></div>' +
+      '</div>' +
+      '<p class="iaura">Aura ' + aura + '/100</p>' +
+      '<p class="ifoot">2026 WRAPPED · saimohantyy.github.io/2026-wrapped</p>' +
+    '</div>';
+  }
+  function updateInsta(){
+    var v = instaValues();
+    $("instaExampleBadge").style.display = v.isExample ? "" : "none";
+    $("instaPreview").innerHTML = instaCardHTML(v);
+    var persona = computePersona(v);
+    var caption = "My Insta Wrapped 2026 📸\n\n@" + v.user + " — " + persona.title + " " + v.emoji +
+      "\n" + fmtNum(v.followers) + " followers · " + fmtNum(v.posts) + " posts · Aura " + auraScore(v) + "/100" +
+      "\nEra: " + v.era + "\n\nGet yours: saimohantyy.github.io/2026-wrapped";
+    $("instaWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(caption);
+  }
+  function setInstaStatus(kind, html){
+    var el = $("instaStatus");
+    el.className = "insta-status show " + kind;
+    el.innerHTML = html;
+  }
+  function chipGroup(containerId, items, current, onPick){
+    var wrap = $(containerId);
+    wrap.innerHTML = "";
+    items.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = containerId === "instaEmojiRow" ? "emoji-btn" : "chip";
+      b.textContent = item;
+      b.setAttribute("aria-pressed", item === current ? "true" : "false");
+      if (containerId === "instaEmojiRow") b.setAttribute("aria-label", "Most-used emoji " + item);
+      b.addEventListener("click", function(){ onPick(item); });
+      wrap.appendChild(b);
+    });
+  }
+  function renderInstaPickers(){
+    chipGroup("instaEraChips", ERAS, instaEra, function(x){ instaEra = x; renderInstaPickers(); updateInsta(); });
+    chipGroup("instaEmojiRow", EMOJIS, instaEmoji, function(x){ instaEmoji = x; renderInstaPickers(); updateInsta(); });
+    chipGroup("instaStyleChips", STYLES, instaStyle, function(x){ instaStyle = x; renderInstaPickers(); updateInsta(); });
+  }
+  renderInstaPickers();
+  ["instaUser", "instaName", "instaFollowers", "instaFollowing", "instaPosts"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id !== "instaUser" && instaSource === "auto") instaSource = "manual";
+      updateInsta();
+    });
+  });
+  $("instaUser").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); fetchInstaProfile(); }
+  });
+  $("instaPhoto").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){ instaAvatar = String(reader.result || ""); updateInsta(); };
+    reader.readAsDataURL(file);
+  });
+
+  /* ---- public profile fetch: best-effort via CORS proxies, manual fallback ---- */
+  function parseCount(str){
+    if (!str) return null;
+    var m = String(str).replace(/,/g, "").match(/([\d.]+)\s*([KMB])?/i);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    if (isNaN(n)) return null;
+    var mult = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || "").toUpperCase()] || 1;
+    return Math.round(n * mult);
+  }
+  function parseProfileHTML(html){
+    if (!html || html.length < 500) return null;
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    function meta(prop){
+      var el = doc.querySelector('meta[property="' + prop + '"]') || doc.querySelector('meta[name="' + prop + '"]');
+      return el ? (el.getAttribute("content") || "") : "";
+    }
+    var desc = meta("og:description");
+    var title = meta("og:title");
+    var image = meta("og:image");
+    var f = desc.match(/([\d,.]+\s*[KMB]?)\s+Followers/i);
+    var g = desc.match(/([\d,.]+\s*[KMB]?)\s+Following/i);
+    var posts = desc.match(/([\d,.]+\s*[KMB]?)\s+Posts/i);
+    if (!f && !posts) return null;
+    var name = "";
+    var nameMatch = desc.match(/from\s+(.+?)\s*\(@/i) || title.match(/^(.+?)\s*\(@/);
+    if (nameMatch) name = nameMatch[1].trim();
+    return {
+      name: name,
+      followers: f ? parseCount(f[1]) : null,
+      following: g ? parseCount(g[1]) : null,
+      posts: posts ? parseCount(posts[1]) : null,
+      avatar: /^https:\/\//.test(image) ? image : ""
+    };
+  }
+  function fetchWithTimeout(url, ms){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }, function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+  var instaFetching = false;
+  function fetchInstaProfile(){
+    if (instaFetching) return;
+    var user = parseUsername($("instaUser").value);
+    if (!user){
+      setInstaStatus("fallback", "That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or paste your profile link. Or skip fetching and fill the numbers below.");
+      $("instaUser").focus();
+      return;
+    }
+    $("instaUser").value = "@" + user;
+    instaFetching = true;
+    var btn = $("instaFetchBtn");
+    btn.disabled = true;
+    btn.textContent = "Reading…";
+    setInstaStatus("loading", "Reading your public profile… peeking at what anyone can see on <strong>@" + esc(user) + "</strong>.");
+    var target = "https://www.instagram.com/" + user + "/";
+    var proxies = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(target),
+      "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target),
+      "https://corsproxy.io/?url=" + encodeURIComponent(target)
+    ];
+    function attempt(i){
+      if (i >= proxies.length){ finish(null); return; }
+      fetchWithTimeout(proxies[i], 7000).then(function(html){
+        var parsed = parseProfileHTML(html);
+        if (parsed && (parsed.followers !== null || parsed.posts !== null)) finish(parsed);
+        else attempt(i + 1);
+      }).catch(function(){ attempt(i + 1); });
+    }
+    function finish(parsed){
+      instaFetching = false;
+      btn.disabled = false;
+      btn.textContent = "Fetch profile";
+      if (parsed){
+        instaSource = "auto";
+        if (parsed.name) $("instaName").value = parsed.name.slice(0, 40);
+        if (parsed.followers !== null) $("instaFollowers").value = parsed.followers;
+        if (parsed.following !== null) $("instaFollowing").value = parsed.following;
+        if (parsed.posts !== null) $("instaPosts").value = parsed.posts;
+        if (parsed.avatar) instaAvatar = parsed.avatar;
+        setInstaStatus("ok", "Pulled from your public profile ✓ Edit anything, pick your era, then play your Wrapped.");
+        updateInsta();
+        burstConfetti(50);
+      } else {
+        instaSource = "manual";
+        setInstaStatus("fallback", "Instagram hid that profile from us (private or login-walled). No dead end though — <strong>10-second manual mode:</strong> drop your numbers below, add a photo if you like, and your Wrapped is ready.");
+        updateInsta();
+        var firstEmpty = ["instaFollowers", "instaFollowing", "instaPosts"].filter(function(id){ return !$(id).value; })[0];
+        if (firstEmpty) $(firstEmpty).focus();
+      }
+    }
+    attempt(0);
+  }
+  $("instaFetchBtn").addEventListener("click", fetchInstaProfile);
+
+  /* ---- story sequence ---- */
+  var storySlides = [], storyIndex = 0, storyTouchX = null;
+  function buildSlides(v){
+    var persona = computePersona(v);
+    var aura = auraScore(v);
+    return [
+      '<p class="skicker">INSTAGRAM · 2026 WRAPPED</p>' + avatarHTML(v) +
+        '<h2>@' + esc(v.user) + '</h2>' +
+        '<p class="ssub">Your 2026 on Instagram, ' + esc(v.name) + '. Ready?</p>' +
+        '<span class="era-badge">' + esc(v.era.toUpperCase()) + ' ' + esc(v.emoji) + '</span>',
+      '<p class="skicker">THE NUMBERS</p>' +
+        '<div class="story-stats">' +
+          '<div class="sstat"><span>FOLLOWERS</span><b class="count-up" data-target="' + v.followers + '">0</b></div>' +
+          '<div class="sstat"><span>FOLLOWING</span><b class="count-up" data-target="' + v.following + '">0</b></div>' +
+          '<div class="sstat"><span>POSTS</span><b class="count-up" data-target="' + v.posts + '">0</b></div>' +
+        '</div>' +
+        '<p class="ssub">' + esc(ratioLine(v)) + '</p>',
+      '<p class="skicker">YOUR 2026 PERSONA</p>' +
+        '<h2>' + esc(persona.title) + '</h2>' +
+        '<p class="ssub">' + esc(persona.line) + '</p>' +
+        '<span class="era-badge">' + esc(v.style.toUpperCase()) + ' · ' + esc(v.era.toUpperCase()) + '</span>',
+      '<p class="skicker">AURA SCORE</p>' +
+        '<p class="sbig"><span class="count-up" data-target="' + aura + '">0</span><span style="font-size:.38em;color:rgba(255,255,255,.75)">/100</span></p>' +
+        '<div class="aura-track"><div class="aura-fill" id="auraFill"></div></div>' +
+        '<p class="ssub">' + esc(auraLabel(aura)) + '</p>' +
+        '<div class="story-emoji" aria-hidden="true">' + esc(v.emoji) + '</div>' +
+        '<p class="ssub" style="margin-top:6px">Your most-used emoji, carrying the whole year.</p>',
+      '<p class="skicker">2027 PREDICTION</p>' +
+        '<h2 style="font-size:clamp(30px,8vw,44px)">What’s next for @' + esc(v.user) + '?</h2>' +
+        '<p class="ssub" style="font-size:20px">' + esc(predictionFor(v, persona)) + '</p>',
+      '<p class="skicker">YOUR SHARE CARD</p>' +
+        '<div class="story-card-mini">' + instaCardHTML(v) + '</div>' +
+        '<div class="story-actions">' +
+          '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+          '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
+        '</div>' +
+        '<p class="ssub" style="font-size:14px">Post it to your story and tag a friend to make theirs.</p>'
+    ];
+  }
+  function animateCounts(){
+    Array.prototype.forEach.call(document.querySelectorAll("#storySlide .count-up"), function(el){
+      var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+      if (reducedMotion){ el.textContent = fmtNum(target); return; }
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / 950);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmtNum(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    var fill = $("auraFill");
+    if (fill){
+      var aura = auraScore(instaValues());
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = aura + "%"; }); });
+    }
+  }
+  function renderSlide(){
+    var slide = $("storySlide");
+    slide.innerHTML = storySlides[storyIndex];
+    slide.style.animation = "none";
+    void slide.offsetWidth;
+    slide.style.animation = "";
+    var prog = $("storyProgress");
+    prog.innerHTML = storySlides.map(function(_, i){
+      return '<i class="' + (i <= storyIndex ? "done" : "") + '"><b></b></i>';
+    }).join("");
+    $("storyPrevBtn").disabled = storyIndex === 0;
+    $("storyNextBtn").textContent = storyIndex === storySlides.length - 1 ? "Done ✓" : "Next →";
+    animateCounts();
+    var dl = $("storyDownloadBtn");
+    if (dl) dl.addEventListener("click", function(e){ e.stopPropagation(); downloadInstaPNG(this); });
+    var sh = $("storyShareBtn");
+    if (sh && canShareFiles){
+      sh.style.display = "";
+      sh.addEventListener("click", function(e){ e.stopPropagation(); shareInstaPNG(this); });
+    }
+  }
+  function openStory(){
+    storySlides = buildSlides(instaValues());
+    storyIndex = 0;
+    $("storyOverlay").classList.add("show");
+    document.body.classList.add("story-open");
+    renderSlide();
+    burstConfetti(70);
+  }
+  function closeStory(){
+    $("storyOverlay").classList.remove("show");
+    document.body.classList.remove("story-open");
+  }
+  function storyGo(delta){
+    var next = storyIndex + delta;
+    if (next < 0) return;
+    if (next >= storySlides.length){ closeStory(); return; }
+    storyIndex = next;
+    renderSlide();
+    if (storyIndex === storySlides.length - 1) burstConfetti(90);
+  }
+  $("playInstaBtn").addEventListener("click", openStory);
+  $("storyCloseBtn").addEventListener("click", closeStory);
+  $("storyPrevBtn").addEventListener("click", function(){ storyGo(-1); });
+  $("storyNextBtn").addEventListener("click", function(){ storyGo(1); });
+  $("storyTapLeft").addEventListener("click", function(){ storyGo(-1); });
+  $("storyTapRight").addEventListener("click", function(){ storyGo(1); });
+  document.addEventListener("keydown", function(e){
+    if (!$("storyOverlay").classList.contains("show")) return;
+    if (e.key === "Escape") closeStory();
+    else if (e.key === "ArrowRight") storyGo(1);
+    else if (e.key === "ArrowLeft") storyGo(-1);
+  });
+  $("storyOverlay").addEventListener("touchstart", function(e){
+    storyTouchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  $("storyOverlay").addEventListener("touchend", function(e){
+    if (storyTouchX === null) return;
+    var dx = e.changedTouches[0].clientX - storyTouchX;
+    storyTouchX = null;
+    if (Math.abs(dx) > 56) storyGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ---- insta PNG (1080 x 1920 story) ---- */
+  function loadAvatarImage(src, cb){
+    if (!src){ cb(null); return; }
+    var img = new Image();
+    var done = false;
+    var timer = setTimeout(function(){ if (!done){ done = true; cb(null); } }, 4500);
+    img.onload = function(){ if (!done){ done = true; clearTimeout(timer); cb(img); } };
+    img.onerror = function(){ if (!done){ done = true; clearTimeout(timer); cb(null); } };
+    if (/^https:\/\//.test(src)) img.crossOrigin = "anonymous";
+    img.src = src;
+  }
+  function drawInstaPNG(v, avatarImg){
+    var persona = computePersona(v);
+    var aura = auraScore(v);
+    var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    grad.addColorStop(0, "#3b1470");
+    grad.addColorStop(0.38, "#833ab4");
+    grad.addColorStop(0.74, "#fd1d1d");
+    grad.addColorStop(1, "#fcb045");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.13)";
+    ctx.beginPath(); ctx.arc(W - 40, 120, 340, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,.16)";
+    ctx.beginPath(); ctx.arc(20, H - 160, 280, 0, Math.PI * 2); ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    var cx = W / 2;
+    ctx.fillStyle = "#ffe9a8";
+    ctx.font = "800 30px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "9px"; }catch(e){}
+    ctx.fillText("INSTAGRAM · 2026 WRAPPED", cx, 150);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+
+    /* avatar with gradient ring */
+    var avY = 430, avR = 150;
+    var ring = ctx.createLinearGradient(cx - avR, avY - avR, cx + avR, avY + avR);
+    ring.addColorStop(0, "#fcb045"); ring.addColorStop(0.5, "#fd1d1d"); ring.addColorStop(1, "#833ab4");
+    ctx.fillStyle = ring;
+    ctx.beginPath(); ctx.arc(cx, avY, avR + 10, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, avY, avR, 0, Math.PI * 2); ctx.clip();
+    if (avatarImg){
+      var scale = Math.max((avR * 2) / avatarImg.width, (avR * 2) / avatarImg.height);
+      var dw = avatarImg.width * scale, dh = avatarImg.height * scale;
+      ctx.drawImage(avatarImg, cx - dw / 2, avY - dh / 2, dw, dh);
+    } else {
+      ctx.fillStyle = "#2a0a4a";
+      ctx.fillRect(cx - avR, avY - avR, avR * 2, avR * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 150px Archivo, sans-serif";
+      ctx.fillText((v.name || v.user || "?").charAt(0).toUpperCase(), cx, avY + 54);
+    }
+    ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(cx, avY, avR, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    fitFont(ctx, "@" + v.user, "900", "Archivo, sans-serif", 76, CW, 40);
+    ctx.fillText("@" + v.user, cx, 690);
+    ctx.font = "italic 600 52px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    var nameText = v.name;
+    while (ctx.measureText(nameText).width > CW && nameText.length > 4) nameText = nameText.slice(0, -2);
+    ctx.fillText(nameText, cx, 756);
+
+    ctx.fillStyle = "#ffe9a8";
+    fitFont(ctx, persona.title + " " + v.emoji, "900", "Archivo, sans-serif", 68, CW, 38);
+    ctx.fillText(persona.title + " " + v.emoji, cx, 880);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "700 32px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "4px"; }catch(e){}
+    ctx.fillText((v.era + " · " + v.style).toUpperCase(), cx, 940);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+
+    /* stats panel */
+    var panelY = 1030, panelH = 230;
+    ctx.fillStyle = "rgba(0,0,0,.26)";
+    ctx.strokeStyle = "rgba(255,255,255,.32)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(PAD, panelY, CW, panelH, 36); else ctx.rect(PAD, panelY, CW, panelH);
+    ctx.fill(); ctx.stroke();
+    var stats = [[shortNum(v.followers), "FOLLOWERS"], [shortNum(v.following), "FOLLOWING"], [shortNum(v.posts), "POSTS"]];
+    stats.forEach(function(st, i){
+      var x = PAD + CW * (i + 0.5) / 3;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 64px Archivo, sans-serif";
+      ctx.fillText(st[0], x, panelY + 112);
+      ctx.fillStyle = "rgba(255,255,255,.78)";
+      ctx.font = "700 26px Archivo, sans-serif";
+      try{ ctx.letterSpacing = "3px"; }catch(e){}
+      ctx.fillText(st[1], x, panelY + 168);
+      try{ ctx.letterSpacing = "0px"; }catch(e){}
+    });
+
+    /* aura */
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText("Aura " + aura + "/100", cx, 1410);
+    var barW = CW - 80, barX = cx - barW / 2, barY = 1460;
+    ctx.fillStyle = "rgba(0,0,0,.34)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(barX, barY, barW, 26, 13); else ctx.rect(barX, barY, barW, 26);
+    ctx.fill();
+    ctx.fillStyle = "#ffe9a8";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(barX, barY, Math.max(26, barW * aura / 100), 26, 13); else ctx.rect(barX, barY, barW * aura / 100, 26);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "600 36px Archivo, sans-serif";
+    ctx.fillText(auraLabel(aura), cx, 1560);
+
+    /* prediction */
+    ctx.font = "italic 600 44px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillStyle = "#ffffff";
+    var predLines = wrapLines(ctx, predictionFor(v, persona), CW, 3);
+    var py = 1660;
+    predLines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 52; });
+
+    ctx.strokeStyle = "rgba(255,255,255,.4)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, H - 130); ctx.lineTo(W - PAD, H - 130); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "700 28px Archivo, sans-serif";
+    try{ ctx.letterSpacing = "2px"; }catch(e){}
+    ctx.fillText("2026 WRAPPED · saimohantyy.github.io/2026-wrapped", cx, H - 76);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.textAlign = "left";
+    return canvas;
+  }
+  function instaFileName(){
+    return "insta-wrapped-" + (instaValues().user || "me").replace(/[^a-z0-9._-]+/g, "-") + ".png";
+  }
+  function getInstaBlob(cb){
+    var v = instaValues();
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function(){
+      loadAvatarImage(v.avatar, function(img){
+        var canvas;
+        try{ canvas = drawInstaPNG(v, img); }catch(e){ canvas = drawInstaPNG(v, null); }
+        try{
+          canvas.toBlob(function(blob){
+            if (blob){ cb(blob); return; }
+            /* tainted by a remote avatar: redraw with the initial instead */
+            drawInstaPNG(v, null).toBlob(function(b2){ cb(b2); }, "image/png");
+          }, "image/png");
+        }catch(e){
+          drawInstaPNG(v, null).toBlob(function(b2){ cb(b2); }, "image/png");
+        }
+      });
+    });
+  }
+  function downloadInstaPNG(btn){
+    var original = btn ? btn.innerHTML : "";
+    if (btn) btn.disabled = true;
+    getInstaBlob(function(blob){
+      if (btn) btn.disabled = false;
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = instaFileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      if (btn){
+        btn.innerHTML = "Downloaded ✓ — post it to your story";
+        setTimeout(function(){ btn.innerHTML = original; }, 3200);
+      }
+      burstConfetti(60);
+    });
+  }
+  function shareInstaPNG(btn){
+    if (btn) btn.disabled = true;
+    getInstaBlob(function(blob){
+      if (btn) btn.disabled = false;
+      if (!blob) return;
+      var v = instaValues();
+      var file = new File([blob], instaFileName(), { type: "image/png" });
+      navigator.share({
+        files: [file],
+        title: "My Insta Wrapped 2026",
+        text: "My Insta Wrapped 2026 📸 @" + v.user + " — " + computePersona(v).title + " " + v.emoji + ". Get yours: saimohantyy.github.io/2026-wrapped"
+      }).then(function(){ burstConfetti(60); }).catch(function(err){
+        if (!err || err.name !== "AbortError") downloadInstaPNG(null);
+      });
+    });
+  }
+  $("downloadInstaBtn").addEventListener("click", function(){ downloadInstaPNG(this); });
+  if (canShareFiles){
+    $("shareInstaBtn").style.display = "";
+    $("shareInstaBtn").addEventListener("click", function(){ shareInstaPNG(this); });
+  }
+
   /* ================= mode switching ================= */
   var HERO = {
     gift: {
       title: 'Send a gift they get to <em>unwrap.</em>',
       sub: "Write a New Year gift card, get a personal link, and send it on WhatsApp. They tap the gift box — confetti and your message inside.",
       how: ["Fill name + message", "Send the link on WhatsApp", "They tap to unwrap your card"]
+    },
+    insta: {
+      title: 'Your Instagram, wrapped like a <em>story.</em>',
+      sub: "Type your public username — get your numbers, your persona and your aura as a tap-through 2026 story, ready to post.",
+      how: ["Type your @username", "Pick your era + emoji", "Play it, download, post it"]
     },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
@@ -1201,11 +2053,12 @@
     }
   };
   function setMode(mode){
-    var isGift = mode === "gift";
-    $("tabGift").setAttribute("aria-pressed", isGift ? "true" : "false");
-    $("tabWrapped").setAttribute("aria-pressed", isGift ? "false" : "true");
-    $("panelGift").classList.toggle("active", isGift);
-    $("panelWrapped").classList.toggle("active", !isGift);
+    $("tabGift").setAttribute("aria-pressed", mode === "gift" ? "true" : "false");
+    $("tabWrapped").setAttribute("aria-pressed", mode === "wrapped" ? "true" : "false");
+    $("tabInsta").setAttribute("aria-pressed", mode === "insta" ? "true" : "false");
+    $("panelGift").classList.toggle("active", mode === "gift");
+    $("panelWrapped").classList.toggle("active", mode === "wrapped");
+    $("panelInsta").classList.toggle("active", mode === "insta");
     $("heroTitle").innerHTML = HERO[mode].title;
     $("heroSub").textContent = HERO[mode].sub;
     $("how1").textContent = HERO[mode].how[0];
@@ -1214,6 +2067,7 @@
   }
   $("tabGift").addEventListener("click", function(){ setMode("gift"); });
   $("tabWrapped").addEventListener("click", function(){ setMode("wrapped"); });
+  $("tabInsta").addEventListener("click", function(){ setMode("insta"); });
 
   /* ================= recipient view ================= */
   var recipientCard = null;
@@ -1419,6 +2273,7 @@
   /* ================= init ================= */
   updateGift();
   updateWrapped();
+  updateInsta();
   var incoming = cardFromUrl();
   if (incoming) showRecipient(incoming);
 })();
