@@ -353,6 +353,37 @@
   .insta-status.loading{background:var(--surface2);border:1.5px dashed var(--gold);color:var(--ink)}
   .insta-status.ok{background:rgba(87,176,106,.16);border:1.5px solid rgba(87,176,106,.55);color:var(--ink)}
   .insta-status.fallback{background:rgba(242,193,78,.18);border:1.5px solid rgba(201,147,39,.55);color:var(--ink)}
+  .bookmarklet-box{
+    margin-top:18px;padding:18px;border-radius:18px;
+    background:var(--surface2);border:1.5px solid var(--line);
+  }
+  .bookmarklet-box h3{margin:0;font-size:16.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .bm-badge{
+    font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:#fff;background:linear-gradient(120deg,#833ab4,#fd1d1d 60%,#fcb045);
+    padding:4px 10px;border-radius:999px;
+  }
+  .bookmarklet-box > p{color:var(--muted);font-size:14px;line-height:1.6;margin:9px 0 0}
+  .bookmarklet-box > p strong{color:var(--ink)}
+  .bm-steps{margin:14px 0 0;padding-left:22px;display:grid;gap:11px;font-size:14.5px;line-height:1.55}
+  .bm-steps a{color:var(--ink);font-weight:700}
+  .bookmarklet-btn{
+    display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;margin:6px 4px 2px 0;
+    border-radius:999px;color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;
+    background:linear-gradient(120deg,#833ab4,#fd1d1d 55%,#fcb045);
+    box-shadow:0 10px 24px rgba(253,29,29,.30);cursor:grab;user-select:none;-webkit-user-drag:element;
+  }
+  .bookmarklet-btn:active{cursor:grabbing}
+  .bookmarklet-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .bm-note{color:var(--muted);font-size:13px}
+  .bm-copy{margin-top:14px;font-size:14px}
+  .bm-copy summary{cursor:pointer;font-weight:700;min-height:32px}
+  .bm-copy p{color:var(--muted);line-height:1.55;margin:8px 0}
+  .bm-code-row{display:flex;gap:8px;align-items:stretch}
+  .bm-code-row textarea{flex:1;min-width:0;min-height:64px;font-size:11.5px;line-height:1.45;word-break:break-all}
+  .bm-code-row .btn{flex:none;min-height:50px;padding:12px 16px}
+  @media (max-width:480px){ .bm-code-row{flex-direction:column} .bm-code-row .btn{width:100%} }
+  .bm-mobile{color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   @media (max-width:480px){ .row3{gap:8px} .row3 input{padding:13px 10px} }
   input[type="number"],input[type="file"]{
@@ -797,15 +828,37 @@
       <div class="grid">
         <div class="panel">
           <h2>Your Insta Wrapped</h2>
-          <p class="sub">Type your Instagram username and get your 2026 as a story — your numbers, your persona, your aura. Public profiles only.</p>
+          <p class="sub">Type your username and try Fetch, auto-fill with the bookmarklet, or drop your numbers in manually — then get your 2026 as a story: your numbers, your persona, your aura. Public profiles only.</p>
 
           <label for="instaUser">Instagram username</label>
           <div class="username-row">
             <input type="text" id="instaUser" maxlength="80" placeholder="@your.username" autocomplete="off" autocapitalize="none" spellcheck="false" />
             <button class="btn btn-fetch" id="instaFetchBtn" type="button">Fetch profile</button>
           </div>
-          <p class="field-hint">We only read what anyone can see on your public profile page. We never ask for your password, and nothing is stored.</p>
+          <p class="field-hint">Fetch tries to read your public profile, but Instagram blocks websites from doing that — even for public profiles. If it fails, the bookmarklet below is the reliable way. We never ask for your password, and nothing is stored.</p>
           <div class="insta-status" id="instaStatus" role="status" aria-live="polite"></div>
+
+          <div class="bookmarklet-box" id="bookmarkletBox">
+            <h3>Auto-fill from Instagram <span class="bm-badge">Reliable way</span></h3>
+            <p>Instagram blocks websites from reading profiles, even public ones — that’s why Fetch can fail here while the same profile opens fine for you in incognito. This bookmarklet reads the profile <strong>in your own browser</strong> instead, then brings the numbers back here. No password, nothing stored.</p>
+            <ol class="bm-steps">
+              <li><strong>Drag</strong> this button to your bookmarks bar:<br />
+                <a id="instaBookmarklet" class="bookmarklet-btn" href="#" draggable="true" title="Drag me to your bookmarks bar">Insta Wrapped auto-fill</a>
+                <span class="bm-note">Drag it — don’t click it here.</span>
+              </li>
+              <li>Open your public Instagram profile: <a id="instaOpenProfile" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram ↗</a></li>
+              <li><strong>Click the bookmark</strong> on that profile page. This site opens with your followers, following, posts, name and photo already filled in.</li>
+            </ol>
+            <details class="bm-copy">
+              <summary>Can’t drag it? Copy the bookmarklet code</summary>
+              <p>Create a new bookmark, name it “Insta Wrapped auto-fill”, and paste this as its address:</p>
+              <div class="bm-code-row">
+                <textarea id="bookmarkletCode" readonly rows="3" aria-label="Bookmarklet code"></textarea>
+                <button class="btn btn-ghost" id="copyBookmarkletBtn" type="button">Copy code</button>
+              </div>
+            </details>
+            <p class="bm-mobile">On mobile? Bookmarklets are desktop-friendly — manual mode below still takes 10 seconds.</p>
+          </div>
 
           <label for="instaName">Display name</label>
           <input type="text" id="instaName" maxlength="40" placeholder="e.g. Aarav Sharma" autocomplete="off" />
@@ -829,7 +882,7 @@
           <label for="instaPhoto">Profile photo <span class="hint">(optional, stays on your device)</span></label>
           <input type="file" id="instaPhoto" accept="image/*" />
 
-          <label>Your 2026 era</label>
+          <label id="instaEraLabel">Your 2026 era</label>
           <div class="chips" id="instaEraChips" aria-label="Your era"></div>
 
           <label>Your most-used emoji</label>
@@ -857,7 +910,7 @@
           </div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span>Public profiles only. No login, no password, nothing stored — your photo never leaves this device.</span>
+            <span>Public profiles only. No login, no password, nothing stored — the bookmarklet only reads what is visible on the profile page you open, and your photo never leaves this device.</span>
           </p>
         </div>
 
@@ -1789,13 +1842,13 @@
         if (parsed.followers !== null) $("instaFollowers").value = parsed.followers;
         if (parsed.following !== null) $("instaFollowing").value = parsed.following;
         if (parsed.posts !== null) $("instaPosts").value = parsed.posts;
-        if (parsed.avatar) instaAvatar = parsed.avatar;
+        if (parsed.avatar && isInstaAvatarUrl(parsed.avatar)) instaAvatar = parsed.avatar;
         setInstaStatus("ok", "Pulled from your public profile ✓ Edit anything, pick your era, then play your Wrapped.");
         updateInsta();
         burstConfetti(50);
       } else {
         instaSource = "manual";
-        setInstaStatus("fallback", "Instagram hid that profile from us (private or login-walled). No dead end though — <strong>10-second manual mode:</strong> drop your numbers below, add a photo if you like, and your Wrapped is ready.");
+        setInstaStatus("fallback", "Instagram blocks websites from reading profiles, even public ones — that’s why Fetch failed while incognito works for you. <strong>Use the Auto-fill bookmarklet below:</strong> it reads the profile in your own browser instead. Or use <strong>10-second manual mode</strong> and drop your numbers in.");
         updateInsta();
         var firstEmpty = ["instaFollowers", "instaFollowing", "instaPosts"].filter(function(id){ return !$(id).value; })[0];
         if (firstEmpty) $(firstEmpty).focus();
@@ -1804,6 +1857,152 @@
     attempt(0);
   }
   $("instaFetchBtn").addEventListener("click", fetchInstaProfile);
+
+  /* ---- bookmarklet bridge ----
+     Instagram blocks cross-origin reads from this site, and proxies are
+     login-walled, so the reliable auto path runs in the user's own browser
+     on instagram.com and returns here with stats in the #i= hash. */
+  /*bookmarklet-start*/
+  function instaBookmarklet(){
+    var B="__BASE__";
+    function msg(s){var d=document.createElement("div");d.textContent=s;d.setAttribute("style","position:fixed;z-index:2147483647;left:50%;top:24px;transform:translateX(-50%);max-width:min(92vw,460px);padding:16px 20px;border-radius:16px;background:#1b1040;color:#fff;font:600 15px/1.5 system-ui,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.4);cursor:pointer;text-align:center");d.onclick=function(){d.remove();};document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},7000);}
+    try{
+      if(!/(^|\.)instagram\.com$/.test(location.hostname)){msg("Open your public Instagram profile on instagram.com first, then click this bookmark.");return;}
+      var u=(location.pathname.match(/^\/([A-Za-z0-9._]+)(?:\/|$)/)||[])[1]||"";
+      if(!u||["p","reel","reels","stories","explore","accounts"].indexOf(u.toLowerCase())>=0){msg("Open a public Instagram profile page first (instagram.com/your.username), then click this bookmark.");return;}
+      var h=document.documentElement?document.documentElement.innerHTML:"";
+      var t=document.body?(document.body.innerText||document.body.textContent||""):"";
+      function num(s){if(s==null)return null;var m=String(s).replace(/,/g,"").trim().match(/^([\d.]+)\s*([KMB])?$/i);if(!m)return null;var n=parseFloat(m[1]);return isNaN(n)?null:Math.round(n*({K:1e3,M:1e6,B:1e9}[(m[2]||"").toUpperCase()]||1));}
+      function find(pats,src){for(var i=0;i<pats.length;i++){var m=src.match(pats[i]);if(m)return m[1];}return null;}
+      function unesc(s){if(!s)return "";try{return JSON.parse('"'+s+'"');}catch(e){return s.replace(/\\u0026/g,"&").replace(/\\\//g,"/");}}
+      var idxs=[],ndl='"username":"'+u+'"',pos=h.indexOf(ndl);
+      while(pos>=0&&idxs.length<20){idxs.push(pos);pos=h.indexOf(ndl,pos+1);}
+      ndl='"username": "'+u+'"';pos=h.indexOf(ndl);
+      while(pos>=0&&idxs.length<40){idxs.push(pos);pos=h.indexOf(ndl,pos+1);}
+      function pick(pats){
+        var best=null,bestD=1e18;
+        for(var i=0;i<pats.length;i++){
+          var re=new RegExp(pats[i].source,"g"),m;
+          while((m=re.exec(h))!==null){
+            var d=m.index;
+            if(idxs.length){d=1e18;for(var j=0;j<idxs.length;j++)d=Math.min(d,Math.abs(idxs[j]-m.index));}
+            if(d<bestD){bestD=d;best=m[1];}
+            if(!idxs.length)break;
+          }
+        }
+        return best;
+      }
+      var f=num(pick([/"follower_count"\s*:\s*(\d+)/,/"edge_followed_by"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
+      var g=num(pick([/"following_count"\s*:\s*(\d+)/,/"edge_follow"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
+      var p=num(pick([/"media_count"\s*:\s*(\d+)/,/"edge_owner_to_timeline_media"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
+      var md=document.querySelector('meta[property="og:description"]');
+      var desc=md?md.getAttribute("content")||"":"";
+      if(f==null)f=num(find([/([\d,.]+\s*[KMB]?)\s+Followers?\b/i],desc));
+      if(g==null)g=num(find([/([\d,.]+\s*[KMB]?)\s+Following\b/i],desc));
+      if(p==null)p=num(find([/([\d,.]+\s*[KMB]?)\s+Posts?\b/i],desc));
+      if(f==null)f=num(find([/([\d,.]+\s*[KMB]?)\s+followers?\b/i],t));
+      if(g==null)g=num(find([/([\d,.]+\s*[KMB]?)\s+following\b/i],t));
+      if(p==null)p=num(find([/([\d,.]+\s*[KMB]?)\s+posts?\b/i],t));
+      var n=unesc(pick([/"full_name"\s*:\s*"((?:[^"\\]|\\.)*)"/]));
+      if(!n){var mt=document.querySelector('meta[property="og:title"]');var tt=mt?mt.getAttribute("content")||"":document.title||"";var mm=tt.match(/^(.+?)\s*\(@/);if(mm)n=mm[1].trim();}
+      var a=unesc(pick([/"profile_pic_url_hd"\s*:\s*"((?:[^"\\]|\\.)*)"/,/"profile_pic_url"\s*:\s*"((?:[^"\\]|\\.)*)"/]));
+      if(!a){var mi=document.querySelector('meta[property="og:image"]');if(mi)a=mi.getAttribute("content")||"";}
+      if(f==null&&g==null&&p==null){msg("Could not read stats from this page. Make sure a public Instagram profile is fully loaded, then click the bookmark again.");return;}
+      var d={u:u,n:String(n||"").slice(0,40),f:f,g:g,p:p,a:String(a||"").slice(0,600)};
+      var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      window.open(B+"#i="+b,"_blank");
+    }catch(e){msg("Could not read this profile. Make sure a public Instagram profile is fully loaded, then try again.");}
+  }
+  /*bookmarklet-end*/
+  function bookmarkletHref(){
+    var base = publicBase() || "https://saimohantyy.github.io/2026-wrapped/";
+    base = base.replace(/\/index\.html$/i, "/");
+    if (base.slice(-1) !== "/") base += "/";
+    var code = ("(" + instaBookmarklet.toString().replace("__BASE__", base) + ")()").replace(/\s*\n\s*/g, " ");
+    return "javascript:" + encodeURIComponent(code);
+  }
+  function initBookmarklet(){
+    var href = bookmarkletHref();
+    $("instaBookmarklet").setAttribute("href", href);
+    $("bookmarkletCode").value = href;
+    $("instaBookmarklet").addEventListener("click", function(e){
+      e.preventDefault();
+      setInstaStatus("fallback", "Drag that button to your bookmarks bar first — then open your public Instagram profile and click the bookmark there. It brings your numbers back here automatically.");
+    });
+    function syncOpenProfile(){
+      var u = parseUsername($("instaUser").value);
+      $("instaOpenProfile").href = "https://www.instagram.com/" + (u ? u + "/" : "");
+      $("instaOpenProfile").textContent = u ? "Open @" + u + " on Instagram ↗" : "Open Instagram ↗";
+    }
+    $("instaUser").addEventListener("input", syncOpenProfile);
+    syncOpenProfile();
+    $("copyBookmarkletBtn").addEventListener("click", function(){
+      var btn = this, code = $("bookmarkletCode");
+      function done(){
+        btn.textContent = "Copied ✓";
+        setTimeout(function(){ btn.textContent = "Copy code"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code.value).then(done, function(){ code.select(); document.execCommand("copy"); done(); });
+      } else {
+        code.select();
+        try{ document.execCommand("copy"); }catch(e){}
+        done();
+      }
+    });
+  }
+  function isInstaAvatarUrl(url){
+    try{
+      var u = new URL(String(url || ""));
+      if (u.protocol !== "https:") return false;
+      var host = u.hostname.toLowerCase();
+      return host === "cdninstagram.com" || /\.cdninstagram\.com$/.test(host) ||
+        /\.fbcdn\.net$/.test(host) || host === "instagram.com" || host === "www.instagram.com";
+    }catch(e){ return false; }
+  }
+  function cleanCount(v, max){
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return null;
+    return Math.min(max, Math.round(n));
+  }
+  function receiveInstaPayload(){
+    var m = (window.location.hash || "").match(/[#&]i=([^&]+)/);
+    if (!m) return false;
+    var data = null;
+    try{
+      data = JSON.parse(new TextDecoder().decode(b64urlToBytes(decodeURIComponent(m[1]))));
+    }catch(e){}
+    try{ history.replaceState(null, "", window.location.pathname); }catch(e){}
+    setMode("insta");
+    if (!data || typeof data !== "object"){
+      setInstaStatus("fallback", "That auto-fill link didn’t read properly. Try the <strong>Auto-fill bookmarklet</strong> again from your profile page, or use 10-second manual mode below.");
+      return true;
+    }
+    var user = parseUsername(String(data.u || ""));
+    var name = String(data.n || "").replace(/[<>]/g, "").trim().slice(0, 40);
+    var f = cleanCount(data.f, 999999999);
+    var g = cleanCount(data.g, 999999999);
+    var posts = cleanCount(data.p, 999999);
+    if (!user && f === null && g === null && posts === null){
+      setInstaStatus("fallback", "That auto-fill link didn’t carry any stats. Try the <strong>Auto-fill bookmarklet</strong> again from your public profile page, or use 10-second manual mode below.");
+      return true;
+    }
+    if (user) $("instaUser").value = "@" + user;
+    if (name) $("instaName").value = name;
+    if (f !== null) $("instaFollowers").value = f;
+    if (g !== null) $("instaFollowing").value = g;
+    if (posts !== null) $("instaPosts").value = posts;
+    var avatar = String(data.a || "").trim().slice(0, 600);
+    if (avatar && isInstaAvatarUrl(avatar)) instaAvatar = avatar;
+    instaSource = "auto";
+    setInstaStatus("ok", "Pulled from your Instagram profile ✓ Edit anything, pick your era and emoji, then play your Wrapped.");
+    updateInsta();
+    burstConfetti(70);
+    setTimeout(function(){
+      $("instaEraLabel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    }, reducedMotion ? 0 : 450);
+    return true;
+  }
 
   /* ---- story sequence ---- */
   var storySlides = [], storyIndex = 0, storyTouchX = null;
@@ -2135,8 +2334,8 @@
     },
     insta: {
       title: 'Your Instagram, wrapped like a <em>story.</em>',
-      sub: "Type your public username — get your numbers, your persona and your aura as a tap-through 2026 story, ready to post.",
-      how: ["Type your @username", "Pick your era + emoji", "Play it, download, post it"]
+      sub: "Fetch your public profile, auto-fill it with the bookmarklet from your own browser, or type your numbers — get your persona and aura as a tap-through 2026 story.",
+      how: ["Fetch or auto-fill your profile", "Pick your era + emoji", "Play it, download, post it"]
     },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
@@ -2367,9 +2566,13 @@
   updateGift();
   updateWrapped();
   updateInsta();
-  cardFromUrl().then(function(incoming){
-    if (incoming) showRecipient(incoming);
-  });
+  initBookmarklet();
+  window.addEventListener("hashchange", function(){ receiveInstaPayload(); });
+  if (!receiveInstaPayload()){
+    cardFromUrl().then(function(incoming){
+      if (incoming) showRecipient(incoming);
+    });
+  }
 })();
 </script>
 </body>
