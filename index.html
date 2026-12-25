@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <meta name="description" content="Your 2026, wrapped in one card. Plus Insta Wrapped — type your public Instagram username and get your story — and a New Year greeting card they tap to unwrap. Free, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2026 Wrapped" />
@@ -352,42 +352,11 @@
   .insta-status.show{display:block;animation:rise .35s ease both}
   .insta-status.loading{background:var(--surface2);border:1.5px dashed var(--gold);color:var(--ink)}
   .insta-status.ok{background:rgba(87,176,106,.16);border:1.5px solid rgba(87,176,106,.55);color:var(--ink)}
-  .insta-status.fallback{background:rgba(242,193,78,.18);border:1.5px solid rgba(201,147,39,.55);color:var(--ink)}
+  .insta-status.error{background:rgba(242,193,78,.18);border:1.5px solid rgba(201,147,39,.55);color:var(--ink)}
   .btn-fetch:disabled{opacity:.65;cursor:wait}
   .insta-progress{display:block;height:6px;margin-top:10px;border-radius:99px;background:rgba(201,147,39,.25);overflow:hidden}
   .insta-progress i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);animation:insta-slide 1.15s ease-in-out infinite alternate}
   @keyframes insta-slide{from{transform:translateX(-30%)}to{transform:translateX(195%)}}
-  .bookmarklet-box{
-    margin-top:18px;padding:18px;border-radius:18px;
-    background:var(--surface2);border:1.5px solid var(--line);
-  }
-  .bookmarklet-box h3{margin:0;font-size:16.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .bm-badge{
-    font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-    color:#fff;background:linear-gradient(120deg,#833ab4,#fd1d1d 60%,#fcb045);
-    padding:4px 10px;border-radius:999px;
-  }
-  .bookmarklet-box > p{color:var(--muted);font-size:14px;line-height:1.6;margin:9px 0 0}
-  .bookmarklet-box > p strong{color:var(--ink)}
-  .bm-steps{margin:14px 0 0;padding-left:22px;display:grid;gap:11px;font-size:14.5px;line-height:1.55}
-  .bm-steps a{color:var(--ink);font-weight:700}
-  .bookmarklet-btn{
-    display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;margin:6px 4px 2px 0;
-    border-radius:999px;color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;
-    background:linear-gradient(120deg,#833ab4,#fd1d1d 55%,#fcb045);
-    box-shadow:0 10px 24px rgba(253,29,29,.30);cursor:grab;user-select:none;-webkit-user-drag:element;
-  }
-  .bookmarklet-btn:active{cursor:grabbing}
-  .bookmarklet-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
-  .bm-note{color:var(--muted);font-size:13px}
-  .bm-copy{margin-top:14px;font-size:14px}
-  .bm-copy summary{cursor:pointer;font-weight:700;min-height:32px}
-  .bm-copy p{color:var(--muted);line-height:1.55;margin:8px 0}
-  .bm-code-row{display:flex;gap:8px;align-items:stretch}
-  .bm-code-row textarea{flex:1;min-width:0;min-height:64px;font-size:11.5px;line-height:1.45;word-break:break-all}
-  .bm-code-row .btn{flex:none;min-height:50px;padding:12px 16px}
-  @media (max-width:480px){ .bm-code-row{flex-direction:column} .bm-code-row .btn{width:100%} }
-  .bm-mobile{color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   @media (max-width:480px){ .row3{gap:8px} .row3 input{padding:13px 10px} }
   input[type="number"],input[type="file"]{
@@ -591,9 +560,221 @@
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
   }
+
+  /* ================= premium midnight pass =================
+     Same layout and identity, elevated: a New-Year-night backdrop,
+     glass surfaces, per-tab accent gradients, springy micro-interactions.
+     Accents shift with body[data-mode] so each tab has its own glow. */
+  :root{
+    color-scheme: dark;
+    --bg:#070b18; --bg2:#0b1026; --surface:rgba(255,255,255,.055); --surface2:rgba(255,255,255,.04);
+    --ink:#f6f1e4; --muted:#a9b3c9; --line:rgba(255,255,255,.13);
+    --pine:#241047; --pine2:#2e1660; --input-bg:rgba(255,255,255,.05);
+    --shadow:0 30px 70px rgba(0,0,0,.55);
+    --switch-bg:rgba(13,17,38,.72);
+    --accent1:#7c3aed; --accent2:#f97316; --glow1:#5b21b6; --glow2:#c026d3;
+    --spring:cubic-bezier(.34,1.45,.64,1);
+  }
+  body[data-mode="insta"]{ --accent1:#833ab4; --accent2:#fd1d1d; --glow1:#833ab4; --glow2:#fd1d1d; }
+  body[data-mode="gift"]{ --accent1:#c99327; --accent2:#e63946; --glow1:#8a5a10; --glow2:#9e1b2e; }
+  ::selection{background:var(--accent2);color:#fff}
+  body{
+    background:linear-gradient(180deg,#0d1230 0%,var(--bg) 420px);
+    transition:background 1s ease;
+  }
+  /* drifting celebration glows behind everything */
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .aurora i{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+    transition:background-color 1.2s ease;will-change:transform;
+  }
+  .aurora .a1{width:56vmax;height:56vmax;left:-18vmax;top:-24vmax;background:var(--glow1);animation:drift1 22s ease-in-out infinite alternate}
+  .aurora .a2{width:48vmax;height:48vmax;right:-16vmax;top:6vmax;background:var(--glow2);opacity:.38;animation:drift2 26s ease-in-out infinite alternate}
+  .aurora .a3{width:40vmax;height:40vmax;left:24vmax;bottom:-26vmax;background:var(--accent2);opacity:.22;animation:drift1 30s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(7vmax,5vmax) scale(1.14)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-6vmax,7vmax) scale(.94)}}
+  #snow{opacity:.55}
+
+  /* sticky glass switcher with a sliding gradient thumb */
+  .switcher{
+    position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;
+    box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .switcher .thumb{
+    position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);
+    border-radius:999px;background:linear-gradient(120deg,var(--accent1),var(--accent2));
+    box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .5s var(--spring),background .6s ease;
+  }
+  .switcher{position:sticky}
+  .switcher button{position:relative;z-index:1;flex:1 1 0;min-width:0;color:var(--muted);transition:color .3s,transform .35s var(--spring)}
+  @media (max-width:560px){ .switcher button{font-size:12px;letter-spacing:-.01em} }
+  .switcher button:active{transform:scale(.95)}
+  .switcher button[aria-pressed="true"]{background:transparent;color:#fff}
+
+  /* compact, confident hero */
+  .hero{padding:30px 6px 4px}
+  .hero .pill{
+    background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .hero .pill .dot{background:var(--accent2);box-shadow:0 0 0 0 rgba(249,115,22,.55);animation:dotPulse 2.2s ease-out infinite;transition:background .6s}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .hero h1{
+    font-size:clamp(40px,9.5vw,78px);letter-spacing:-.01em;margin:16px auto 10px;
+    text-wrap:balance;
+  }
+  .hero h1 em{
+    background:linear-gradient(100deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-right:.08em;
+  }
+  .hero p{font-size:16.5px}
+  .hero.swap h1{animation:rise .55s var(--spring) both}
+  .hero.swap p{animation:rise .55s .06s var(--spring) both}
+  .hero.swap .how{animation:rise .55s .12s var(--spring) both}
+  .how{gap:10px;margin-top:20px}
+  .how li{
+    background:rgba(255,255,255,.05);border-color:var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+    transition:transform .4s var(--spring),border-color .3s;
+  }
+  .how .n{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:background .6s}
+  @media (hover:hover){ .how li:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)} }
+  @media (max-width:640px){
+    .hero{padding-top:22px}
+    .how{grid-template-columns:repeat(3,1fr);gap:8px}
+    .how li{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:12.5px;line-height:1.4;border-radius:18px}
+    .hero p{font-size:15.5px}
+  }
+
+  /* glass panels + tab transition */
+  .grid{margin-top:26px}
+  .panel{
+    background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03) 55%);
+    border-color:var(--line);border-radius:28px;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .panel h2{font-size:32px;letter-spacing:-.01em}
+  .mode-panel.active{animation:panelIn .55s var(--spring) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.992)}to{opacity:1;transform:none}}
+  label{letter-spacing:.01em}
+
+  /* inputs: inset glass, glowing focus */
+  input[type="text"],textarea,input[type="number"],input[type="file"]{
+    border-color:var(--line);background:rgba(4,6,18,.45);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.35);
+    transition:border-color .25s,box-shadow .25s,transform .35s var(--spring),background .25s;
+  }
+  input[type="text"]:focus,textarea:focus,input[type="number"]:focus{
+    border-color:var(--accent2);background:rgba(4,6,18,.6);
+    box-shadow:0 0 0 4px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4),inset 0 2px 8px rgba(0,0,0,.35);
+    transform:translateY(-1px);
+  }
+  ::placeholder{color:#7e8aa5}
+  input[type="file"]::file-selector-button{
+    border:0;border-radius:999px;padding:8px 16px;margin-right:12px;cursor:pointer;
+    background:linear-gradient(120deg,var(--accent1),var(--accent2));color:#fff;
+    font:inherit;font-weight:700;font-size:13.5px;
+  }
+
+  /* buttons: shine sweep + springy press */
+  .btn{position:relative;overflow:hidden;transition:transform .4s var(--spring),box-shadow .3s,background .3s}
+  .btn::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);
+    transform:translateX(-130%);
+  }
+  @media (hover:hover){
+    .btn:hover{transform:translateY(-2px)}
+    .btn:hover::after{transform:translateX(130%);transition:transform .7s ease}
+  }
+  .btn:active{transform:scale(.965)}
+  .btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink)}
+  .btn-fetch{background:linear-gradient(120deg,#833ab4,#fd1d1d 60%,#fcb045);color:#fff;box-shadow:0 12px 28px rgba(253,29,29,.35)}
+  .btn-fetch:disabled{animation:fetchPulse 1.1s ease-in-out infinite}
+  @keyframes fetchPulse{0%,100%{box-shadow:0 0 0 0 rgba(253,29,29,.45)}50%{box-shadow:0 0 0 10px rgba(253,29,29,0)}}
+  .btn-wa{box-shadow:0 12px 28px rgba(31,170,85,.32)}
+  .btn-li{box-shadow:0 12px 28px rgba(10,102,194,.35)}
+
+  /* chips, emoji, themes */
+  .chip{
+    background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink);
+    transition:transform .4s var(--spring),border-color .25s,background .3s,color .25s,box-shadow .3s;
+  }
+  @media (hover:hover){ .chip:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)} }
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(120deg,var(--accent1),var(--accent2));color:#fff;border-color:transparent;
+    box-shadow:0 10px 24px rgba(0,0,0,.45);
+  }
+  .emoji-btn{
+    background:rgba(255,255,255,.05);border-color:var(--line);
+    transition:transform .4s var(--spring),border-color .25s,background .25s,box-shadow .3s;
+  }
+  @media (hover:hover){ .emoji-btn:hover{transform:translateY(-3px) scale(1.06)} }
+  .emoji-btn:active{transform:scale(.9)}
+  .emoji-btn[aria-pressed="true"]{transform:scale(1.08);box-shadow:0 12px 26px rgba(253,29,29,.35)}
+  .theme-opt{
+    background:rgba(255,255,255,.04);border-color:var(--line);
+    transition:transform .4s var(--spring),border-color .25s,box-shadow .3s;
+  }
+  @media (hover:hover){ .theme-opt:hover{transform:translateY(-3px)} }
+  .theme-opt:active{transform:scale(.96)}
+  .theme-opt[aria-pressed="true"]{border-color:var(--gold-bright);box-shadow:0 14px 32px rgba(0,0,0,.5),0 0 0 3px rgba(242,193,78,.28)}
+
+  /* preview cards: glow, sheen, tilt-ready */
+  .preview-col{perspective:1100px}
+  .preview-head span:first-child{color:var(--muted)}
+  .example-badge{color:#ffd98a;background:rgba(242,193,78,.16);border-color:rgba(242,193,78,.45)}
+  .wcard,.icard,.xcard{
+    box-shadow:0 36px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14),0 18px 60px -18px var(--accent2);
+    transition:transform .35s ease,box-shadow .5s ease;will-change:transform;
+  }
+  .wcard::after,.icard::after,.xcard::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);
+    transform:translateX(-120%);
+  }
+  @media (hover:hover){
+    .preview-col:hover .wcard::after,.preview-col:hover .icard::after,.preview-col:hover .xcard::after{
+      transform:translateX(120%);transition:transform 1s ease;
+    }
+  }
+  .insta-status.loading{background:rgba(255,255,255,.05);color:var(--ink)}
+  .insta-status.ok{background:rgba(87,176,106,.16);color:#d8f3de}
+  .insta-status.error{background:rgba(242,193,78,.14);color:#ffe9b8}
+  .share-panel{border-top-color:var(--line)}
+  .preview-bar{background:rgba(13,17,38,.85);border-color:rgba(242,193,78,.6);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .preview-bar button{background:linear-gradient(120deg,var(--accent1),var(--accent2));color:#fff;transition:transform .4s var(--spring)}
+  .preview-bar button:active{transform:scale(.95)}
+  .tap-hint{background:linear-gradient(120deg,#f2c14e,#e63946);color:#fff;box-shadow:0 16px 36px rgba(230,57,70,.4)}
+  .recipient .for-line{color:var(--muted)}
+  footer{border-top-color:var(--line)}
+  footer strong{color:var(--ink)}
+
+  /* story: directional slide transitions + springy chrome */
+  .story-slide{animation:none}
+  .story-slide.from-right{animation:slideFromRight .5s var(--spring) both}
+  .story-slide.from-left{animation:slideFromLeft .5s var(--spring) both}
+  .story-slide.from-center{animation:rise .55s var(--spring) both}
+  @keyframes slideFromRight{from{opacity:0;transform:translateX(64px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes slideFromLeft{from{opacity:0;transform:translateX(-64px) scale(.97)}to{opacity:1;transform:none}}
+  .story-progress i b{transition:transform .45s ease}
+  .story-close{transition:transform .4s var(--spring),background .25s}
+  @media (hover:hover){ .story-close:hover{transform:rotate(90deg) scale(1.06)} }
+  .story-nav button{transition:transform .4s var(--spring),opacity .25s}
+  .story-nav button:active{transform:scale(.94)}
+  .switcher button:focus-visible,.btn:focus-visible,.chip:focus-visible,.theme-opt:focus-visible,.emoji-btn:focus-visible{
+    outline:3px solid var(--accent2);outline-offset:2px;
+  }
 </style>
 </head>
-<body>
+<body data-mode="wrapped">
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -638,6 +819,7 @@
   <!-- ============ CREATOR VIEW ============ -->
   <div id="creatorView">
     <nav class="switcher" aria-label="Choose card type">
+      <span class="thumb" id="switchThumb" aria-hidden="true"></span>
       <button type="button" id="tabWrapped" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
         2026 Wrapped
@@ -839,30 +1021,8 @@
             <input type="text" id="instaUser" maxlength="80" placeholder="@your.username" autocomplete="off" autocapitalize="none" spellcheck="false" />
             <button class="btn btn-fetch" id="instaFetchBtn" type="button">Fetch profile</button>
           </div>
-          <p class="field-hint">Auto-fetch reads your public profile for you — no password, no sign-up, nothing stored. Private profile or a hiccup? The bookmarklet and 10-second manual mode below are backups.</p>
+          <p class="field-hint">Auto-fetch reads your public profile for you — no password, no sign-up, nothing stored. Private profile? Type your numbers in below instead.</p>
           <div class="insta-status" id="instaStatus" role="status" aria-live="polite"></div>
-
-          <div class="bookmarklet-box" id="bookmarkletBox">
-            <h3>Backup: auto-fill from Instagram <span class="bm-badge">Backup way</span></h3>
-            <p>Only needed if Fetch profile above can’t read your account. This bookmarklet reads the profile <strong>in your own browser</strong> instead, then brings the numbers back here. No password, nothing stored.</p>
-            <ol class="bm-steps">
-              <li><strong>Drag</strong> this button to your bookmarks bar:<br />
-                <a id="instaBookmarklet" class="bookmarklet-btn" href="#" draggable="true" title="Drag me to your bookmarks bar">Insta Wrapped auto-fill</a>
-                <span class="bm-note">Drag it — don’t click it here.</span>
-              </li>
-              <li>Open your public Instagram profile: <a id="instaOpenProfile" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram ↗</a></li>
-              <li><strong>Click the bookmark</strong> on that profile page. This site opens with your followers, following, posts, name and photo already filled in.</li>
-            </ol>
-            <details class="bm-copy">
-              <summary>Can’t drag it? Copy the bookmarklet code</summary>
-              <p>Create a new bookmark, name it “Insta Wrapped auto-fill”, and paste this as its address:</p>
-              <div class="bm-code-row">
-                <textarea id="bookmarkletCode" readonly rows="3" aria-label="Bookmarklet code"></textarea>
-                <button class="btn btn-ghost" id="copyBookmarkletBtn" type="button">Copy code</button>
-              </div>
-            </details>
-            <p class="bm-mobile">On mobile? Bookmarklets are desktop-friendly — manual mode below still takes 10 seconds.</p>
-          </div>
 
           <label for="instaName">Display name</label>
           <input type="text" id="instaName" maxlength="40" placeholder="e.g. Aarav Sharma" autocomplete="off" />
@@ -1074,7 +1234,7 @@
      link is simply this page's own address + the card code, and no site
      address is ever asked for. Internal gateway hosts (e.g. *.cf.*) are
      not shareable, so there — and only there — a deployed site address
-     can be entered as a fallback. */
+     can be entered instead. */
   var DEFAULT_SITE = "https://saimohantyy.github.io/2026-wrapped/";
   var siteAddress = DEFAULT_SITE;
   function isInternalHost(host){
@@ -1085,7 +1245,7 @@
     return host.split(".").indexOf("cf") >= 0;
   }
   function publicBase(){
-    /* Pinned public address: gift links and the bookmarklet always point
+    /* Pinned public address: gift links always point
        at the deployed site, never at whatever host serves this copy. */
     return DEFAULT_SITE;
   }
@@ -1583,7 +1743,6 @@
   var instaEmoji = "🔥";
   var instaStyle = "Weekend dumper";
   var instaAvatar = ""; /* remote og:image URL or local data URL */
-  var instaSource = ""; /* "auto" | "manual" | "" */
 
   function parseUsername(raw){
     var v = String(raw || "").trim();
@@ -1748,7 +1907,6 @@
   renderInstaPickers();
   ["instaUser", "instaName", "instaFollowers", "instaFollowing", "instaPosts"].forEach(function(id){
     $(id).addEventListener("input", function(){
-      if (id !== "instaUser" && instaSource === "auto") instaSource = "manual";
       updateInsta();
     });
   });
@@ -1763,17 +1921,17 @@
     reader.readAsDataURL(file);
   });
 
-  /* ---- public profile fetch: our backend first, bookmarklet/manual backups ----
+  /* ---- public profile fetch via our backend ----
      GET /api/insta?u=<username> -> 200 {username,name,followers,following,posts,avatar,verified,private}
      errors: 400 invalid, 404 not_found_or_private, 503 not_configured, 502 upstream.
-     Any failure falls back to the bookmarklet section + manual fields below. */
+     On any failure the editable fields below stay available to type into. */
   var INSTA_API = "https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/insta?u=";
   var instaFetching = false;
   function fetchInstaProfile(){
     if (instaFetching) return;
     var user = parseUsername($("instaUser").value);
     if (!user){
-      setInstaStatus("fallback", "That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or paste your profile link. Or skip fetching and fill the numbers below in manual mode.");
+      setInstaStatus("error", "That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or paste your profile link. You can also type your numbers in below.");
       $("instaUser").focus();
       return;
     }
@@ -1801,18 +1959,17 @@
       clearInterval(progressTimer);
       if (timeoutTimer) clearTimeout(timeoutTimer);
     }
-    function fallback(html, focusId){
+    function fetchFailed(html, focusId){
       reset();
-      instaSource = "manual";
-      setInstaStatus("fallback", html);
+      setInstaStatus("error", html);
       updateInsta();
       var target = focusId ? $(focusId)
         : ["instaFollowers", "instaFollowing", "instaPosts"].filter(function(id){ return !$(id).value; })
             .map(function(id){ return $(id); })[0];
       if (target) target.focus({ preventScroll: true });
     }
-    function backupLine(){
-      return "No dead end: use the <strong>backup bookmarklet</strong> below, or <strong>10-second manual mode</strong> and drop your numbers in.";
+    function typeThemIn(){
+      return "Try Fetch again in a moment, or type your numbers in below.";
     }
     var opts = { headers: { "Accept": "application/json" } };
     if (ctrl) opts.signal = ctrl.signal;
@@ -1828,11 +1985,10 @@
         var posts = cleanCount(data.posts, 999999);
         var name = String(data.name || "").replace(/[<>]/g, "").trim().slice(0, 40);
         if (followers === null && following === null && posts === null && !name){
-          fallback("Auto-fetch came back empty for <strong>@" + esc(user) + "</strong>. " + backupLine());
+          fetchFailed("Auto-fetch came back empty for <strong>@" + esc(user) + "</strong>. " + typeThemIn());
           return;
         }
         reset();
-        instaSource = "auto";
         var fetchedUser = parseUsername(String(data.username || ""));
         if (fetchedUser) $("instaUser").value = "@" + fetchedUser;
         if (name) $("instaName").value = name;
@@ -1846,176 +2002,50 @@
           " Edit anything, pick your era and emoji, then play your Wrapped.");
         updateInsta();
         burstConfetti(50);
+        animateAura();
         setTimeout(function(){
           $("instaEraLabel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
         }, reducedMotion ? 0 : 450);
         return;
       }
       if (r.status === 404 || (data && data.private)){
-        fallback("We couldn’t find a public profile for <strong>@" + esc(user) + "</strong> — it may be <strong>private</strong> or it may not exist. Check the spelling and try again, or use <strong>10-second manual mode</strong> below and drop your numbers in.", "instaUser");
+        fetchFailed("We couldn’t find a public profile for <strong>@" + esc(user) + "</strong> — it may be <strong>private</strong> or it may not exist. Check the spelling and try again — or, if it’s private, type your numbers in below.", "instaUser");
         return;
       }
       if (r.status === 400){
-        fallback("That username doesn’t look right — try just your handle, like <strong>@your.username</strong>. Or use <strong>10-second manual mode</strong> below.", "instaUser");
+        fetchFailed("That username doesn’t look right — try just your handle, like <strong>@your.username</strong>, or type your numbers in below.", "instaUser");
         return;
       }
       /* 503 not_configured, 502 upstream, or anything unexpected */
-      fallback("Auto-fetch couldn’t read <strong>@" + esc(user) + "</strong> just now — it may still be warming up. " + backupLine());
+      fetchFailed("Auto-fetch couldn’t read <strong>@" + esc(user) + "</strong> just now — it may still be warming up. " + typeThemIn());
     }).catch(function(err){
       if (err && err.name === "AbortError"){
-        fallback("Reading <strong>@" + esc(user) + "</strong> took too long, so we stopped waiting. Try Fetch again, or " +
-          "use the <strong>backup bookmarklet</strong> below / <strong>10-second manual mode</strong>.");
+        fetchFailed("Reading <strong>@" + esc(user) + "</strong> took too long, so we stopped waiting. " + typeThemIn());
       } else {
-        fallback("Auto-fetch couldn’t reach the profile reader for <strong>@" + esc(user) + "</strong>. " + backupLine());
+        fetchFailed("Auto-fetch couldn’t reach the profile reader for <strong>@" + esc(user) + "</strong>. " + typeThemIn());
       }
     });
   }
   $("instaFetchBtn").addEventListener("click", fetchInstaProfile);
-
-  /* ---- bookmarklet bridge ----
-     Instagram blocks cross-origin reads from this site, and proxies are
-     login-walled, so the reliable auto path runs in the user's own browser
-     on instagram.com and returns here with stats in the #i= hash. */
-  /*bookmarklet-start*/
-  function instaBookmarklet(){
-    var B="__BASE__";
-    function msg(s){var d=document.createElement("div");d.textContent=s;d.setAttribute("style","position:fixed;z-index:2147483647;left:50%;top:24px;transform:translateX(-50%);max-width:min(92vw,460px);padding:16px 20px;border-radius:16px;background:#1b1040;color:#fff;font:600 15px/1.5 system-ui,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,.4);cursor:pointer;text-align:center");d.onclick=function(){d.remove();};document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},7000);}
-    try{
-      if(!/(^|\.)instagram\.com$/.test(location.hostname)){msg("Open your public Instagram profile on instagram.com first, then click this bookmark.");return;}
-      var u=(location.pathname.match(/^\/([A-Za-z0-9._]+)(?:\/|$)/)||[])[1]||"";
-      if(!u||["p","reel","reels","stories","explore","accounts"].indexOf(u.toLowerCase())>=0){msg("Open a public Instagram profile page first (instagram.com/your.username), then click this bookmark.");return;}
-      var h=document.documentElement?document.documentElement.innerHTML:"";
-      var t=document.body?(document.body.innerText||document.body.textContent||""):"";
-      function num(s){if(s==null)return null;var m=String(s).replace(/,/g,"").trim().match(/^([\d.]+)\s*([KMB])?$/i);if(!m)return null;var n=parseFloat(m[1]);return isNaN(n)?null:Math.round(n*({K:1e3,M:1e6,B:1e9}[(m[2]||"").toUpperCase()]||1));}
-      function find(pats,src){for(var i=0;i<pats.length;i++){var m=src.match(pats[i]);if(m)return m[1];}return null;}
-      function unesc(s){if(!s)return "";try{return JSON.parse('"'+s+'"');}catch(e){return s.replace(/\\u0026/g,"&").replace(/\\\//g,"/");}}
-      var idxs=[],ndl='"username":"'+u+'"',pos=h.indexOf(ndl);
-      while(pos>=0&&idxs.length<20){idxs.push(pos);pos=h.indexOf(ndl,pos+1);}
-      ndl='"username": "'+u+'"';pos=h.indexOf(ndl);
-      while(pos>=0&&idxs.length<40){idxs.push(pos);pos=h.indexOf(ndl,pos+1);}
-      function pick(pats){
-        var best=null,bestD=1e18;
-        for(var i=0;i<pats.length;i++){
-          var re=new RegExp(pats[i].source,"g"),m;
-          while((m=re.exec(h))!==null){
-            var d=m.index;
-            if(idxs.length){d=1e18;for(var j=0;j<idxs.length;j++)d=Math.min(d,Math.abs(idxs[j]-m.index));}
-            if(d<bestD){bestD=d;best=m[1];}
-            if(!idxs.length)break;
-          }
-        }
-        return best;
-      }
-      var f=num(pick([/"follower_count"\s*:\s*(\d+)/,/"edge_followed_by"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
-      var g=num(pick([/"following_count"\s*:\s*(\d+)/,/"edge_follow"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
-      var p=num(pick([/"media_count"\s*:\s*(\d+)/,/"edge_owner_to_timeline_media"\s*:\s*\{\s*"count"\s*:\s*(\d+)/]));
-      var md=document.querySelector('meta[property="og:description"]');
-      var desc=md?md.getAttribute("content")||"":"";
-      if(f==null)f=num(find([/([\d,.]+\s*[KMB]?)\s+Followers?\b/i],desc));
-      if(g==null)g=num(find([/([\d,.]+\s*[KMB]?)\s+Following\b/i],desc));
-      if(p==null)p=num(find([/([\d,.]+\s*[KMB]?)\s+Posts?\b/i],desc));
-      if(f==null)f=num(find([/([\d,.]+\s*[KMB]?)\s+followers?\b/i],t));
-      if(g==null)g=num(find([/([\d,.]+\s*[KMB]?)\s+following\b/i],t));
-      if(p==null)p=num(find([/([\d,.]+\s*[KMB]?)\s+posts?\b/i],t));
-      var n=unesc(pick([/"full_name"\s*:\s*"((?:[^"\\]|\\.)*)"/]));
-      if(!n){var mt=document.querySelector('meta[property="og:title"]');var tt=mt?mt.getAttribute("content")||"":document.title||"";var mm=tt.match(/^(.+?)\s*\(@/);if(mm)n=mm[1].trim();}
-      var a=unesc(pick([/"profile_pic_url_hd"\s*:\s*"((?:[^"\\]|\\.)*)"/,/"profile_pic_url"\s*:\s*"((?:[^"\\]|\\.)*)"/]));
-      if(!a){var mi=document.querySelector('meta[property="og:image"]');if(mi)a=mi.getAttribute("content")||"";}
-      if(f==null&&g==null&&p==null){msg("Could not read stats from this page. Make sure a public Instagram profile is fully loaded, then click the bookmark again.");return;}
-      var d={u:u,n:String(n||"").slice(0,40),f:f,g:g,p:p,a:String(a||"").slice(0,600)};
-      var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-      window.open(B+"#i="+b,"_blank");
-    }catch(e){msg("Could not read this profile. Make sure a public Instagram profile is fully loaded, then try again.");}
-  }
-  /*bookmarklet-end*/
-  function bookmarkletHref(){
-    var base = publicBase() || "https://saimohantyy.github.io/2026-wrapped/";
-    base = base.replace(/\/index\.html$/i, "/");
-    if (base.slice(-1) !== "/") base += "/";
-    var code = ("(" + instaBookmarklet.toString().replace("__BASE__", base) + ")()").replace(/\s*\n\s*/g, " ");
-    return "javascript:" + encodeURIComponent(code);
-  }
-  function initBookmarklet(){
-    var href = bookmarkletHref();
-    $("instaBookmarklet").setAttribute("href", href);
-    $("bookmarkletCode").value = href;
-    $("instaBookmarklet").addEventListener("click", function(e){
-      e.preventDefault();
-      setInstaStatus("fallback", "Drag that button to your bookmarks bar first — then open your public Instagram profile and click the bookmark there. It brings your numbers back here automatically.");
-    });
-    function syncOpenProfile(){
-      var u = parseUsername($("instaUser").value);
-      $("instaOpenProfile").href = "https://www.instagram.com/" + (u ? u + "/" : "");
-      $("instaOpenProfile").textContent = u ? "Open @" + u + " on Instagram ↗" : "Open Instagram ↗";
+  function animateAura(){
+    if (reducedMotion) return;
+    var el = document.querySelector("#instaPreview .iaura");
+    if (!el) return;
+    var target = auraScore(instaValues()), start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / 950);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = "Aura " + Math.round(target * eased) + "/100";
+      if (t < 1 && el.isConnected) requestAnimationFrame(step);
     }
-    $("instaUser").addEventListener("input", syncOpenProfile);
-    syncOpenProfile();
-    $("copyBookmarkletBtn").addEventListener("click", function(){
-      var btn = this, code = $("bookmarkletCode");
-      function done(){
-        btn.textContent = "Copied ✓";
-        setTimeout(function(){ btn.textContent = "Copy code"; }, 2000);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(code.value).then(done, function(){ code.select(); document.execCommand("copy"); done(); });
-      } else {
-        code.select();
-        try{ document.execCommand("copy"); }catch(e){}
-        done();
-      }
-    });
+    requestAnimationFrame(step);
   }
-  function isInstaAvatarUrl(url){
-    try{
-      var u = new URL(String(url || ""));
-      if (u.protocol !== "https:") return false;
-      var host = u.hostname.toLowerCase();
-      return host === "cdninstagram.com" || /\.cdninstagram\.com$/.test(host) ||
-        /\.fbcdn\.net$/.test(host) || host === "instagram.com" || host === "www.instagram.com";
-    }catch(e){ return false; }
-  }
+
   function cleanCount(v, max){
     var n = Number(v);
     if (!isFinite(n) || n < 0) return null;
     return Math.min(max, Math.round(n));
-  }
-  function receiveInstaPayload(){
-    var m = (window.location.hash || "").match(/[#&]i=([^&]+)/);
-    if (!m) return false;
-    var data = null;
-    try{
-      data = JSON.parse(new TextDecoder().decode(b64urlToBytes(decodeURIComponent(m[1]))));
-    }catch(e){}
-    try{ history.replaceState(null, "", window.location.pathname); }catch(e){}
-    setMode("insta");
-    if (!data || typeof data !== "object"){
-      setInstaStatus("fallback", "That auto-fill link didn’t read properly. Try the <strong>Auto-fill bookmarklet</strong> again from your profile page, or use 10-second manual mode below.");
-      return true;
-    }
-    var user = parseUsername(String(data.u || ""));
-    var name = String(data.n || "").replace(/[<>]/g, "").trim().slice(0, 40);
-    var f = cleanCount(data.f, 999999999);
-    var g = cleanCount(data.g, 999999999);
-    var posts = cleanCount(data.p, 999999);
-    if (!user && f === null && g === null && posts === null){
-      setInstaStatus("fallback", "That auto-fill link didn’t carry any stats. Try the <strong>Auto-fill bookmarklet</strong> again from your public profile page, or use 10-second manual mode below.");
-      return true;
-    }
-    if (user) $("instaUser").value = "@" + user;
-    if (name) $("instaName").value = name;
-    if (f !== null) $("instaFollowers").value = f;
-    if (g !== null) $("instaFollowing").value = g;
-    if (posts !== null) $("instaPosts").value = posts;
-    var avatar = String(data.a || "").trim().slice(0, 600);
-    if (avatar && isInstaAvatarUrl(avatar)) instaAvatar = avatar;
-    instaSource = "auto";
-    setInstaStatus("ok", "Pulled from your public Instagram profile ✓ Edit anything, pick your era and emoji, then play your Wrapped.");
-    updateInsta();
-    burstConfetti(70);
-    setTimeout(function(){
-      $("instaEraLabel").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
-    }, reducedMotion ? 0 : 450);
-    return true;
   }
 
   /* ---- story sequence ---- */
@@ -2077,12 +2107,12 @@
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = aura + "%"; }); });
     }
   }
-  function renderSlide(){
+  function renderSlide(dir){
     var slide = $("storySlide");
     slide.innerHTML = storySlides[storyIndex];
-    slide.style.animation = "none";
+    slide.classList.remove("from-right", "from-left", "from-center");
     void slide.offsetWidth;
-    slide.style.animation = "";
+    slide.classList.add(dir > 0 ? "from-right" : dir < 0 ? "from-left" : "from-center");
     var prog = $("storyProgress");
     prog.innerHTML = storySlides.map(function(_, i){
       return '<i class="' + (i <= storyIndex ? "done" : "") + '"><b></b></i>';
@@ -2103,7 +2133,7 @@
     storyIndex = 0;
     $("storyOverlay").classList.add("show");
     document.body.classList.add("story-open");
-    renderSlide();
+    renderSlide(0);
     burstConfetti(70);
   }
   function closeStory(){
@@ -2115,7 +2145,7 @@
     if (next < 0) return;
     if (next >= storySlides.length){ closeStory(); return; }
     storyIndex = next;
-    renderSlide();
+    renderSlide(delta);
     if (storyIndex === storySlides.length - 1) burstConfetti(90);
   }
   $("playInstaBtn").addEventListener("click", openStory);
@@ -2357,7 +2387,12 @@
       how: ["Add your wins, lesson + word", "Pick a style you love", "Download the PNG and post it"]
     }
   };
+  var MODE_INDEX = { wrapped: 0, insta: 1, gift: 2 };
   function setMode(mode){
+    document.body.setAttribute("data-mode", mode);
+    $("switchThumb").style.transform = "translateX(" + (MODE_INDEX[mode] * 100) + "%)";
+    var hero = document.querySelector(".hero");
+    hero.classList.remove("swap"); void hero.offsetWidth; hero.classList.add("swap");
     $("tabGift").setAttribute("aria-pressed", mode === "gift" ? "true" : "false");
     $("tabWrapped").setAttribute("aria-pressed", mode === "wrapped" ? "true" : "false");
     $("tabInsta").setAttribute("aria-pressed", mode === "insta" ? "true" : "false");
@@ -2576,17 +2611,33 @@
     });
   }
 
+  /* ================= preview tilt ================= */
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    ["wPreview", "instaPreview", "xPreview"].forEach(function(id){
+      var wrap = $(id);
+      if (!wrap) return;
+      wrap.addEventListener("pointermove", function(e){
+        var card = wrap.firstElementChild;
+        if (!card) return;
+        var r = wrap.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "rotateY(" + (px * 7).toFixed(2) + "deg) rotateX(" + (-py * 7).toFixed(2) + "deg) translateY(-3px)";
+      });
+      wrap.addEventListener("pointerleave", function(){
+        var card = wrap.firstElementChild;
+        if (card) card.style.transform = "";
+      });
+    });
+  }
+
   /* ================= init ================= */
   updateGift();
   updateWrapped();
   updateInsta();
-  initBookmarklet();
-  window.addEventListener("hashchange", function(){ receiveInstaPayload(); });
-  if (!receiveInstaPayload()){
-    cardFromUrl().then(function(incoming){
-      if (incoming) showRecipient(incoming);
-    });
-  }
+  cardFromUrl().then(function(incoming){
+    if (incoming) showRecipient(incoming);
+  });
 })();
 </script>
 </body>
